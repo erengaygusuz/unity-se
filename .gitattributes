@@ -169,3 +169,13 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Unity-generated serialized files may contain insignificant trailing whitespace.
+*.meta -whitespace
+*.unity -whitespace
+*.prefab -whitespace
+*.asset -whitespace
+*.mat -whitespace
+*.anim -whitespace
+*.controller -whitespace
+*.mask -whitespace
