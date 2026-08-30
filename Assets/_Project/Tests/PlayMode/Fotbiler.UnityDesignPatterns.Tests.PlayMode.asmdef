@@ -1,0 +1,19 @@
+{
+  "name": "Fotbiler.UnityDesignPatterns.Tests.PlayMode",
+  "rootNamespace": "Fotbiler.UnityDesignPatterns.Tests.PlayMode",
+  "references": [
+    "Fotbiler.UnityDesignPatterns.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

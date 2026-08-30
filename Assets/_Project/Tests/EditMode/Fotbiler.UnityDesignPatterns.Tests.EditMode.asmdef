@@ -1,0 +1,21 @@
+{
+  "name": "Fotbiler.UnityDesignPatterns.Tests.EditMode",
+  "rootNamespace": "Fotbiler.UnityDesignPatterns.Tests.EditMode",
+  "references": [
+    "Fotbiler.UnityDesignPatterns.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

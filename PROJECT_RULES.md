@@ -1,0 +1,229 @@
+# Unity Design Patterns — Project Rules
+
+These rules define the minimum quality standard for every pattern module in this repository.
+
+## 1. Project Scope
+
+- The project demonstrates software design patterns through small, independent Unity modules.
+- Modules must not depend on games or projects developed outside this repository.
+- No third-party art assets are used.
+- Visual examples use Unity primitives and built-in systems such as:
+  - Cube, Sphere, Capsule, Cylinder, Plane and Quad
+  - SpriteRenderer
+  - Rigidbody and Rigidbody2D
+  - Collider and Collider2D
+  - Canvas and Unity UI
+  - LineRenderer and TrailRenderer
+  - ParticleSystem
+  - Camera
+  - Light
+  - Gizmos
+- ScriptableObject may be used where it improves the pattern example.
+
+## 2. Module Independence
+
+Each pattern must be understandable and runnable independently.
+
+A module must not require another pattern module to function.
+
+Shared infrastructure is allowed only when it is generic and does not hide the pattern being demonstrated.
+
+## 3. Educational Structure
+
+Each module should demonstrate:
+
+1. The problem
+2. A naive or tightly coupled approach where useful
+3. Why that approach becomes problematic
+4. The pattern-based solution
+5. A runnable visual demo
+6. Tests
+7. Error handling
+8. Usage guidance
+
+The pattern must solve a visible or understandable problem. Patterns must not be added only for the sake of using them.
+
+## 4. Code Structure
+
+Prefer pure C# for domain and pattern logic when Unity-specific behaviour is not required.
+
+Use MonoBehaviour only for responsibilities that genuinely need Unity features such as:
+
+- Unity lifecycle
+- GameObject and Transform
+- Physics
+- Scene objects
+- Inspector configuration
+- Presentation
+- Input integration
+
+Avoid unnecessary coupling to global Unity APIs inside core logic.
+
+## 5. Single Responsibility
+
+Classes should have focused responsibilities.
+
+Avoid large MonoBehaviour classes that combine:
+
+- Input
+- Movement
+- Health
+- UI
+- Audio
+- Visual feedback
+- Persistence
+- State management
+
+Separate these responsibilities when doing so improves clarity and testability.
+
+## 6. Input and Configuration Validation
+
+Invalid configuration must be detected as early as practical.
+
+Use appropriate techniques such as:
+
+- ArgumentNullException
+- ArgumentOutOfRangeException
+- InvalidOperationException
+- RequireComponent
+- Min
+- Range
+- OnValidate
+- Awake-time validation
+
+Do not silently ignore configuration errors.
+
+## 7. Error Handling
+
+Differentiate between programmer errors and expected runtime states.
+
+### Programmer or configuration errors
+
+Fail fast and provide useful diagnostic information.
+
+Examples:
+
+- Missing required dependency
+- Invalid constructor argument
+- Unsupported instruction
+- Impossible internal state
+
+### Expected runtime states
+
+Handle gracefully.
+
+Examples:
+
+- No target currently available
+- Empty command history
+- No nearby entity found
+
+Prefer APIs such as TryGet, TryFind or explicit result values when failure is an expected outcome.
+
+## 8. Logging
+
+Logs must provide useful context.
+
+Use:
+
+- Debug.Log for meaningful demo information
+- Debug.LogWarning for suspicious but recoverable configuration
+- Debug.LogError when a Unity component cannot operate correctly
+- Exceptions for broken API contracts and programmer errors
+
+Do not leave temporary or meaningless debug logs in completed modules.
+
+A completed module must not produce unexpected Console errors or warnings.
+
+## 9. Tests
+
+Every pattern must have automated tests.
+
+Evaluate at least:
+
+- Happy path
+- Invalid input
+- Boundary cases
+- Lifecycle behaviour where applicable
+
+Prefer EditMode tests for pure C# logic.
+
+Use PlayMode tests only when Unity runtime behaviour is required, including:
+
+- GameObject lifecycle
+- Physics
+- Coroutines
+- Scene behaviour
+- MonoBehaviour
+- Unity object destruction
+- Runtime component interaction
+
+Tests must be deterministic.
+
+Abstract randomness, time or other global behaviour when necessary for deterministic tests.
+
+## 10. Test Quality
+
+Meaningful behavioural coverage is more important than achieving 100% line coverage.
+
+Core pattern logic should receive strong automated coverage.
+
+Presentation-only code should be tested when failure would affect the correctness of the demonstration.
+
+## 11. Documentation
+
+Every pattern must include documentation covering:
+
+- Problem
+- Naive Solution
+- Pattern Solution
+- Demo
+- Structure
+- How It Works
+- Error Handling
+- Tests
+- When to Use
+- When Not to Use
+- Related Patterns
+
+## 12. Naming
+
+Root namespace:
+
+`Fotbiler.UnityDesignPatterns`
+
+Pattern namespaces should follow:
+
+`Fotbiler.UnityDesignPatterns.<PatternName>`
+
+Tests should use:
+
+`Fotbiler.UnityDesignPatterns.Tests.<PatternName>`
+
+## 13. Git Quality Gate
+
+Do not treat a module as complete until its implementation, tests and documentation are complete.
+
+Commits should represent meaningful milestones.
+
+The main branch should remain in a working state.
+
+## 14. Definition of Done
+
+A pattern module is complete only when:
+
+- [ ] Pattern implementation is complete
+- [ ] Built-in Unity visual demo exists
+- [ ] Problem and solution are clear
+- [ ] Pure C# separation is used where appropriate
+- [ ] Input and configuration validation are implemented
+- [ ] Error handling is appropriate
+- [ ] EditMode tests exist
+- [ ] PlayMode tests exist when applicable
+- [ ] All tests pass
+- [ ] No unexpected Console errors exist
+- [ ] No unexpected Console warnings exist
+- [ ] Documentation is complete
+- [ ] Demo controls are documented
+- [ ] Changes are reviewed before commit
+- [ ] Changes are committed and pushed by the repository owner
