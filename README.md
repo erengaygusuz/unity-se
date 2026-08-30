@@ -490,9 +490,10 @@ Project foundation is complete.
 Completed modules:
 
 - [x] 01 — Component Pattern
+- [x] 02 — Singleton Pattern
 
 Next module:
 
-**02 — Singleton Pattern**
+**03 — Observer Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
