@@ -227,3 +227,28 @@ A pattern module is complete only when:
 - [ ] Demo controls are documented
 - [ ] Changes are reviewed before commit
 - [ ] Changes are committed and pushed by the repository owner
+
+## 15. Pattern Completion Audit
+
+Before a pattern is marked complete, the project rules must be reviewed against the actual implementation.
+
+The audit is mandatory.
+
+Before changing a pattern checkbox from `[ ]` to `[x]`:
+
+1. Re-read this `PROJECT_RULES.md`.
+2. Verify every relevant item in the Definition of Done against the actual module.
+3. Verify that all required documentation sections exist.
+4. Run all relevant EditMode tests.
+5. Run all relevant PlayMode tests.
+6. Manually verify the demo controls and expected visual behaviour.
+7. Confirm there are no unexpected Console errors or warnings.
+8. Run `git diff --check`.
+9. Review `git status` and the complete diff before commit.
+10. Only then mark the pattern complete in `Documentation/PatternIndex.md`.
+
+Do not begin the next pattern until the previous pattern passes this audit.
+
+If a missing requirement is discovered after a pattern was already marked complete, return its roadmap checkbox to `[ ]` until the gap is fixed and the audit passes again.
+
+Commit and push operations are always performed by the repository owner.

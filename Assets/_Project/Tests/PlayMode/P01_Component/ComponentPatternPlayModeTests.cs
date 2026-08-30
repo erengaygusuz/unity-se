@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using Fotbiler.UnityDesignPatterns.ComponentPattern;
 using NUnit.Framework;
 using UnityEngine;
@@ -92,6 +93,59 @@ namespace Fotbiler.UnityDesignPatterns.Tests.ComponentPattern
             Assert.That(actorHealth.Current, Is.EqualTo(75));
 
             Object.Destroy(actor);
+            Object.Destroy(zone);
+        }
+
+        [UnityTest]
+        public IEnumerator ActorHealth_WithInvalidSerializedMaximum_LogsErrorAndDisablesItself()
+        {
+            var actor = new GameObject("InvalidHealthActor");
+            actor.SetActive(false);
+
+            var actorHealth = actor.AddComponent<ActorHealth>();
+
+            FieldInfo maximumHealthField = typeof(ActorHealth).GetField(
+                "maximumHealth",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+
+            Assert.That(maximumHealthField, Is.Not.Null);
+            maximumHealthField.SetValue(actorHealth, 0);
+
+            LogAssert.Expect(
+                LogType.Error,
+                "[ActorHealth] Maximum health must be greater than zero. Received: 0.");
+
+            actor.SetActive(true);
+
+            yield return null;
+
+            Assert.That(actorHealth.enabled, Is.False);
+
+            Object.Destroy(actor);
+        }
+
+        [UnityTest]
+        public IEnumerator DamageZone_WithNonTriggerCollider_LogsErrorAndDisablesItself()
+        {
+            GameObject zone = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            zone.name = "InvalidDamageZone";
+            zone.SetActive(false);
+
+            BoxCollider collider = zone.GetComponent<BoxCollider>();
+            Assert.That(collider.isTrigger, Is.False);
+
+            var damageZone = zone.AddComponent<DamageZone>();
+
+            LogAssert.Expect(
+                LogType.Error,
+                "[DamageZone] The attached collider must be configured as a trigger.");
+
+            zone.SetActive(true);
+
+            yield return null;
+
+            Assert.That(damageZone.enabled, Is.False);
+
             Object.Destroy(zone);
         }
     }
