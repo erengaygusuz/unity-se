@@ -6,7 +6,7 @@ A pattern is marked complete only after it satisfies the Definition of Done in `
 
 ## Phase 1 — Fundamentals
 
-- [ ] 01 — Component
+- [x] 01 — Component
 - [ ] 02 — Singleton
 - [ ] 03 — Observer
 - [ ] 04 — Event Bus

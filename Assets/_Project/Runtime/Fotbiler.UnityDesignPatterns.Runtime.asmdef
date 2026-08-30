@@ -1,7 +1,9 @@
 {
   "name": "Fotbiler.UnityDesignPatterns.Runtime",
   "rootNamespace": "Fotbiler.UnityDesignPatterns",
-  "references": [],
+  "references": [
+    "Unity.InputSystem"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

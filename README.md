@@ -485,10 +485,14 @@ A pattern module is considered complete only when:
 
 ## Current Status
 
-Project foundation is under development.
+Project foundation is complete.
 
-The first implementation module is:
+Completed modules:
 
-**01 — Component Pattern**
+- [x] 01 — Component Pattern
+
+Next module:
+
+**02 — Singleton Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
