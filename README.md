@@ -497,9 +497,10 @@ Completed modules:
 - [x] 04 — Event Bus Pattern
 - [x] 05 — State Pattern
 - [x] 06 — Strategy Pattern
+- [x] 07 — Command Pattern
 
 Next module:
 
-**07 — Command Pattern**
+**08 — Memento Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
