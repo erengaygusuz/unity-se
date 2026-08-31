@@ -16,23 +16,27 @@ Technologies are added only when they provide meaningful learning value.
 
 | Unity Feature | Example Patterns |
 |---|---|
-| Input System | Component, State, Strategy, Command, Factory Method, Abstract Factory, Prototype |
+| Input System | Component, State, Strategy, Command, Factory Method, Abstract Factory, Prototype, Builder, Object Pool |
 | CharacterController | State |
 | LineRenderer | State, Command |
 | TrailRenderer | State |
 | ParticleSystem | State, Command |
-| Light | State, Command, Factory Method, Abstract Factory, Prototype |
+| Light | State, Command, Factory Method, Abstract Factory, Prototype, Builder |
 | AnimationCurve | State |
 | Animator / AnimationClip | Strategy |
 | Rigidbody / Physics | Strategy |
-| Coroutines | Strategy |
+| Rigidbody2D / Collider2D | Object Pool |
+| 2D trigger callbacks | Object Pool |
+| Orthographic Camera | Object Pool |
+| Coroutines | Strategy, Builder |
 | MaterialPropertyBlock | Command |
 | AudioSource / generated AudioClip | Command |
 | Camera cinematic movement | Command |
 | SerializeReference | Factory Method, Abstract Factory |
-| TextMesh | Factory Method, Abstract Factory, Prototype |
+| TextMesh | Factory Method, Abstract Factory, Prototype, Builder, Object Pool |
 | ScriptableObject | Prototype |
 | Gizmos | Prototype |
-| Runtime object creation / destruction | Strategy, Simple Factory, Factory Method, Abstract Factory, Prototype |
+| Runtime object creation / destruction | Strategy, Simple Factory, Factory Method, Abstract Factory, Prototype, Builder |
+| Runtime activation / deactivation reuse | Object Pool |
 
 The table should be extended as later pattern modules introduce additional Unity systems or production libraries.

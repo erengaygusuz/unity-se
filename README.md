@@ -366,8 +366,8 @@ The roadmap intentionally includes classical GoF patterns, game-programming patt
 - [x] 09 — Factory Method
 - [x] 10 — Abstract Factory
 - [x] 11 — Prototype
-- [ ] 12 — Builder
-- [ ] 13 — Object Pool
+- [x] 12 — Builder
+- [x] 13 — Object Pool
 
 ### Phase 3 — Structural Patterns
 
@@ -517,9 +517,11 @@ Completed modules:
 - [x] 09 — Factory Method
 - [x] 10 — Abstract Factory
 - [x] 11 — Prototype
+- [x] 12 — Builder
+- [x] 13 — Object Pool
 
 Next module:
 
-**12 — Builder**
+**14 — Flyweight**
 
 For the canonical roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
