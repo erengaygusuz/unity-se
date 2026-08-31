@@ -11,7 +11,7 @@ A pattern is marked complete only after it satisfies the Definition of Done in `
 - [x] 03 — Observer
 - [x] 04 — Event Bus
 - [x] 05 — State
-- [ ] 06 — Strategy
+- [x] 06 — Strategy
 - [ ] 07 — Command
 
 ## Phase 2 — Object Creation

@@ -496,9 +496,10 @@ Completed modules:
 - [x] 03 — Observer Pattern
 - [x] 04 — Event Bus Pattern
 - [x] 05 — State Pattern
+- [x] 06 — Strategy Pattern
 
 Next module:
 
-**06 — Strategy Pattern**
+**07 — Command Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
