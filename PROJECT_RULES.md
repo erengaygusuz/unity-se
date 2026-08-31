@@ -214,6 +214,8 @@ A pattern module is complete only when:
 
 - [ ] Pattern implementation is complete
 - [ ] Built-in Unity visual demo exists
+- [ ] Demo scenario and presentation are meaningfully differentiated from previous pattern demos where practical
+- [ ] Appropriate built-in Unity features are used when they improve the educational example
 - [ ] Problem and solution are clear
 - [ ] Pure C# separation is used where appropriate
 - [ ] Input and configuration validation are implemented
@@ -252,3 +254,75 @@ Do not begin the next pattern until the previous pattern passes this audit.
 If a missing requirement is discovered after a pattern was already marked complete, return its roadmap checkbox to `[ ]` until the gap is fixed and the audit passes again.
 
 Commit and push operations are always performed by the repository owner.
+
+## 16. Demo Variety and Unity Feature Coverage
+
+Pattern clarity remains the highest priority, but the project should also demonstrate a broad range of Unity capabilities across the complete pattern collection.
+
+Do not default every module to the same interaction model such as pressing a key to change the color or scale of a primitive.
+
+When planning a new pattern, deliberately consider:
+
+1. A game scenario different from recent modules.
+2. A Unity feature that naturally supports the pattern.
+3. A visual or interactive presentation that makes the pattern easier to understand.
+
+Examples of built-in Unity capabilities that should be distributed across the project where appropriate include:
+
+- Animator and animation clips
+- AnimationCurve
+- ParticleSystem
+- Camera movement and cinematic sequencing
+- AudioSource
+- Rigidbody and Rigidbody2D
+- Collider, Collider2D and triggers
+- Raycasts
+- LineRenderer
+- TrailRenderer
+- Light
+- Canvas and Unity UI
+- Coroutines
+- ScriptableObject
+- SpriteRenderer
+- Gizmos
+- Physics
+- Built-in materials and shaders
+- Runtime object creation and destruction
+- Scene and GameObject lifecycle
+
+Both 2D and 3D examples should be used across the project when appropriate.
+
+Game scenarios should also vary. Examples may include:
+
+- Action
+- Shooter
+- Platformer
+- RPG
+- Strategy
+- Tower defense
+- Puzzle
+- Racing
+- Survival
+- Inventory
+- Dialogue
+- AI
+- Combat
+- Environment systems
+- UI systems
+
+A Unity feature must not be added merely for spectacle.
+
+The feature should reinforce the pattern or make its behaviour easier to observe.
+
+Do not install third-party packages or additional Unity packages only to improve a demo.
+
+Prefer capabilities already available in the project and Unity's built-in systems.
+
+For cinematic demonstrations, prefer built-in Camera, Animator, AnimationCurve, coroutines and related core APIs rather than requiring Cinemachine or other additional packages.
+
+For visual effects, prefer ParticleSystem, LineRenderer, TrailRenderer, materials, lights and other built-in systems rather than requiring VFX Graph.
+
+Before implementing a new pattern, briefly compare its planned demo with recent modules and avoid unnecessary repetition.
+
+The pattern completion audit should verify both correctness and whether the demo contributes useful variety to the overall project.
+
