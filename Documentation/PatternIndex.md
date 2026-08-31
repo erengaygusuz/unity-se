@@ -9,7 +9,7 @@ A pattern is marked complete only after it satisfies the Definition of Done in `
 - [x] 01 — Component
 - [x] 02 — Singleton
 - [x] 03 — Observer
-- [ ] 04 — Event Bus
+- [x] 04 — Event Bus
 - [ ] 05 — State
 - [ ] 06 — Strategy
 - [ ] 07 — Command

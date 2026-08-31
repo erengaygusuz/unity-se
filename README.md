@@ -492,9 +492,10 @@ Completed modules:
 - [x] 01 — Component Pattern
 - [x] 02 — Singleton Pattern
 - [x] 03 — Observer Pattern
+- [x] 04 — Event Bus Pattern
 
 Next module:
 
-**04 — Event Bus Pattern**
+**05 — Service Locator Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
