@@ -200,6 +200,8 @@ Tests should use:
 
 `Fotbiler.UnityDesignPatterns.Tests.<PatternName>`
 
+Roadmap and module names should be unambiguous. Use `Simple Factory` for the centralized creation idiom demonstrated by module 08, and reserve `Factory Method` and `Abstract Factory` for their distinct patterns.
+
 ## 13. Git Quality Gate
 
 Do not treat a module as complete until its implementation, tests and documentation are complete.
@@ -227,6 +229,7 @@ A pattern module is complete only when:
 - [ ] No unexpected Console warnings exist
 - [ ] Documentation is complete
 - [ ] Demo controls are documented
+- [ ] Roadmap and README status are synchronized
 - [ ] Changes are reviewed before commit
 - [ ] Changes are committed and pushed by the repository owner
 
@@ -248,6 +251,8 @@ Before changing a pattern checkbox from `[ ]` to `[x]`:
 8. Run `git diff --check`.
 9. Review `git status` and the complete diff before commit.
 10. Only then mark the pattern complete in `Documentation/PatternIndex.md`.
+11. Update the README roadmap, completed-module list and next-module label so they match `Documentation/PatternIndex.md`.
+12. Run `git diff --check` again and review the final documentation/status diff before commit.
 
 Do not begin the next pattern until the previous pattern passes this audit.
 

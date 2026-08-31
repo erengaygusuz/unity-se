@@ -4,6 +4,8 @@ This document tracks all pattern modules planned for Unity Design Patterns.
 
 A pattern is marked complete only after it satisfies the Definition of Done in `PROJECT_RULES.md`.
 
+The roadmap intentionally mixes classical GoF patterns, game-programming patterns, architectural patterns, and practical Unity/game-development idioms. In particular, `08 — Simple Factory` is included as a useful creational idiom and is intentionally separate from the GoF `Factory Method` and `Abstract Factory` patterns.
+
 ## Phase 1 — Fundamentals
 
 - [x] 01 — Component
@@ -16,7 +18,7 @@ A pattern is marked complete only after it satisfies the Definition of Done in `
 
 ## Phase 2 — Object Creation
 
-- [ ] 08 — Factory
+- [ ] 08 — Simple Factory
 - [ ] 09 — Factory Method
 - [ ] 10 — Abstract Factory
 - [ ] 11 — Prototype
@@ -71,7 +73,7 @@ A pattern is marked complete only after it satisfies the Definition of Done in `
 | 05 | State | Enemy Idle, Patrol, Chase and Attack states |
 | 06 | Strategy | Runtime-switchable firing algorithms |
 | 07 | Command | Move commands with Undo and Replay |
-| 08 | Factory | Primitive enemy creation |
+| 08 | Simple Factory | Primitive enemy creation from one centralized creation API |
 | 09 | Factory Method | Specialized primitive spawners |
 | 10 | Abstract Factory | Consistent families of primitive objects |
 | 11 | Prototype | Clone configured objects |

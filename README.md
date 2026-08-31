@@ -22,11 +22,15 @@ The goal of this repository is not only to show how a pattern is implemented, bu
 
 ## Technology
 
-- Unity 6
+- Unity 6.3 (`6000.3.21f1`)
 - Built-In Render Pipeline
 - C#
+- Unity Input System `1.20.0`
 - Unity Test Framework
 - NUnit
+- UniTask `2.5.11` where asynchronous Unity presentation provides clear educational value
+
+See [Documentation/TechnologyIndex.md](Documentation/TechnologyIndex.md) for the technology-coverage index and production-library notes.
 
 ## No External Art Assets
 
@@ -56,6 +60,8 @@ Visual demonstrations are built with Unity primitives and built-in systems such 
 
 ScriptableObject may also be used where it directly improves the clarity of a pattern example.
 
+Production-oriented code libraries may be used selectively when they add meaningful learning value, but they must not hide the design pattern itself. Third-party art assets remain excluded.
+
 ## Project Structure
 
 ```text
@@ -65,16 +71,21 @@ UnityDesignPatterns/
 │       ├── Runtime/
 │       │   ├── Core/
 │       │   └── Patterns/
+│       ├── Editor/
 │       ├── Demos/
+│       │   ├── Materials/
 │       │   └── Scenes/
 │       └── Tests/
 │           ├── EditMode/
 │           └── PlayMode/
 ├── Documentation/
+│   ├── Patterns/
+│   ├── Technologies/
 │   ├── Architecture.md
 │   ├── Testing.md
 │   ├── ErrorHandling.md
-│   └── PatternIndex.md
+│   ├── PatternIndex.md
+│   └── TechnologyIndex.md
 ├── PROJECT_RULES.md
 └── README.md
 ```
@@ -118,7 +129,7 @@ For example:
 
 - State should remain understandable without Event Bus
 - Command should remain understandable without Dependency Injection
-- Object Pool should remain understandable without Factory
+- Object Pool should remain understandable without a factory abstraction
 - Observer should remain understandable without Service Locator
 
 Advanced examples may combine patterns later, but the base modules remain independent.
@@ -309,6 +320,8 @@ Fotbiler.UnityDesignPatterns.Tests.EditMode
 Fotbiler.UnityDesignPatterns.Tests.PlayMode
 ```
 
+Editor-only demo builders live in the separate editor assembly under `Assets/_Project/Editor`.
+
 This gives useful compilation boundaries without creating unnecessary assembly-definition fragmentation for every pattern.
 
 ## Namespace Standard
@@ -333,7 +346,9 @@ Fotbiler.UnityDesignPatterns.Tests.<PatternName>
 
 ## Pattern Roadmap
 
-The project currently plans to demonstrate 41 patterns.
+The project currently plans to demonstrate 41 design-pattern and game-architecture examples.
+
+The roadmap intentionally includes classical GoF patterns, game-programming patterns, architectural patterns, and practical Unity/game-development idioms. `08 — Simple Factory` is a practical creational idiom and is intentionally distinct from the GoF `Factory Method` and `Abstract Factory` patterns.
 
 ### Phase 1 — Fundamentals
 
@@ -341,13 +356,13 @@ The project currently plans to demonstrate 41 patterns.
 - [x] 02 — Singleton
 - [x] 03 — Observer
 - [x] 04 — Event Bus
-- [ ] 05 — State
-- [ ] 06 — Strategy
-- [ ] 07 — Command
+- [x] 05 — State
+- [x] 06 — Strategy
+- [x] 07 — Command
 
 ### Phase 2 — Object Creation
 
-- [ ] 08 — Factory
+- [ ] 08 — Simple Factory
 - [ ] 09 — Factory Method
 - [ ] 10 — Abstract Factory
 - [ ] 11 — Prototype
@@ -402,7 +417,7 @@ The project currently plans to demonstrate 41 patterns.
 | 05 | State | Enemy Idle, Patrol, Chase and Attack states |
 | 06 | Strategy | Runtime-switchable firing algorithms |
 | 07 | Command | Move commands with Undo and Replay |
-| 08 | Factory | Primitive enemy creation |
+| 08 | Simple Factory | Primitive enemy creation from one centralized creation API |
 | 09 | Factory Method | Specialized primitive spawners |
 | 10 | Abstract Factory | Consistent families of primitive objects |
 | 11 | Prototype | Clone configured objects |
@@ -461,7 +476,7 @@ Review
 Commit and Push
 ```
 
-Git commit, push, merge, and other repository write operations are performed by the repository owner after review.
+Git commit, push, merge, and other repository write operations are normally performed by the repository owner after review.
 
 ## Definition of Done
 
@@ -501,6 +516,6 @@ Completed modules:
 
 Next module:
 
-**08 — Factory Pattern**
+**08 — Simple Factory**
 
-For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
+For the canonical roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
