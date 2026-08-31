@@ -501,6 +501,6 @@ Completed modules:
 
 Next module:
 
-**08 — Memento Pattern**
+**08 — Factory Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
