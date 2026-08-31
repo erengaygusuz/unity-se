@@ -495,9 +495,10 @@ Completed modules:
 - [x] 02 — Singleton Pattern
 - [x] 03 — Observer Pattern
 - [x] 04 — Event Bus Pattern
+- [x] 05 — State Pattern
 
 Next module:
 
-**05 — State Pattern**
+**06 — Strategy Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
