@@ -314,15 +314,45 @@ A Unity feature must not be added merely for spectacle.
 
 The feature should reinforce the pattern or make its behaviour easier to observe.
 
-Do not install third-party packages or additional Unity packages only to improve a demo.
+External packages are allowed when they provide meaningful production-oriented learning value.
 
-Prefer capabilities already available in the project and Unity's built-in systems.
+Packages must not be added only for spectacle or convenience.
 
-For cinematic demonstrations, prefer built-in Camera, Animator, AnimationCurve, coroutines and related core APIs rather than requiring Cinemachine or other additional packages.
+Every added dependency should:
 
-For visual effects, prefer ParticleSystem, LineRenderer, TrailRenderer, materials, lights and other built-in systems rather than requiring VFX Graph.
+- Have a clear educational purpose
+- Be actively maintained or deliberately selected
+- Have a compatible license
+- Be version-pinned where practical
+- Be documented
+- Be justified by the pattern or demo using it
+
+The core concept of a design pattern must not be hidden behind a package or framework.
+
+Prefer Unity official packages when they solve the requirement well.
+
+Third-party production libraries such as UniTask, R3 and dependency injection frameworks may be used selectively when they demonstrate realistic Unity architecture.
+
+Examples of technologies that may be used where appropriate include:
+
+- Addressables
+- Input System
+- Cinemachine
+- Timeline
+- AI Navigation
+- Splines
+- Localization
+- Burst
+- Collections
+- Jobs
+- UniTask
+- R3
+- Dependency injection frameworks
+
+For cinematic demonstrations, built-in Camera, Animator and AnimationCurve are valid options, but official tools such as Cinemachine and Timeline may also be used when they materially improve the educational example.
+
+For visual effects, ParticleSystem, LineRenderer, TrailRenderer, materials and lights should be used where appropriate. Additional Unity visual technologies may also be introduced when they serve a clear educational purpose.
 
 Before implementing a new pattern, briefly compare its planned demo with recent modules and avoid unnecessary repetition.
 
 The pattern completion audit should verify both correctness and whether the demo contributes useful variety to the overall project.
-
