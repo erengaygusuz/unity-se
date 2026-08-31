@@ -18,7 +18,7 @@ The roadmap intentionally mixes classical GoF patterns, game-programming pattern
 
 ## Phase 2 — Object Creation
 
-- [ ] 08 — Simple Factory
+- [x] 08 — Simple Factory
 - [ ] 09 — Factory Method
 - [ ] 10 — Abstract Factory
 - [ ] 11 — Prototype
