@@ -2,6 +2,7 @@
   "name": "Fotbiler.UnityDesignPatterns.Runtime",
   "rootNamespace": "Fotbiler.UnityDesignPatterns",
   "references": [
+    "UniTask",
     "Unity.InputSystem"
   ],
   "includePlatforms": [],
