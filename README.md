@@ -363,7 +363,7 @@ The roadmap intentionally includes classical GoF patterns, game-programming patt
 ### Phase 2 — Object Creation
 
 - [x] 08 — Simple Factory
-- [ ] 09 — Factory Method
+- [x] 09 — Factory Method
 - [ ] 10 — Abstract Factory
 - [ ] 11 — Prototype
 - [ ] 12 — Builder
@@ -514,9 +514,10 @@ Completed modules:
 - [x] 06 — Strategy Pattern
 - [x] 07 — Command Pattern
 - [x] 08 — Simple Factory
+- [x] 09 — Factory Method
 
 Next module:
 
-**09 — Factory Method**
+**10 — Abstract Factory**
 
 For the canonical roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
