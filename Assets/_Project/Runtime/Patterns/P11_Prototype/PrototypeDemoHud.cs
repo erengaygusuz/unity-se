@@ -4,11 +4,11 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
 {
     public sealed class PrototypeDemoHud : MonoBehaviour
     {
-        [SerializeField]
-        private PrototypeCloneLab cloneLab;
+        [SerializeField] private PrototypeCloneLab cloneLab;
 
         private GUIStyle titleStyle;
         private GUIStyle bodyStyle;
+        private GUIStyle emphasisStyle;
         private GUIStyle boxStyle;
 
         public void Configure(PrototypeCloneLab configuredCloneLab)
@@ -23,10 +23,7 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
                 return;
             }
 
-            Debug.LogError(
-                $"[{nameof(PrototypeDemoHud)}] A clone lab is required.",
-                this);
-
+            Debug.LogError($"[{nameof(PrototypeDemoHud)}] A clone lab is required.", this);
             enabled = false;
         }
 
@@ -39,44 +36,33 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
 
             EnsureStyles();
 
-            GUILayout.BeginArea(
-                new Rect(18f, 18f, 500f, 275f),
-                boxStyle);
-
+            GUILayout.BeginArea(new Rect(18f, 18f, 455f, 235f), boxStyle);
             GUILayout.Label("11 — Prototype", titleStyle);
-            GUILayout.Space(6f);
-            GUILayout.Label(
-                "1 — clone Swift Scout  |  2 — clone Bulwark Guardian",
-                bodyStyle);
-            GUILayout.Label(
-                "U — upgrade latest clone only  |  C — clear clones",
-                bodyStyle);
+            GUILayout.Space(5f);
+            GUILayout.Label("1 Swift clone   2 Bulwark clone   U Upgrade latest   C Clear", bodyStyle);
             GUILayout.Space(8f);
-            GUILayout.Label(
-                $"Active clones: {cloneLab.ActiveCloneCount}",
-                bodyStyle);
+            GUILayout.Label($"Active clones: {cloneLab.ActiveCloneCount}", emphasisStyle);
 
-            if (cloneLab.SwiftScoutPrototype != null &&
-                cloneLab.BulwarkGuardianPrototype != null)
+            if (cloneLab.SwiftScoutPrototype != null && cloneLab.BulwarkGuardianPrototype != null)
             {
                 GUILayout.Label(
-                    $"Source Swift power: {cloneLab.SwiftScoutPrototype.Modules[0].Power}",
-                    bodyStyle);
-                GUILayout.Label(
-                    $"Source Bulwark power: {cloneLab.BulwarkGuardianPrototype.Modules[0].Power}",
+                    $"Sources  •  Swift {cloneLab.SwiftScoutPrototype.Modules[0].Power}   Bulwark {cloneLab.BulwarkGuardianPrototype.Modules[0].Power}",
                     bodyStyle);
             }
 
-            if (cloneLab.LastClone != null)
+            if (cloneLab.LastClone == null)
             {
-                GUILayout.Label(
-                    $"Latest clone power: {cloneLab.LastClone.Prototype.Modules[0].Power}",
-                    bodyStyle);
+                GUILayout.Label("Latest clone  •  none", bodyStyle);
+            }
+            else
+            {
+                GUILayout.Label($"Latest clone  •  {cloneLab.LastClone.Prototype.ModelName}", bodyStyle);
+                GUILayout.Label($"Module power  •  {cloneLab.LastClone.Prototype.Modules[0].Power}", emphasisStyle);
             }
 
-            GUILayout.Space(8f);
+            GUILayout.Space(7f);
             GUILayout.Label(
-                "Upgrade changes the latest clone's deep-copied module without changing either source prototype.",
+                "Deep-copy proof: U changes only the latest clone; source values stay unchanged.",
                 bodyStyle);
             GUILayout.EndArea();
         }
@@ -88,33 +74,30 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
                 return;
             }
 
-            titleStyle =
-                new GUIStyle(GUI.skin.label)
-                {
-                    fontSize = 21,
-                    fontStyle = FontStyle.Bold,
-                    normal =
-                    {
-                        textColor = new Color(0.94f, 0.97f, 1f)
-                    }
-                };
+            titleStyle = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = 21,
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = new Color(0.94f, 0.97f, 1f) }
+            };
 
-            bodyStyle =
-                new GUIStyle(GUI.skin.label)
-                {
-                    fontSize = 14,
-                    wordWrap = true,
-                    normal =
-                    {
-                        textColor = new Color(0.84f, 0.89f, 0.95f)
-                    }
-                };
+            bodyStyle = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = 14,
+                wordWrap = true,
+                normal = { textColor = new Color(0.82f, 0.88f, 0.95f) }
+            };
 
-            boxStyle =
-                new GUIStyle(GUI.skin.box)
-                {
-                    padding = new RectOffset(14, 14, 12, 12)
-                };
+            emphasisStyle = new GUIStyle(bodyStyle)
+            {
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = new Color(0.42f, 0.9f, 0.72f) }
+            };
+
+            boxStyle = new GUIStyle(GUI.skin.box)
+            {
+                padding = new RectOffset(14, 14, 12, 12)
+            };
         }
     }
 }

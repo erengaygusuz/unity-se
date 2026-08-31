@@ -7,27 +7,13 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
 {
     public sealed class PrototypeCloneLab : MonoBehaviour
     {
-        [SerializeField]
-        private DronePrototypeAsset swiftScoutAsset;
-
-        [SerializeField]
-        private DronePrototypeAsset bulwarkGuardianAsset;
-
-        [SerializeField]
-        private Transform cloneOrigin;
-
-        [SerializeField]
-        private Material swiftBodyMaterial;
-
-        [SerializeField]
-        private Material bulwarkBodyMaterial;
-
-        [SerializeField]
-        private Material moduleMaterial;
-
-        [SerializeField]
-        [Min(1)]
-        private int maximumActiveClones = 8;
+        [SerializeField] private DronePrototypeAsset swiftScoutAsset;
+        [SerializeField] private DronePrototypeAsset bulwarkGuardianAsset;
+        [SerializeField] private Transform cloneOrigin;
+        [SerializeField] private Material swiftBodyMaterial;
+        [SerializeField] private Material bulwarkBodyMaterial;
+        [SerializeField] private Material moduleMaterial;
+        [SerializeField, Min(1)] private int maximumActiveClones = 8;
 
         private readonly List<PrototypeDronePresenter> activeClones =
             new List<PrototypeDronePresenter>();
@@ -35,9 +21,7 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
         private int nextSerial = 1;
 
         public CombatDronePrototype SwiftScoutPrototype { get; private set; }
-
         public CombatDronePrototype BulwarkGuardianPrototype { get; private set; }
-
         public PrototypeDronePresenter LastClone { get; private set; }
 
         public int ActiveCloneCount
@@ -75,23 +59,17 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
             }
         }
 
-        public bool TryClone(
-            PrototypeSource source,
-            out PrototypeDronePresenter presenter)
+        public bool TryClone(PrototypeSource source, out PrototypeDronePresenter presenter)
         {
             if (!Enum.IsDefined(typeof(PrototypeSource), source))
             {
                 throw new ArgumentOutOfRangeException(
-                    nameof(source),
-                    source,
-                    "Unsupported prototype source.");
+                    nameof(source), source, "Unsupported prototype source.");
             }
 
             presenter = null;
 
-            if (!isActiveAndEnabled ||
-                SwiftScoutPrototype == null ||
-                BulwarkGuardianPrototype == null)
+            if (!isActiveAndEnabled || SwiftScoutPrototype == null || BulwarkGuardianPrototype == null)
             {
                 return false;
             }
@@ -108,36 +86,22 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
                     ? SwiftScoutPrototype
                     : BulwarkGuardianPrototype;
 
-            CombatDronePrototype clone =
-                sourcePrototype.Clone();
+            CombatDronePrototype clone = sourcePrototype.Clone();
+            clone.Rename($"{sourcePrototype.ModelName} Clone {nextSerial:00}");
 
-            clone.Rename(
-                $"{sourcePrototype.ModelName} Clone {nextSerial:00}");
+            var cloneObject = new GameObject(clone.ModelName);
+            SceneManager.MoveGameObjectToScene(cloneObject, gameObject.scene);
+            cloneObject.transform.position = GetClonePosition(activeClones.Count);
 
-            var cloneObject =
-                new GameObject(clone.ModelName);
-
-            SceneManager.MoveGameObjectToScene(
-                cloneObject,
-                gameObject.scene);
-
-            cloneObject.transform.position =
-                GetClonePosition(activeClones.Count);
-
-            presenter =
-                cloneObject.AddComponent<PrototypeDronePresenter>();
-
+            presenter = cloneObject.AddComponent<PrototypeDronePresenter>();
             presenter.Configure(
                 clone,
-                source == PrototypeSource.SwiftScout
-                    ? swiftBodyMaterial
-                    : bulwarkBodyMaterial,
+                source == PrototypeSource.SwiftScout ? swiftBodyMaterial : bulwarkBodyMaterial,
                 moduleMaterial);
 
             activeClones.Add(presenter);
             LastClone = presenter;
             nextSerial++;
-
             return true;
         }
 
@@ -146,9 +110,7 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
             if (amount <= 0)
             {
                 throw new ArgumentOutOfRangeException(
-                    nameof(amount),
-                    amount,
-                    "Upgrade amount must be greater than zero.");
+                    nameof(amount), amount, "Upgrade amount must be greater than zero.");
             }
 
             RemoveDestroyedEntries();
@@ -168,7 +130,6 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
             for (int i = activeClones.Count - 1; i >= 0; i--)
             {
                 PrototypeDronePresenter presenter = activeClones[i];
-
                 if (presenter != null)
                 {
                     Destroy(presenter.gameObject);
@@ -182,22 +143,15 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
 
         private bool TryInitialize()
         {
-            if (swiftScoutAsset == null ||
-                bulwarkGuardianAsset == null)
+            if (swiftScoutAsset == null || bulwarkGuardianAsset == null)
             {
-                Debug.LogError(
-                    $"[{nameof(PrototypeCloneLab)}] Both prototype assets are required.",
-                    this);
-
+                Debug.LogError($"[{nameof(PrototypeCloneLab)}] Both prototype assets are required.", this);
                 return false;
             }
 
             if (cloneOrigin == null)
             {
-                Debug.LogError(
-                    $"[{nameof(PrototypeCloneLab)}] A clone origin is required.",
-                    this);
-
+                Debug.LogError($"[{nameof(PrototypeCloneLab)}] A clone origin is required.", this);
                 return false;
             }
 
@@ -206,24 +160,19 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
                 Debug.LogError(
                     $"[{nameof(PrototypeCloneLab)}] Maximum active clones must be greater than zero. Received: {maximumActiveClones}.",
                     this);
-
                 return false;
             }
 
             try
             {
-                SwiftScoutPrototype =
-                    swiftScoutAsset.CreateRuntimePrototype();
-
-                BulwarkGuardianPrototype =
-                    bulwarkGuardianAsset.CreateRuntimePrototype();
+                SwiftScoutPrototype = swiftScoutAsset.CreateRuntimePrototype();
+                BulwarkGuardianPrototype = bulwarkGuardianAsset.CreateRuntimePrototype();
             }
             catch (Exception exception)
             {
                 Debug.LogError(
                     $"[{nameof(PrototypeCloneLab)}] Prototype asset configuration is invalid: {exception.Message}",
                     this);
-
                 return false;
             }
 
@@ -232,14 +181,19 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
 
         private Vector3 GetClonePosition(int index)
         {
-            int column = index % 4;
-            int row = index / 4;
+            if (maximumActiveClones <= 1)
+            {
+                return cloneOrigin.position + new Vector3(0f, 0f, -3.6f);
+            }
 
-            return cloneOrigin.position +
-                new Vector3(
-                    (column - 1.5f) * 2.15f,
-                    0f,
-                    row * 2.35f);
+            float t = index / (float)(maximumActiveClones - 1);
+            float angle = Mathf.Lerp(-68f, 68f, t) * Mathf.Deg2Rad;
+            const float radius = 4.65f;
+
+            return cloneOrigin.position + new Vector3(
+                Mathf.Sin(angle) * radius,
+                0f,
+                -Mathf.Cos(angle) * radius);
         }
 
         private void RemoveDestroyedEntries()
@@ -269,9 +223,7 @@ namespace Fotbiler.UnityDesignPatterns.PrototypePattern
 
             for (int i = 0; i < Mathf.Max(1, maximumActiveClones); i++)
             {
-                Gizmos.DrawWireCube(
-                    GetClonePosition(i),
-                    new Vector3(1.4f, 1.8f, 1.4f));
+                Gizmos.DrawWireSphere(GetClonePosition(i), 0.78f);
             }
         }
     }
