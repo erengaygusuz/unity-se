@@ -16,12 +16,12 @@ Technologies are added only when they provide meaningful learning value.
 
 | Unity Feature | Example Patterns |
 |---|---|
-| Input System | Component, State, Strategy, Command, Factory Method |
+| Input System | Component, State, Strategy, Command, Factory Method, Abstract Factory |
 | CharacterController | State |
 | LineRenderer | State, Command |
 | TrailRenderer | State |
 | ParticleSystem | State, Command |
-| Light | State, Command, Factory Method |
+| Light | State, Command, Factory Method, Abstract Factory |
 | AnimationCurve | State |
 | Animator / AnimationClip | Strategy |
 | Rigidbody / Physics | Strategy |
@@ -29,8 +29,8 @@ Technologies are added only when they provide meaningful learning value.
 | MaterialPropertyBlock | Command |
 | AudioSource / generated AudioClip | Command |
 | Camera cinematic movement | Command |
-| SerializeReference | Factory Method |
-| TextMesh | Factory Method |
-| Runtime object creation / destruction | Strategy, Simple Factory, Factory Method |
+| SerializeReference | Factory Method, Abstract Factory |
+| TextMesh | Factory Method, Abstract Factory |
+| Runtime object creation / destruction | Strategy, Simple Factory, Factory Method, Abstract Factory |
 
 The table should be extended as later pattern modules introduce additional Unity systems or production libraries.

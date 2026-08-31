@@ -20,7 +20,7 @@ The roadmap intentionally mixes classical GoF patterns, game-programming pattern
 
 - [x] 08 — Simple Factory
 - [x] 09 — Factory Method
-- [ ] 10 — Abstract Factory
+- [x] 10 — Abstract Factory
 - [ ] 11 — Prototype
 - [ ] 12 — Builder
 - [ ] 13 — Object Pool
