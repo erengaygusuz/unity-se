@@ -337,10 +337,10 @@ The project currently plans to demonstrate 41 patterns.
 
 ### Phase 1 — Fundamentals
 
-- [ ] 01 — Component
-- [ ] 02 — Singleton
-- [ ] 03 — Observer
-- [ ] 04 — Event Bus
+- [x] 01 — Component
+- [x] 02 — Singleton
+- [x] 03 — Observer
+- [x] 04 — Event Bus
 - [ ] 05 — State
 - [ ] 06 — Strategy
 - [ ] 07 — Command
@@ -469,6 +469,8 @@ A pattern module is considered complete only when:
 
 - [ ] Pattern implementation is complete
 - [ ] Built-in Unity visual demo exists
+- [ ] Demo scenario and presentation are meaningfully differentiated from previous pattern demos where practical
+- [ ] Appropriate built-in Unity features are used when they improve the educational example
 - [ ] Problem and solution are clear
 - [ ] Pure C# separation is used where appropriate
 - [ ] Input and configuration validation are implemented
@@ -496,6 +498,6 @@ Completed modules:
 
 Next module:
 
-**05 — Service Locator Pattern**
+**05 — State Pattern**
 
 For the complete roadmap, see [Documentation/PatternIndex.md](Documentation/PatternIndex.md).
