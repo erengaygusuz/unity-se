@@ -1,6 +1,6 @@
-# Technology Index
+# Technology Index — Existing Usage
 
-This document tracks Unity features and production libraries intentionally demonstrated by the pattern modules.
+This document tracks existing pattern-module usage. The 23 planned T modules, including VContainer, Reflex, R3, UniRx, MessagePipe and isolated legacy DI profiles, are listed in [Master Roadmap](MasterRoadmap.md). Installation and compatibility rules are in [Engineering Standards](EngineeringStandards.md); a roadmap entry does not mean a package is installed or verified.
 
 The design pattern remains the primary educational subject.
 
