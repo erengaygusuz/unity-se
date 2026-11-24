@@ -1,6 +1,6 @@
-# Unity Design Patterns — Project Rules
+# Unity Software Engineering — Project Rules
 
-These rules define the minimum quality standard for every pattern module in this repository.
+These rules define the baseline quality standard for every pattern module. Revision 3 extends them to all 214 engineering modules. See the precedence and re-audit policy below.
 
 ## 1. Project Scope
 
@@ -361,3 +361,12 @@ For visual effects, ParticleSystem, LineRenderer, TrailRenderer, materials and l
 Before implementing a new pattern, briefly compare its planned demo with recent modules and avoid unnecessary repetition.
 
 The pattern completion audit should verify both correctness and whether the demo contributes useful variety to the overall project.
+
+
+## 17. Revision 3 — Expanded curriculum and precedence
+
+- [Master Roadmap](Documentation/MasterRoadmap.md), [Delivery Plan](Documentation/DeliveryPlan.md), [Engineering Standards](Documentation/EngineeringStandards.md), [Platform and Demo Standards](Documentation/PlatformDemoStandards.md) and [Module Status](Documentation/ModuleStatus.md) extend these rules. For new scope, platform evidence, status and learning order, revision 3 takes precedence over older pattern-only wording. Existing quality requirements remain unless not applicable with documented reason.
+- The owner authorizes retain/refactor/rebuild decisions for existing modules: P01–P13 require new acceptance evidence. P14–P41 external drafts may be regenerated. No old checkmark is proof of revision-3 completion. Do not delete existing assets or change GUIDs without reference audit.
+- Stable IDs are not execution order. Follow the eight-level prerequisite order in Master Roadmap and Delivery Plan rather than strictly ascending pattern IDs. Complete each module gate before a dependent module. Keep independent work isolated and reviewed. Owner performs code commits, push and merge; this documentation branch is an explicitly requested planning change.
+- All module categories follow the acceptance ledger. Editor-only units need no player build when justified. Web, Android, iOS and desktop support must be verified independently; planned target is not proof. Actual player/Unity evidence is required when applicable. If unavailable, record BLOCKED and do not accept.
+- Do not add every library to the baseline project; use pinned dependencies and isolated profiles where necessary. No third-party art, no production credentials, no unsupported claims.
