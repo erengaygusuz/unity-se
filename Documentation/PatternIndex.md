@@ -1,6 +1,6 @@
-# Pattern Index
+# Pattern Index — Historical Baseline
 
-This document tracks all pattern modules planned for Unity Design Patterns.
+This document preserves the original pattern checklist and demo concepts. For revision-3 acceptance, prerequisites, platform and demo redesign use [Module Status](ModuleStatus.md) and [Master Roadmap](MasterRoadmap.md). P01–P13 historical checkmarks require REAUDIT; existing modules may be rebuilt. P14–P41 are not accepted. This historical index is not the current completion ledger.
 
 A pattern is marked complete only after it satisfies the Definition of Done in `PROJECT_RULES.md`.
 
