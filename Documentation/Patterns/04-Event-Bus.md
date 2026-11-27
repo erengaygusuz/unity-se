@@ -1,5 +1,7 @@
 # 04 — Event Bus Pattern
 
+**P04 historical demo.** This page describes the original implementation. The course target is to use independent publishers and listeners for quest and achievement events in a 2.5D desktop RPG. [Pattern catalog](../MasterRoadmap.md#subject-01) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 Large gameplay systems often contain publishers and listeners that should not know each other directly.

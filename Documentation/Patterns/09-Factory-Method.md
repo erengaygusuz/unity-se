@@ -1,5 +1,7 @@
 # 09 — Factory Method
 
+**P09 historical demo.** This page describes the original implementation. The course target is to introduce a specialized spawner that preserves the creator contract in a 3D desktop shooter. [Pattern catalog](../MasterRoadmap.md#subject-02) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 A creation workflow may be mostly identical while the concrete product it creates must vary by creator subtype.

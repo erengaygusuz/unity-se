@@ -1,9 +1,9 @@
-# Module Status — Revision 3
+# Module Status — Core Curriculum
 
-Single authoritative acceptance ledger for the new curriculum. Historical checkmarks do not mean acceptance under revision 3. All 214 require verification; no implementation, Unity build or runtime tests were performed by this documentation change.
+Look up the stable ID from the [module catalog](MasterRoadmap.md#catalog) to find its current state and evidence. This ledger covers the 214 core modules. Setup (M00), the optional beginner C# lessons (CF) and showcase projects (X01–X04) are outside that count.
 
 - REAUDIT: historical implementation on main, assess retain/refactor/rebuild.
-- PLANNED: no accepted revision-3 implementation. P14–P41 prior external drafts may be reused or regenerated; not required downloads.
+- PLANNED: scheduled on the learning route. Implementation and acceptance evidence are pending.
 - IN_PROGRESS / REVIEW / VERIFIED / ACCEPTED / BLOCKED: see [Delivery Plan](DeliveryPlan.md). Update evidence and decision with every status change. Only owner-approved acceptance changes count toward completion.
 
 Episode recording and publication evidence belongs in the [episode records](Episodes/README.md). Preparing metadata or a filming plan does not advance a module state.

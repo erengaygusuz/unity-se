@@ -1,5 +1,7 @@
 # 07 — Command Pattern
 
+**P07 historical demo.** This page describes the original implementation. The course target is to undo moves and replay them deterministically in a 2D Web puzzle. [Pattern catalog](../MasterRoadmap.md#subject-01) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 Input code often calls gameplay behaviour directly.

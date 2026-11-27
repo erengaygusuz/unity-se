@@ -1,5 +1,7 @@
 # 12 — Builder
 
+**P12 historical demo.** This page describes the original implementation. The course target is to assemble a robot in a 3D desktop simulation and reject incomplete configurations. [Pattern catalog](../MasterRoadmap.md#subject-02) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 Some objects are not defined by one constructor choice.

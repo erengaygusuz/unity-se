@@ -16,7 +16,7 @@ Run `python3 Tools/Codex/check_episode_prerequisites.py <publishing-root>` from 
 
 | Targets | Inputs | Type | Why |
 |---|---|---|---|
-| M00-E01 | - | learn | Begin with the repository, its Git identity and the roadmap branch available for inspection. |
+| M00-E01 | - | learn | Open the teaching checkout and locate the roadmap at the source commit recorded for the lesson. |
 | M00-E02 M00-E03 | M00-E01 | learn | Use the project identity established in the inventory to select the intended Editor or inspect tracked assets. |
 | M00-E04 | M00-E02 M00-E03 | learn | Use the identified project and baseline test assemblies to inspect real results. |
 | M00-E05 | M00-E04 | learn | Derive the next teaching brief from the observed baseline and unresolved checks. |

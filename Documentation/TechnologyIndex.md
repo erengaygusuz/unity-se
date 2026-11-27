@@ -1,16 +1,14 @@
-# Technology Index — Existing Usage
+# Technology use in the historical pattern examples
 
-This document tracks existing pattern-module usage. The 23 planned T modules, including VContainer, Reflex, R3, UniRx, MessagePipe and isolated legacy DI profiles, are listed in [Master Roadmap](MasterRoadmap.md). Installation and compatibility rules are in [Engineering Standards](EngineeringStandards.md); a roadmap entry does not mean a package is installed or verified.
-
-The design pattern remains the primary educational subject.
-
-Technologies are added only when they provide meaningful learning value.
+Use this index to locate a package or Unity feature in P01–P13. The catalog defines a separate track of 23 T modules, including VContainer, Reflex, R3, UniRx and MessagePipe. Before adding a course dependency, check its target, compatible version, license and profile isolation requirements. [Technology catalog](MasterRoadmap.md#subject-06) · [Engineering standards](EngineeringStandards.md)
 
 ## Production Libraries
 
-| Technology | Version | First Pattern | Purpose |
+| Technology | Version in the manifest | Historical example | Purpose |
 |---|---:|---|---|
-| UniTask | 2.5.11 | 07 — Command | Async replay sequencing, frame animation and cancellation |
+| [UniTask](Technologies/UniTask.md) | 2.5.11 | [P07 — Command](Patterns/07-Command.md) | Async replay sequencing, frame animation and cancellation |
+
+The planned T07 UniTask lesson uses asynchronous mission loading. Its acceptance target includes cancellation on scene unload and observation of exceptions. The module ledger tracks the evidence for T07 separately. [Technology catalog](MasterRoadmap.md#subject-06) · [Module status](ModuleStatus.md)
 
 ## Unity Feature Coverage
 
@@ -39,4 +37,4 @@ Technologies are added only when they provide meaningful learning value.
 | Runtime object creation / destruction | Strategy, Simple Factory, Factory Method, Abstract Factory, Prototype, Builder |
 | Runtime activation / deactivation reuse | Object Pool |
 
-The table should be extended as later pattern modules introduce additional Unity systems or production libraries.
+Add a row when a feature can be traced to a concrete example in source. Use the module's evidence record for tested platforms and runtime results.

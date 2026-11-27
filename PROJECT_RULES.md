@@ -1,10 +1,10 @@
 # Unity Software Engineering — Project Rules
 
-These rules define the baseline quality standard for every pattern module. Revision 3 extends them to all 214 engineering modules. See the precedence and re-audit policy below.
+These rules apply to all 214 core modules and to the applicable work in setup and optional projects. Use the [learning sequence and subject catalog](Documentation/MasterRoadmap.md#learning-path) for lesson order and the demo target, the [delivery plan](Documentation/DeliveryPlan.md) for dependencies and the [acceptance ledger](Documentation/ModuleStatus.md) for module status. The [episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md) governs one small teaching task at a time.
 
 ## 1. Project Scope
 
-- The project demonstrates software design patterns through small, independent Unity modules.
+- The course builds from C# fundamentals to data structures, game systems, tooling and production through small Unity and C# examples.
 - Modules must not depend on games or projects developed outside this repository.
 - No third-party art assets are used.
 - Visual examples use Unity primitives and built-in systems such as:
@@ -18,30 +18,17 @@ These rules define the baseline quality standard for every pattern module. Revis
   - Camera
   - Light
   - Gizmos
-- ScriptableObject may be used where it improves the pattern example.
+- ScriptableObject may be used where it makes authored data or configuration clearer.
 
 ## 2. Module Independence
 
-Each pattern must be understandable and runnable independently.
-
-A module must not require another pattern module to function.
-
-Shared infrastructure is allowed only when it is generic and does not hide the pattern being demonstrated.
+Core examples must run from their documented starting state. Name any required data, package, fixture or earlier checkpoint. Keep shared infrastructure small enough for the learner to follow the concept. Optional integration projects identify the modules they combine.
 
 ## 3. Educational Structure
 
-Each module should demonstrate:
+For each episode, name one question and an outcome the learner can reproduce. For a behavior change, demonstrate the input, the observed result and a relevant test. A setup lesson may end at a verified tool observation, a pure C# lesson at a test and an Editor lesson at a visible tool operation. A gameplay module uses the catalog's scene and platform.
 
-1. The problem
-2. A naive or tightly coupled approach where useful
-3. Why that approach becomes problematic
-4. The pattern-based solution
-5. A runnable visual demo
-6. Tests
-7. Error handling
-8. Usage guidance
-
-The pattern must solve a visible or understandable problem. Patterns must not be added only for the sake of using them.
+Across the module, document the problem, implementation, trade-offs, error cases, tests and when to use the technique. A pattern lesson should also explain the difficulty it addresses and, where helpful, show the simpler approach first.
 
 ## 4. Code Structure
 
@@ -137,7 +124,7 @@ A completed module must not produce unexpected Console errors or warnings.
 
 ## 9. Tests
 
-Every pattern must have automated tests.
+Every module that implements behavior must have automated tests for that behavior. A read-only inventory episode records the actual checks specified in its brief.
 
 Evaluate at least:
 
@@ -172,7 +159,7 @@ Presentation-only code should be tested when failure would affect the correctnes
 
 ## 11. Documentation
 
-Every pattern must include documentation covering:
+For a completed module use the [module documentation template](Documentation/Codex/Templates/MODULE-DOC.md). A design pattern additionally documents:
 
 - Problem
 - Naive Solution
@@ -188,17 +175,7 @@ Every pattern must include documentation covering:
 
 ## 12. Naming
 
-Root namespace:
-
-`Fotbiler.UnityDesignPatterns`
-
-Pattern namespaces should follow:
-
-`Fotbiler.UnityDesignPatterns.<PatternName>`
-
-Tests should use:
-
-`Fotbiler.UnityDesignPatterns.Tests.<PatternName>`
+Existing pattern code uses `Fotbiler.UnityDesignPatterns.<PatternName>` and `Fotbiler.UnityDesignPatterns.Tests.<PatternName>` in its tests. Preserve these names and references when working with the historical scenes. New module code follows `Fotbiler.UnitySoftwareEngineering.<Category>.<Module>` as described in [Engineering Standards](Documentation/EngineeringStandards.md).
 
 Roadmap and module names should be unambiguous. Use `Simple Factory` for the centralized creation idiom demonstrated by module 08, and reserve `Factory Method` and `Abstract Factory` for their distinct patterns.
 
@@ -212,53 +189,20 @@ The main branch should remain in a working state.
 
 ## 14. Definition of Done
 
-A pattern module is complete only when:
+The owner accepts a core module after the following evidence is available. An individual episode can reach owner review earlier.
 
-- [ ] Pattern implementation is complete
-- [ ] Built-in Unity visual demo exists
-- [ ] Demo scenario and presentation are meaningfully differentiated from previous pattern demos where practical
-- [ ] Appropriate built-in Unity features are used when they improve the educational example
-- [ ] Problem and solution are clear
-- [ ] Pure C# separation is used where appropriate
-- [ ] Input and configuration validation are implemented
-- [ ] Error handling is appropriate
-- [ ] EditMode tests exist
-- [ ] PlayMode tests exist when applicable
-- [ ] All tests pass
-- [ ] No unexpected Console errors exist
-- [ ] No unexpected Console warnings exist
-- [ ] Documentation is complete
-- [ ] Demo controls are documented
-- [ ] Roadmap and README status are synchronized
-- [ ] Changes are reviewed before commit
-- [ ] Changes are committed and pushed by the repository owner
+- [ ] The implementation and demonstration meet the specific criterion in the module's catalog row. Gameplay demos document controls, expected behavior and reset. Pure C# and Editor lessons show the appropriate test, trace or tool.
+- [ ] The problem, design choices, appropriate separation of logic and presentation, input validation and error handling are documented.
+- [ ] The project compiles. Required EditMode and applicable PlayMode tests pass, with actual results recorded. A failed required check blocks acceptance. Unexpected Console errors and warnings are resolved.
+- [ ] The [primary target](Documentation/PlatformDemoStandards.md) has the required evidence. Document why any check is inapplicable. If a required check could not run, record the blocker.
+- [ ] The reviewer can reproduce the result from the recorded revision, controls and evidence. An independent reviewer has examined the change. The owner records the acceptance decision in the ledger and controls commit, push and merge unless explicitly delegated.
 
-## 15. Pattern Completion Audit
+## 15. Episode review and module acceptance
 
-Before a pattern is marked complete, the project rules must be reviewed against the actual implementation.
-
-The audit is mandatory.
-
-Before changing a pattern checkbox from `[ ]` to `[x]`:
-
-1. Re-read this `PROJECT_RULES.md`.
-2. Verify every relevant item in the Definition of Done against the actual module.
-3. Verify that all required documentation sections exist.
-4. Run all relevant EditMode tests.
-5. Run all relevant PlayMode tests.
-6. Manually verify the demo controls and expected visual behaviour.
-7. Confirm there are no unexpected Console errors or warnings.
-8. Run `git diff --check`.
-9. Review `git status` and the complete diff before commit.
-10. Only then mark the pattern complete in `Documentation/PatternIndex.md`.
-11. Update the README roadmap, completed-module list and next-module label so they match `Documentation/PatternIndex.md`.
-12. Run `git diff --check` again and review the final documentation/status diff before commit.
-
-Do not begin the next pattern until the previous pattern passes this audit.
-
-If a missing requirement is discovered after a pattern was already marked complete, return its roadmap checkbox to `[ ]` until the gap is fixed and the audit passes again.
-
-Commit and push operations are always performed by the repository owner.
+1. For the authorized episode, collect the changed files, the commands and actual results, a reproducible demonstration and Turkish recording notes. A documentation-only lesson records its document or tool checks.
+2. Inspect the diff and untracked files, run `git diff --check` and obtain independent review. Fix findings and repeat the affected verification.
+3. Submit the episode handoff. Wait for the owner before moving to the next episode. Record any outstanding module-level gates.
+4. When all the module criteria are met, update [Module Status](Documentation/ModuleStatus.md) with the owner's decision and supporting evidence. If later evidence invalidates that decision, record the reason, affected check and next action there. Use the [pattern archive](Documentation/PatternIndex.md) to find earlier scenes and their guides.
 
 ## 16. Demo Variety and Unity Feature Coverage
 
@@ -363,10 +307,7 @@ Before implementing a new pattern, briefly compare its planned demo with recent 
 The pattern completion audit should verify both correctness and whether the demo contributes useful variety to the overall project.
 
 
-## 17. Revision 3 — Expanded curriculum and precedence
+## 17. Historical examples and dependencies
 
-- [Master Roadmap](Documentation/MasterRoadmap.md), [Delivery Plan](Documentation/DeliveryPlan.md), [Engineering Standards](Documentation/EngineeringStandards.md), [Platform and Demo Standards](Documentation/PlatformDemoStandards.md) and [Module Status](Documentation/ModuleStatus.md) extend these rules. For new scope, platform evidence, status and learning order, revision 3 takes precedence over older pattern-only wording. Existing quality requirements remain unless not applicable with documented reason.
-- The owner authorizes retain/refactor/rebuild decisions for existing modules: P01–P13 require new acceptance evidence. P14–P41 external drafts may be regenerated. No old checkmark is proof of revision-3 completion. Do not delete existing assets or change GUIDs without reference audit.
-- Stable IDs are not execution order. Follow the eight-level prerequisite order in Master Roadmap and Delivery Plan rather than strictly ascending pattern IDs. Complete each module gate before a dependent module. Keep independent work isolated and reviewed. Owner performs code commits, push and merge; this documentation branch is an explicitly requested planning change.
-- All module categories follow the acceptance ledger. Editor-only units need no player build when justified. Web, Android, iOS and desktop support must be verified independently; planned target is not proof. Actual player/Unity evidence is required when applicable. If unavailable, record BLOCKED and do not accept.
-- Do not add every library to the baseline project; use pinned dependencies and isolated profiles where necessary. No third-party art, no production credentials, no unsupported claims.
+- P01–P13 are earlier implementations. Evaluate a proposed reuse in the relevant authorized lesson against the new demo, platform and evidence. Preserve existing GUIDs and check references before an approved migration. P14–P41 can be built directly from the catalog.
+- Use the prerequisites in the [delivery plan](Documentation/DeliveryPlan.md). Record target-specific evidence using the [platform standards](Documentation/PlatformDemoStandards.md) and pin dependencies according to [Engineering Standards](Documentation/EngineeringStandards.md). Use isolated package profiles when needed.

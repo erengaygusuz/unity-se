@@ -1,26 +1,16 @@
-# Architecture — Existing Pattern Baseline
+# Architecture of the historical pattern examples
 
-For the expanded project structure, module boundaries and new package profiles see [Engineering Standards](EngineeringStandards.md). Existing architecture is a baseline, not a constraint against approved redesign.
-
-## Overview
-
-Unity Design Patterns is structured as a collection of independent pattern demonstrations inside a single Unity project.
-
-The architecture intentionally separates pattern logic from Unity presentation whenever practical.
+P01–P13 share one Unity project. Their layouts, namespaces and Editor menus retain the original Unity Design Patterns names. Use this guide to trace the checked-in examples. For a new module, select the category folder, namespace and assembly boundaries from the [engineering standards](EngineeringStandards.md).
 
 ## Main Areas
 
 ### Runtime/Core
 
-Contains genuinely shared infrastructure used by multiple modules.
-
-Shared code should remain minimal.
-
-Pattern-specific logic must not be moved into Core merely to reduce duplication.
+The checkout retains `Runtime/Core.meta`. It contains no shared C# implementation under that path. Introduce shared code only when several modules actually need the same behaviour.
 
 ### Runtime/Patterns
 
-Contains the implementation of individual design patterns.
+Contains each pattern's domain code and its Unity presenters and controllers. For example, the Command robot presenter translates a logical pose into a scene transform. [CommandRobotPresenter.cs](../Assets/_Project/Runtime/Patterns/P07_Command/CommandRobotPresenter.cs)
 
 Each pattern receives its own directory.
 
@@ -36,9 +26,7 @@ Runtime/Patterns/
 
 ### Demos
 
-Contains Unity-facing demonstration scenes and presentation behaviour.
-
-Visual demos use Unity built-in primitives and systems rather than external art assets.
+Contains the scenes and their animation, data and material assets. The historical demos use built-in Unity primitives and systems. The scripts that construct the scenes live under `Assets/_Project/Editor/PXX_PatternName/` and register commands in the Editor's **Unity Design Patterns > Build Demos** menu.
 
 ### Tests/EditMode
 
@@ -107,21 +95,18 @@ Patterns may later be combined in advanced examples, but the core modules remain
 
 ## Assembly Structure
 
-The project initially uses three main assemblies:
+The four project assembly definitions under `Assets/_Project` give the examples these boundaries.
 
-```text
-Fotbiler.UnityDesignPatterns.Runtime
-
-Fotbiler.UnityDesignPatterns.Tests.EditMode
-
-Fotbiler.UnityDesignPatterns.Tests.PlayMode
-```
-
-This keeps compilation boundaries useful without creating unnecessary assembly-definition fragmentation for every individual pattern.
+| Assembly definition | Responsibilities and references |
+|---|---|
+| [Fotbiler.UnityDesignPatterns.Runtime](../Assets/_Project/Runtime/Fotbiler.UnityDesignPatterns.Runtime.asmdef) | Domain logic and Unity presenters. References the Input System and UniTask. |
+| [Fotbiler.UnityDesignPatterns.Editor](../Assets/_Project/Editor/Fotbiler.UnityDesignPatterns.Editor.asmdef) | Scene builders. Compiles for the Editor and references Runtime. |
+| [Fotbiler.UnityDesignPatterns.Tests.EditMode](../Assets/_Project/Tests/EditMode/Fotbiler.UnityDesignPatterns.Tests.EditMode.asmdef) | EditMode tests. Compiles for the Editor and references Runtime. |
+| [Fotbiler.UnityDesignPatterns.Tests.PlayMode](../Assets/_Project/Tests/PlayMode/Fotbiler.UnityDesignPatterns.Tests.PlayMode.asmdef) | PlayMode tests. References Runtime. |
 
 ## Namespace Structure
 
-Root namespace:
+The historical assemblies use this root namespace:
 
 ```text
 Fotbiler.UnityDesignPatterns
@@ -138,6 +123,8 @@ Test namespace:
 ```text
 Fotbiler.UnityDesignPatterns.Tests.<PatternName>
 ```
+
+For new course code the preferred namespace is `Fotbiler.UnitySoftwareEngineering.<Category>.<Module>`. Existing namespace and asset migrations require a reference review. [Engineering standards](EngineeringStandards.md)
 
 ## Folder Convention
 

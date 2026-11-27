@@ -1,6 +1,6 @@
 # Testing — Existing Pattern Baseline
 
-For revision-3 acceptance, platform smoke tests, algorithm invariants, benchmark evidence and CI requirements see [Engineering Standards](EngineeringStandards.md) and [Platform and Demo Standards](PlatformDemoStandards.md). The historical tests have not been rerun by the roadmap update.
+This guide explains the test choices in the P01–P13 examples. Use each new module's catalog row to identify its required behaviour and primary platform. Acceptance also requires recorded results for the applicable checks. [Module catalog](MasterRoadmap.md#catalog) · [Engineering standards](EngineeringStandards.md) · [Platform and demo standards](PlatformDemoStandards.md)
 
 ## Goal
 
@@ -8,19 +8,9 @@ Tests verify behaviour, contracts, boundary conditions and failure handling.
 
 The project does not pursue coverage percentages for their own sake.
 
-## Test Pyramid
+## Choosing the test mode
 
-Prefer:
-
-```text
-        PlayMode
-       /        \
-      / EditMode \
-     /____________\
-       Pure C#
-```
-
-Most pattern logic should be testable without running a Unity scene.
+Start with EditMode tests for pure C# behaviour that can run without a Unity scene. Use PlayMode for claims that depend on a frame, the scene lifecycle or runtime interaction. A claim about the target player also needs evidence from that target. For example, the P07 Command demo can have an EditMode assertion for undo, a PlayMode check for replay cancellation, and a Web build run for its intended browser controls.
 
 ## EditMode Tests
 
@@ -167,9 +157,9 @@ Do not suppress unexpected logs merely to make tests pass.
 
 ## Foundation Smoke Tests
 
-The project includes foundation tests verifying that both EditMode and PlayMode test infrastructure are operational before pattern modules are implemented.
+The EditMode fixture executes a single NUnit assertion. The PlayMode fixture creates a GameObject, waits one frame and checks that the object exists and is active. A passing run establishes that the relevant runner executed that fixture on the recorded checkout. [EditMode fixture](../Assets/_Project/Tests/EditMode/FoundationSmokeTests.cs) · [PlayMode fixture](../Assets/_Project/Tests/PlayMode/FoundationPlayModeSmokeTests.cs)
 
-These tests should remain small and stable.
+M00-E01 inventoried the environment. Its handoff records compilation, EditMode, PlayMode and platform smoke as unrun in that episode. M00-E04 owns the baseline compile and test run. Capture the Unity version, source checkpoint, command, logs, XML counts and failures when the run takes place. [M00-E01 evidence and handoff location](Episodes/README.md#m00-e01) · [M00 task sequence](../FIRST-TASK.md)
 
 ## Coverage
 
@@ -195,4 +185,4 @@ A pattern module is not complete when:
 - Important invalid-input behaviour is untested
 - Runtime lifecycle behaviour is assumed but not verified
 
-All relevant tests must be green before the module is considered complete.
+Record actual results against the tested checkpoint. The module ledger records acceptance after the applicable behaviour, platform, review and owner approval requirements are met. [Module status](ModuleStatus.md)

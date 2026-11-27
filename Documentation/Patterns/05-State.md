@@ -1,5 +1,7 @@
 # 05 — State Pattern
 
+**P05 historical demo.** This page describes the original implementation. The course target is to demonstrate valid transitions between patrol, chase and attack in a 3D desktop stealth demo. [Pattern catalog](../MasterRoadmap.md#subject-01) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 An enemy often behaves differently depending on its current mode.

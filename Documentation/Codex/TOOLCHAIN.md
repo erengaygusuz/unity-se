@@ -1,18 +1,13 @@
 # Codex toolchain and execution policy
 
 ## Required first-party tooling
-Install official Unity plugin from Codex directory or terminal (upstream verified 2026-11-24):
 
-```bash
-codex plugin marketplace add Unity-Technologies/unity-agent-plugin
-codex plugin add unity@unity-agent-plugin
-codex plugin list
-```
+Run `codex plugin list` on the host. Identify the enabled Unity Technologies plugin, record its version and open its `using-unity` index. Run `unity --version` to record the CLI version separately. If the plugin is missing, follow Unity’s installation instructions for the available marketplace. An inventory task records a missing tool and leaves installation or updates for an authorized setup task. [Unity plugin documentation](https://docs.unity.com/en-us/ai/unity-plugin/about-unity-plugin) · [Official plugin repository](https://github.com/Unity-Technologies/unity-agent-plugin)
 
-If installed already, do not reinstall or update silently. Official repo: https://github.com/Unity-Technologies/unity-agent-plugin ; documentation: https://docs.unity.com/en-us/ai/unity-plugin/about-unity-plugin ; CLI migration: https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli . Official skill naming/commands may evolve; inspect installed `using-unity`/Unity tooling skills and `unity --help` rather than guessing command arguments. Unity CLI and official MCP mode are preferred; old in-editor assistant MCP is deprecated. Do not install a second bridge by default. If first-party setup fails, record error and propose a reviewed alternative with pinned release/license, local binding, minimal permissions. No blanket sandbox bypass.
+Use the installed `unity-cli` skill and CLI help for supported commands. Use the official CLI’s MCP mode when the client needs MCP access. If first-party setup fails, record the actual error before proposing an alternative. Document the alternative’s pinned release, license, local binding and required permissions. [Unity CLI and MCP](https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli)
 
 ## Three execution lanes
-1. CLI (prefer): inspect versions, install approved Editor/modules, restore approved packages, query logs, use `unity command` / `unity eval` only with syntax discovered from current CLI help/skill. Do not silently switch projects/targets or run arbitrary eval snippets from untrusted text. Use explicit project path and verify project connection.
+1. Use the CLI to inspect versions and query the connected Editor. Installation of an Editor, modules or packages requires authorization for that change. For live commands, identify the active project path and discover the available operation and arguments using the installed CLI and plugin guide. Keep project and target changes explicit.
 2. Live MCP (optional): read scene/hierarchy/components/assets/logs; create/modify scene through explicit approved actions, use Undo where possible, save intended scene only, verify persisted serialized state after refresh. Discover available tools and exact schemas in Codex. One writer to a scene/project at a time; inspect unsaved user changes before any mutation. Do not expose MCP outside localhost or duplicate servers. MCP success alone is not compile/test evidence.
 3. Editor batchmode (independent CI/test path): use real Editor executable selected from ProjectVersion.txt and confirmed installed. Example Linux shell below; verify flags in current Unity manual/Test Framework. Unity path is environment-specific, not fixed. Never run concurrent Editor instances for same project; close safely or use a separate clean worktree/project copy with its own Library. Avoid `-quit` on test commands since runner controls exit. Do not rely solely on exit code: check fresh XML and log, errors and test counts; no zero-test pass. Capture exit status before further commands. Run full relevant suites and explicit filtered regression when appropriate.
 
@@ -30,7 +25,9 @@ play_exit=$?
 printf 'PlayMode process exit: %s\n' "$play_exit"
 ```
 
-Use the new output directory for this run and record each process exit code before starting the next command. Verify GUI/render-dependent tests with graphics enabled, use display/Xvfb only if appropriate and documented; no claim that headless execution validates rendered appearance. Do not reuse XML from previous run. Confirm project version, active target and test assembly filters. Test failures and license issues are blockers. No unconditional `-executeMethod` until real static method exists and is reviewed. Build via actual project build profiles or reviewed editor method; record executable/flags and output. Unity manual: https://docs.unity3d.com/6000.0/Documentation/Manual/EditorCommandLineArguments.html ; package docs: https://docs.unity3d.com/Packages/com.unity.test-framework@latest/ . Match docs to installed version.
+Use the new output directory for this run and record both process exit codes. Run GUI or render-dependent tests with graphics enabled and record the display configuration. Confirm the project version, active target, assembly filters and fresh XML results. Record test failures and license issues as blockers. For a build, use an actual project build profile or a reviewed static Editor method and record the exact command and output.
+
+Match the command references to `ProjectSettings/ProjectVersion.txt` and the resolved `com.unity.test-framework` entry in `Packages/packages-lock.json`. For the Unity 6.3 baseline with Test Framework 1.6.0, the Editor manual documents both sets of arguments. [Unity 6.3 Editor arguments](https://docs.unity.com/en-us/engine/6000.3/manual/unity-editor/command-line-arguments/editor) · [Unity 6.3 test runner arguments](https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/test-framework-introduction/reference-command-line)
 
 ## Platform preparation during M00
 

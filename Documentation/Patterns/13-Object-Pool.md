@@ -1,5 +1,7 @@
 # 13 — Object Pool
 
+**P13 historical demo.** This page describes the original implementation. The course target is to reuse and reset projectiles in a 2D Android arcade shooter and observe exhaustion with a fixed creation count. [Pattern catalog](../MasterRoadmap.md#subject-02) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 Frequently creating and destroying short-lived objects can generate unnecessary allocation, initialization and destruction work.

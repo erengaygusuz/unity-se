@@ -1,5 +1,5 @@
 # Platform, Gameplay and Presentation Standards
-Revision 3 — normative for new work after owner approval.
+Use these criteria when reviewing the primary target in the [module catalog](MasterRoadmap.md#catalog). Each video records the subset actually demonstrated.
 
 ## Purpose
 Every module has one primary educational objective, a playable or interactive demonstration where meaningful, a named genre, a dimension and a primary validation target in MasterRoadmap.md. These labels are planned, not proof of compatibility. Do not force an irrelevant gameplay metaphor onto a pure algorithm or a runtime scene onto Editor-only tooling. A module may have optional secondary builds, but must never claim support without evidence.
@@ -28,6 +28,8 @@ Use puzzle/board/card, platformer, arcade/shooter, RPG, RTS/tower defense, racin
 ## Scene conventions
 Existing scene folders remain valid. For new categories use Assets/_Project/Demos/Scenes/<Category>/<ID>_<Name>/<Name>Demo.unity. A typical scene has Systems, World, Presentation, UI, Lighting and Camera roots only when useful. Use meaningful names, sensible scale/units, explicit layers and serialized references. Keep controls separated from domain logic. Scene builders belong under Editor; require an explicit save/overwrite policy and preserve current user scene on failure. Build from a clean scene without duplicates, use stable paths and GUIDs. Commit generated scenes only after review.
 Use a consistent demo HUD/launcher for ID/title, objective, controls, current metrics, reset, help and back-to-catalog. Share only infrastructure; do not force every demo into the same UI or architecture. Use Input System action maps and explicit bindings; no legacy Input API mixed accidentally. Browser and desktop layouts respond to resize; mobile layouts respect safe areas and target readable portrait/landscape settings. Use icons/text in addition to color to convey state.
+
+<a id="showcases"></a>
 
 ## Optional cross-platform showcase vertical slices (not counted in 214)
 | ID | Genre and dimension | Primary | Integrates | Evidence |

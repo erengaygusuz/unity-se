@@ -1,5 +1,7 @@
 # 06 — Strategy Pattern
 
+**P06 historical demo.** This page describes the original implementation. The course target is to switch a turret's targeting algorithm in a 2.5D Android tower defense demo without changing its caller. [Pattern catalog](../MasterRoadmap.md#subject-01) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 A weapon can perform the same high-level action — fire — using different algorithms.

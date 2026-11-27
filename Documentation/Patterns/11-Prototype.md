@@ -1,5 +1,7 @@
 # 11 — Prototype
 
+**P11 historical demo.** This page describes the original implementation. The course target is to clone configured vehicles in a 3D desktop racing demo and demonstrate independent mutable data. [Pattern catalog](../MasterRoadmap.md#subject-02) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 Creating an object can require more than choosing its concrete class.

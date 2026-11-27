@@ -1,5 +1,7 @@
 # 08 — Simple Factory
 
+**P08 historical demo.** This page describes the original implementation. The course target is to create enemies through one creation API and reject an unsupported type in a 2D Web survival demo. [Pattern catalog](../MasterRoadmap.md#subject-02) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 A spawning system often needs to create several concrete product types behind one high-level request.

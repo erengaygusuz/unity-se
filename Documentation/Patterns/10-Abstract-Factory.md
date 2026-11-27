@@ -1,5 +1,7 @@
 # 10 — Abstract Factory
 
+**P10 historical demo.** This page describes the original implementation. The course target is to create compatible faction units in a 2.5D desktop RTS and prevent mixed-family parts. [Pattern catalog](../MasterRoadmap.md#subject-02) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 A system may need to create multiple related product types that must belong to the same family.

@@ -1,63 +1,39 @@
 # Unity Software Engineering
 
-A practical computer science and software engineering reference for Unity and C# developers. Learn by implementing, testing, visualizing and explaining independent examples, from programming fundamentals to production architecture and game algorithms.
+Unity ve C# ile yazılım mühendisliğini sıfırdan öğrenmek için hazırlanan Türkçe eğitim serisi. İlk C# dersinde bir envanter eşyasını kopyalayıp miktarını değiştiriyoruz. İki değişkenin ne zaman birbirinden bağımsız davrandığını, ne zaman aynı eşyayı gösterdiğini gözlemliyoruz. İlerleyen seviyelerde aynı çalışma biçimini veri yapılarına, oyun mimarisine ve mobil oyunlara uyguluyoruz.
 
-**Scope:** 214 core modules across 23 phases, eight learning levels, plus four optional cross-platform integration showcases. **Current status:** planning revision 3; 13 historical pattern implementations require re-audit, 201 modules planned (including 28 with prior external draft packages), zero accepted under the new standard. Existing code can be retained, refactored or rebuilt. Nothing is accepted merely because it existed or a ZIP was produced.
+**İlk durak [M00-E01 · Repo ve yol haritasını okumak](Documentation/Episodes/README.md#m00-e01).** Burada bir dersin planını bulmayı, hangi çalışmanın doğrulandığını okumayı ve projenin istediği Unity sürümünü kendi kurulumunla karşılaştırmayı öğrenirsin.
 
-## Start here
+## Hangi sırayla ilerlemeliyim?
 
-| Document | Purpose |
-|---|---|
-| [Master Roadmap](Documentation/MasterRoadmap.md) | Every ID, demo genre, dimension, primary platform, level, specific acceptance and learning order |
-| [Delivery and Learning Plan](Documentation/DeliveryPlan.md) | Milestones, prerequisites, migration, career priorities and work sequence |
-| [Module Status](Documentation/ModuleStatus.md) | Authoritative revision-3 acceptance ledger |
-| [Project Rules](PROJECT_RULES.md) | Mandatory quality and owner review policy |
-| [Engineering Standards](Documentation/EngineeringStandards.md) | Architecture, code, algorithms, packages, tests, performance and delivery |
-| [Platform and Demo Standards](Documentation/PlatformDemoStandards.md) | Web, mobile, desktop and Editor verification; 2D/2.5D/3D; optional integration games |
-| [Pattern Index](Documentation/PatternIndex.md) | Historical pattern roadmap |
-| [Technology Index](Documentation/TechnologyIndex.md) | Existing technology usage and new catalog pointer |
-| [Architecture](Documentation/Architecture.md) / [Testing](Documentation/Testing.md) | Existing pattern-specific conventions, supplemented by revision 3 |
+1. **Hazırlık (M00, 5 video).** Repo ve araç envanteriyle başla. Ardından doğru Editor bağlantısını, proje dosyalarını ve ilk NUnit raporunu incele. Beşinci derste ilk C# çalışmasının başlangıç koşullarını çıkar. [Hazırlık derslerinin kapsamı](FIRST-TASK.md)
+2. **C# ile ilk kez karşılaşıyorsan** bağımsız **C# Programlamaya Giriş** listesini kullan (CF, 20 video). Değişken, atama, metot ve sınıflarla rahat çalışabildiğinde **CS01-E01** ile ana sıraya gir. [Başlangıç rehberi](START-HERE.md)
+3. **Sekiz seviyeyi öğrenme sırasıyla izle.** 214 çekirdek modül, her biri tek hedefli 492 videoya ayrılmıştır. Örneğin CS01 bir modül, CS01-E02 ise o modülün referans paylaşımını ele alan ikinci dersidir. [Sekiz seviyenin yol haritası](Documentation/MasterRoadmap.md#learning-path)
+4. **Ek projeler (X01–X04, 19 video).** Ön koşulları sağladığında tarayıcıda bir algoritma laboratuvarı, masaüstünde gizlilik ve yarış oyunları veya Android’de kule savunması üzerinde birkaç konuyu birleştirebilirsin. [Dört projenin hedefleri](Documentation/PlatformDemoStandards.md#showcases)
 
-## Curriculum
-| Phase | Track | Modules |
-|---|---|---:|
-| 01 | Fundamentals | 7 |
-| 02 | Object Creation | 6 |
-| 03 | Structural Patterns | 8 |
-| 04 | Behavioral Patterns | 7 |
-| 05 | Game Programming & Architecture Patterns | 13 |
-| 06 | Production Libraries & Technologies | 23 |
-| 07 | Architecture Examples | 10 |
-| 08 | Data Structures | 14 |
-| 09 | Sorting | 10 |
-| 10 | Searching | 8 |
-| 11 | Graph & Pathfinding | 10 |
-| 12 | Algorithm Design Techniques | 10 |
-| 13 | Game-Specific Algorithms | 12 |
-| 14 | C# Foundations | 10 |
-| 15 | Engineering Principles | 8 |
-| 16 | Unity Foundations & Mathematics | 8 |
-| 17 | Gameplay Systems | 8 |
-| 18 | Editor Tooling | 8 |
-| 19 | Mobile Development | 8 |
-| 20 | Profiling & Optimization | 8 |
-| 21 | LiveOps & Remote Content | 8 |
-| 22 | Testing, Git & Delivery | 8 |
-| 23 | Portfolio Capstones | 2 |
-| | Total | **214** |
+Yayın planında hazırlık, sekiz seviye ve ek projeler için **516 video, 10 oynatma listesine** ayrılmıştır. Bağımsız C# girişiyle toplam **11 liste ve 536 planlanmış video** ediyor.
 
-Learning starts with C#, Unity and tests; progresses through data structures, basic algorithms, SOLID/patterns, modern libraries, mobile gameplay and production; finishes with advanced algorithms, DOTS and legacy studies. Stable module IDs are not the learning order. See Master Roadmap.
+## Sekiz seviyede ne yapacağım?
 
-## Technology and compatibility
-Existing baseline: Unity 6.3 (6000.3.21f1), Built-In Render Pipeline, C#, Input System 1.20.0, NUnit/Unity Test Framework and UniTask 2.5.11. Keep the baseline until a verified upgrade is approved. New packages are planned, not installed. Use isolated sample profiles where dependencies conflict. No third-party art assets; use Unity primitives, built-in visuals and original procedural content.
+| Seviye | Konu | Planlanan çalışmadan bir örnek |
+|---|---|---|
+| [1](Documentation/MasterRoadmap.md#learn-level-1) | C# ve Unity temelleri | Eşya kopyalarını karşılaştır, sonucu bir NUnit testinde oku. |
+| [2](Documentation/MasterRoadmap.md#learn-level-2) | Veri yapıları ve temel algoritmalar | Hamle geçmişinden son hamleyi geri al, boş yığın durumunu dene. |
+| [3](Documentation/MasterRoadmap.md#learn-level-3) | Yazılım ilkeleri ve ilk tasarım desenleri | Can göstergesinin aboneliği bitince bildirim almayı bıraktığını göster. |
+| [4](Documentation/MasterRoadmap.md#learn-level-4) | İleri desenler ve Unity kütüphaneleri | Sahne kapanırken asenkron görev yüklemesini iptal et. |
+| [5](Documentation/MasterRoadmap.md#learn-level-5) | Oynanış, mimari ve Editor araçları | Eski bir kayıt dosyasını yeni veri biçimine taşı. |
+| [6](Documentation/MasterRoadmap.md#learn-level-6) | Mobil üretim, performans ve LiveOps | Match-3 oyununu Android cihazda çalıştır ve ölç. |
+| [7](Documentation/MasterRoadmap.md#learn-level-7) | İleri algoritmalar | Engelli bir haritada A* yol maliyetini Dijkstra ile karşılaştır. |
+| [8](Documentation/MasterRoadmap.md#learn-level-8) | Veri odaklı Unity ve ileri teknolojiler | Burst ile derlenen hesabın sonucunu ve süresini karşılaştır. |
 
-## Open and run
-Clone the repository, install the recorded Unity version and required target build support through Unity Hub, open the project root and allow package resolution. Existing pattern scenes live in Assets/_Project/Demos/Scenes; existing scene builders are available under Unity Design Patterns/Build Demos in the Editor. New launcher, build profiles and scenes are planned. Run tests from Window > General > Test Runner; verify actual results and Console. Platform labels are targets, not guarantees. No new build/test result is claimed by this roadmap.
+## Bugün ne hazır?
 
-## Project organization
-Assets/_Project/Runtime holds independent domain and presentation modules; Editor holds tools/builders; Demos contains scenes and materials; Tests contains EditMode, PlayMode and planned performance suites. Documentation holds the curriculum and evidence. Existing IDs, namespaces, GUIDs and history are preserved unless a reviewed change explicitly requires migration. New modules use stable category/ID folders.
+Çekirdek modül kabulü **0/214**. Çizelgede 201 modül planlanıyor, eski Design Patterns reposundan kalan 13 örnek yeniden değerlendirme bekliyor. Örneğin eski P06 sahnesi farklı ateşleme davranışlarını gösteriyor. Yeni P06 dersinin hedefi ise bir kulenin hedef seçme algoritmasını değiştirmek. Çekirdek modül durumunu ve çalışma sonunda aranan kanıtı bu iki kaynaktan kontrol edebilirsin. [Kabul çizelgesi](Documentation/ModuleStatus.md) · [Konu kataloğu](Documentation/MasterRoadmap.md#catalog)
 
-## Project principles
-One clear learning goal, correct C# core, meaningful Unity demo, documented trade-offs, reproducible tests, safe lifecycle, measured performance where relevant, target-specific evidence, owner-reviewed commits. Use the appropriate example genre and dimension (2D, 2.5D, 3D) instead of repeating identical primitive interactions. Planned primary targets: 75 Web, 70 desktop, 49 Android-first mobile, one iOS-specific, 19 Editor/test. Secondary support requires separate evidence.
+**İlk videoyu çekeceksen** dersin Türkçe anlatım kartını, başlığını, açıklamasını ve kapağını aynı kayıt klasöründe bulursun. [M00-E01 çekim dosyaları ve doğrulama kapsamı](Documentation/Episodes/README.md#m00-e01)
 
-The repository is [erengaygusuz/unity-se](https://github.com/erengaygusuz/unity-se). Start with the [course setup](START-HERE.md) and [episode recording guide](Documentation/Episodes/README.md).
+## Projeyi açmak ve katkı vermek
+
+Unity Hub’da bu repoyu proje olarak aç. Sabitlenen Editor sürümü **6000.3.21f1**. Proje Built-In Render Pipeline, Input System ve UniTask kullanıyor. Sürümleri kontrol etmek için [Editor sürüm dosyasına](ProjectSettings/ProjectVersion.txt), [paket bildirimine](Packages/manifest.json) ve [çözümlenmiş paket sürümlerine](Packages/packages-lock.json) bak.
+
+Ders hazırlayanlar için [teslim planı](Documentation/DeliveryPlan.md) ve [proje kuralları](PROJECT_RULES.md) hangi testlerin çalıştırılacağını, bağımsız incelemenin nasıl yapılacağını ve ne zaman proje sahibinin onayının alınacağını açıklar. Unity araçlarıyla çalışırken [araç zinciri rehberini](Documentation/Codex/TOOLCHAIN.md) kullan. Önceki desen sahnelerini araştırıyorsan [tarihsel dizinden](Documentation/PatternIndex.md) başla.

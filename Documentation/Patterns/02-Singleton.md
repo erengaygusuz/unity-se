@@ -1,5 +1,7 @@
 # 02 — Singleton Pattern
 
+**P02 historical demo.** This page describes the original implementation. The course target is to keep one game clock across scene reloads in a 3D desktop racing demo and reject duplicate clocks. [Pattern catalog](../MasterRoadmap.md#subject-01) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 Some systems represent a concept that should have exactly one active instance and must be reachable from many unrelated parts of an application.

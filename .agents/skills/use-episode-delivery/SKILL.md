@@ -1,7 +1,9 @@
 ---
 name: use-episode-delivery
-description: Split one authorized Unity Software Engineering module or milestone into small, independently teachable video episodes and deliver only the selected episode with tests and Turkish recording notes.
+description: Prepare and deliver one authorized Unity Software Engineering episode from the recording plan, with applicable checks, independent review and Turkish recording notes.
 ---
 
 # use-episode-delivery
-Read AGENTS.md, approved roadmap and Documentation/Codex/EPISODE-WORKFLOW.md. Use the EPISODE template, propose only the current module backlog and get owner authorization for one episode. Keep one concept and one coherent change. Implement tests with behavior, preserve demo continuity, verify applicable checks, and use independent review. Generate VIDEO-NOTES in Turkish from actual changed code, controls and evidence. Link checkpoint and results in HANDOFF. Episode readiness is not module acceptance. Stop before next episode or module. No autonomous commit/push/merge.
+Read AGENTS.md, the approved roadmap and Documentation/Codex/EPISODE-WORKFLOW.md. Find the authorized episode ID in the recording plan. Check its existing brief and handoff before editing. Propose an addition only when an objective is missing or the planned lesson needs a split. Preserve assigned IDs and playlist positions.
+
+Use the EPISODE template for the selected objective. Add tests with new behavior and run the checks relevant to the demonstration. Obtain independent review. Prepare VIDEO-NOTES in Turkish using the actual files, tools, controls and observations. Link the checkpoint and results in HANDOFF. Record episode readiness and any outstanding module gates separately. Stop for owner review before the next episode. Commit, push or merge only when authorized.

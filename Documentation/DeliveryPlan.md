@@ -1,22 +1,29 @@
 # Delivery and Learning Plan
-Revision 3. The MasterRoadmap catalog is the single source for module IDs, planned targets, specific criteria and the eight-level learning sequence. This file defines execution.
+Use the [eight-level learning sequence](MasterRoadmap.md#learning-path) to pick the next module and the [subject catalog](MasterRoadmap.md#catalog) to identify its target and acceptance criterion. This plan defines when work may advance.
 
-## Baseline audit and migration
-- Current main: Unity 6000.3.21f1, Built-In Render Pipeline, Input System 1.20.0, UniTask 2.5.11 via pinned Git dependency, existing Runtime/Editor/EditMode/PlayMode assemblies. Verify lockfile and project settings before modifying any package. Do not upgrade Unity or switch render pipeline by default.
-- The repository is erengaygusuz/unity-se. Verify the remote and branch when collecting the baseline. Namespace or assembly migration requires its own tested ADR and reference/GUID audit.
-- Historical status: P01–P13 marked complete in original PatternIndex on main. New standard requires REAUDIT for all 13; retain, refactor or rebuild each based on correctness, educational clarity, demo diversity, platform suitability and evidence. Existing status is historical, not a new pass. P14–P41 earlier review ZIPs are unaccepted drafts, not a requirement to download; regenerate directly in the repository if simpler. Do not claim source is integrated just because a draft existed.
-- Baseline inventory: enumerate tracked scenes/scripts/asmdefs/meta/docs; check missing scripts, duplicate GUIDs, package resolution, compilation, current tests and console, identify unused assets and broken paths. Record exact commit and Unity version. Preserve a baseline tag/branch only with owner approval. No destructive cleanup until dependencies and references checked.
+## Baseline and historical examples
+
+Start with the [five M00 episodes](../FIRST-TASK.md). E01 identifies the checkout, checks the catalog and inventories the pinned tools. E02 verifies the live Editor connection. E03 inspects project contents. E04 collects compile, test and smoke results. E05 consolidates the baseline and proposes the first core lesson. Each episode has its own handoff and owner decision.
+
+Record the checkout SHA, Editor and package versions from the checkout being inspected. Preserve GUIDs and check references before removing an asset or changing a namespace. P01–P13 are material from the earlier project. Assess reuse against the current lesson when its turn comes. The old P14–P41 review drafts are optional references.
 
 ## Status workflow and review
-PLANNED -> IN_PROGRESS -> REVIEW -> VERIFIED -> ACCEPTED; BLOCKED and REAUDIT can be entered with reason and next action. A historical checkmark is not ACCEPTED under revision 3. A draft archive is REVIEW only if source is actually available; otherwise record as external reference. Maintain one status per module in ModuleStatus.md; do not manually duplicate status in every document. PatternIndex may keep the historical checklist with explicit notice until individual reaudits update it. New module completion requires actual artifacts and evidence. Git branch from current main; one coherent module or foundational change per PR; owner reviews/merges. No next implementation that depends on an unaccepted prerequisite. No blanket commit of all 28 drafts. Parallel work only for truly independent modules after owner agreement.
+
+| Decision | Where to record it | Evidence needed |
+|---|---|---|
+| Episode ready for owner review | Episode brief, Turkish video notes and handoff | One observable outcome, actual checks, independent review and outstanding work |
+| Owner authorizes the next episode | Episode handoff or owner instruction | Explicit decision for the next task |
+| Core module advances | [Module Status](ModuleStatus.md) | Artifact and reason for the transition, applicable tests, target evidence and owner approval for acceptance |
+
+Module states progress from PLANNED through IN_PROGRESS, REVIEW and VERIFIED to ACCEPTED. Record the reason and next action for BLOCKED or REAUDIT. Branch from the current main or continue an approved module branch. Keep one reviewable episode change at a time. The owner controls commits and merges. An unaccepted engineering dependency requires a documented owner waiver before dependent implementation.
 
 ## Delivery milestones
 | Milestone | Scope | Exit gate |
 |---|---|---|
 | M00 | Repository identity, docs, baseline inventory, conventions, initial CI plan | Owner approves docs; baseline compile/test evidence or explicit blocker; no lost files |
-| M01 | Level 1 essentials and generic minimal harness; early audits of P01–P13 where prerequisites met | Core C#/Unity foundations, test runner, Git workflow |
+| M01 | Level 1 essentials and the smallest shared support needed by the authorized lesson | Core C#/Unity foundations, test runner, Git workflow |
 | M02 | Level 2 data structures and basic algorithms | Deterministic tests, visualizer controls and complexity explanations |
-| M03 | Level 3 SOLID, OOP and fundamentals/object creation patterns | P01–P13 reaudited; keep/refactor/rebuild decision and actual acceptance evidence |
+| M03 | Level 3 SOLID, OOP and fundamentals/object creation patterns | P01–P13 evaluated against their course targets, with decisions and actual acceptance evidence |
 | M04 | Level 4 structural/behavioral and modern libraries | P14–P34 implemented or rebuilt, tests and relevant builds; isolated packages |
 | M05 | Level 5 gameplay, mobile foundations, architecture and tooling | Independently runnable gameplay features; level editor, Android build, CI baseline |
 | M06 | Level 6 production and optimization plus CAP01/CAP02 | Actual playable mobile slices, profiling, remote content rollback and evidence |
@@ -36,13 +43,13 @@ Learning order is easy-to-hard, not phase number order. The 214 IDs stay stable.
 Prioritize C#, OOP/SOLID, clean feature architecture, DI, async/reactive lifecycle, mobile puzzle mechanics, custom level tools, input/UI, pooling/profiling, Android build, Addressables/CDN, LiveOps, QA and delivery. Record a concise architecture explanation and a code-review exercise for each capstone. Include playable builds, short demo recordings, test report and measured device performance, not a list of packages alone. Interview practice: explain trade-offs, implement a small feature without a generator, debug a failing test, and solve a basic algorithm. Employer requirements change; verify official openings independently before applying.
 
 ## Per-module work order
-1. Read catalog entry, prerequisites and PROJECT_RULES. Write brief scope, scenario, platform and invariants.
+1. Read catalog entry, prerequisites and PROJECT_RULES. Match the existing episode plan to the authorized goal. Write the scope, scenario, platform and invariants in the brief.
 2. Baseline existing code (if any); record retain/refactor/rebuild decision and reason.
 3. Design pure C# contracts, responsibilities, dependency direction and tests before UI.
 4. Implement one minimal correct example, including naive baseline if useful; test edge cases.
-5. Create a differentiated Unity scene, input, HUD and reset. Build using appropriate profile.
-6. Run compile + EditMode + PlayMode (if runtime behavior) + relevant platform smoke. Benchmark separately where required. Record logs, environment and actual results.
-7. Review code/style, lifecycle, validation, missing references, package licenses, GUIDs, docs and diff; update ModuleStatus and relevant historical index only after acceptance. Owner commits/merges according to repository policy.
+5. For a gameplay demo, build the catalog scenario with input, controls, a visible result and reset. A pure C# episode can demonstrate a test or trace. An Editor-only module demonstrates the tool operating on a sample asset. Build a player when required by the module target.
+6. For implementation, verify compilation and run the required EditMode tests. Run PlayMode tests for runtime behavior and perform the applicable target smoke checks. Benchmark separately where required. Record the exact revision, logs, environment and actual results.
+7. Review code/style, lifecycle, validation, missing references, package licenses, GUIDs, docs and diff; record the supported state and evidence in ModuleStatus. Owner commits/merges according to repository policy.
 8. If blocked, keep status non-accepted, state precise missing evidence; never fabricate pass.
 
 ## Module deliverable template

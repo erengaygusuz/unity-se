@@ -1,5 +1,7 @@
 # 01 — Component Pattern
 
+**P01 historical demo.** This page describes the original implementation. The course target is to disable one ability on a 2D Web platformer actor and show that the others still work. [Pattern catalog](../MasterRoadmap.md#subject-01) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 A common early Unity design places every responsibility inside one large `MonoBehaviour`.

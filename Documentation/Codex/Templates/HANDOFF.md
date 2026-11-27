@@ -1,10 +1,10 @@
-# Handoff — <ModuleID>-E<nn> / M00-E<nn>
+# Handoff — <EpisodeID>
 
-- Status recommendation (PLANNED / IN_PROGRESS / REVIEW / VERIFIED / BLOCKED):
+- Episode readiness (`IN_PROGRESS`, `BLOCKED` or `READY_FOR_OWNER_REVIEW`) and supporting evidence:
 - Branch, base SHA, current SHA or dirty-tree identification:
 - Summary and teaching outcome:
 - Episode brief, Turkish video notes and reproducible checkpoint links:
-- Episode readiness / remaining module gates:
+- Remaining checks for this episode:
 - Existing code decisions (retain/refactor/rebuild), deviations and rationale:
 - Changed paths and package/setting changes:
 - Prerequisites verified:
@@ -12,6 +12,7 @@
 ## Evidence (actual, not planned)
 | Check | Command / method | Environment / date | Result | Artifact or link |
 |---|---|---|---|---|
+| Episode objective | | | NOT RUN | |
 | Compile/import | | | NOT RUN | |
 | EditMode | | | NOT RUN | |
 | PlayMode | | | NOT RUN | |
@@ -29,6 +30,6 @@ Record pass/fail/skipped counts, XML freshness, Console warnings/errors and rele
 - Remaining risks, limitations, blockers and owner actions:
 
 ## Acceptance
-- Ledger update proposed/applied (only appropriate stage):
+- Core module ID, current status from [ModuleStatus](../../ModuleStatus.md), remaining module gates and any proposed update. For M00, CF or an optional X01–X04 showcase, enter “outside the core ledger”:
 - Owner approval and commit/PR status (do not invent):
 - Stop here. Suggested next episode ID only, conditional on acceptance and owner authorization.

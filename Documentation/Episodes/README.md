@@ -2,6 +2,21 @@
 
 The stable episode code identifies one teaching objective. The publishing folder and local video number identify the recording. Use the [catalog](../MasterRoadmap.md) for module scope, [delivery plan](../DeliveryPlan.md) for required dependencies and [ledger](../ModuleStatus.md) for actual acceptance. The optional CF track teaches entry-level C# independently of the eight levels.
 
+## M00-E01
+
+**Repo ve yol haritasını okumak** yaklaşık 12 dakikalık ilk çekimdir. Ekranda CS01’i önce yol haritasında, sonra kabul çizelgesinde bul. Ardından repoda yazan Editor sürümü ile bilgisayarındaki kurulumu karşılaştır. Bu dersin kanıtı Git sürümü ve araç envanteridir. Canlı Editor bağlantısı E02’nin, derleme ve Unity testleri E04’ün kapsamındadır. [Beş hazırlık dersinin hedefleri](../../FIRST-TASK.md)
+
+| Ne açacağım? | Nerede bulacağım? |
+|---|---|
+| Türkçe çekim kartı | Yayın klasörünün altında `00-hazirlik/001-m00-e01-nereden-basliyoruz/anlatim-notlari.txt` |
+| Başlık, açıklama, etiketler ve bu videonun kapağı | Çekim kartıyla aynı klasörde `youtube.txt` ve `thumbnail.jpg` |
+| Dersin kapsamı ve Türkçe anlatım metni | Yerel repoda `Documentation/Episodes/M00/` altında `M00-E01-brief.md` ve `M00-E01-video-tr.md` |
+| Gözlenen sonuçlar ve bağımsız inceleme | Yerel repoda `Documentation/Evidence/M00/M00-E01/` altında `Inventory.md` ve `Handoff.md` |
+
+E01 teslim kaydı proje sahibinin incelemesini bekliyor (`READY_FOR_OWNER_REVIEW`). Envanter hazırlanırken kullanılan belgeler [21a22c6 kaynak sürümünde](https://github.com/erengaygusuz/unity-se/tree/21a22c6119a701d7fe2acf960ea0589b41bf69c8). Yerel teslim dosyaları ve belgelerin sonraki düzenlemeleri bu sürümden sonra hazırlandı. Çekimde başka bir sürüm kullanırsan değişen adımları o sürümde tekrar doğrula ve gösterdiğin commit’i çekim fişine işle.
+
+C#’a yeni başlayanlar için yayın klasöründe ayrı bir liste var. `ek-csharp-programlamaya-giris/001-cf-e01-ilk-ornek-ve-console/` ile başla. CF-E20’den sonra CS01-E01’e dön.
+
 ## Before recording
 
 - Open the episode's publishing folder. Read its Turkish presenter notes. For the ten numbered playlists, look up the episode in the [prerequisite guide](Prerequisites.md). For the optional CF track, the “Teknik ön koşullar” line in each lesson’s notes lists the beginner lessons it uses. Check the actual evidence for each technical dependency. Reading the previous video is navigation between recordings.

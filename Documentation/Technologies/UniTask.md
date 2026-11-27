@@ -1,45 +1,16 @@
-# UniTask
+# UniTask in the P07 Command demo
 
-## Version
+## Package identity
 
-`2.5.11`
+The project consumes the MIT-licensed `com.cysharp.unitask` as a Git dependency. The manifest pins tag `2.5.11` and the lockfile records commit `2e993ff18f28c931602a07292df0b0804eebef99`. [Project manifest](../../Packages/manifest.json) · [Package lock](../../Packages/packages-lock.json)
 
-## Package
+## Following the historical implementation
 
-Package id:
+The command model executes and undoes moves in pure C#. The Unity presentation layer uses UniTask to schedule the visible replay across frames. [Historical P07 example](../Patterns/07-Command.md)
 
-`com.cysharp.unitask`
+- `CommandReplayRunner` sequences the recorded moves and camera transitions. Destroying the runner cancels the replay's token. [Replay runner](../../Assets/_Project/Runtime/Patterns/P07_Command/CommandReplayRunner.cs)
+- `CommandRobotPresenter` animates the robot between poses. Its animation takes a cancellation token so it can stop alongside the replay. [Robot presenter](../../Assets/_Project/Runtime/Patterns/P07_Command/CommandRobotPresenter.cs)
 
-The project pins UniTask to the `2.5.11` Git tag in `Packages/manifest.json`.
+## T07 course objective
 
-## License
-
-UniTask is distributed under the MIT License.
-
-The package is consumed as a project dependency and is not copied into this repository as project source code.
-
-## Why It Is Included
-
-UniTask provides production-oriented asynchronous programming integrated with the Unity PlayerLoop.
-
-The first module using it is:
-
-`07 — Command Pattern`
-
-The Command demo uses UniTask for:
-
-- Sequential replay execution
-- Frame-based presentation animation
-- Replay camera transitions
-- Cancellation
-- Cancellation tied to GameObject lifetime
-
-## Architectural Rule
-
-Core design-pattern logic must not depend on UniTask merely because the package exists.
-
-In `07 — Command`, the Command implementation is pure C#.
-
-UniTask appears only in the Unity replay and presentation layer.
-
-Later modules may use UniTask only when asynchronous Unity behaviour materially improves the educational example.
+T07 applies UniTask to loading a mission. Its catalog target is a 3D desktop adventure demo that cancels the operation on scene unload and observes exceptions. When that module is delivered, record its own test results and platform evidence. [Technology catalog](../MasterRoadmap.md#subject-06) · [Module status](../ModuleStatus.md)

@@ -1,5 +1,7 @@
 # 03 — Observer Pattern
 
+**P03 historical demo.** This page describes the original implementation. The course target is to connect a health HUD in a 2D Android action demo and show that callbacks stop after the listener unsubscribes. [Pattern catalog](../MasterRoadmap.md#subject-01) · [Module status](../ModuleStatus.md)
+
 ## Problem
 
 A subject often changes state while several unrelated systems need to react.
