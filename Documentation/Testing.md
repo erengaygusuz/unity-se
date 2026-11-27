@@ -1,4 +1,6 @@
-# Testing
+# Testing — Existing Pattern Baseline
+
+For revision-3 acceptance, platform smoke tests, algorithm invariants, benchmark evidence and CI requirements see [Engineering Standards](EngineeringStandards.md) and [Platform and Demo Standards](PlatformDemoStandards.md). The historical tests have not been rerun by the roadmap update.
 
 ## Goal
 

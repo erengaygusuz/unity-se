@@ -1,4 +1,6 @@
-# Architecture
+# Architecture — Existing Pattern Baseline
+
+For the expanded project structure, module boundaries and new package profiles see [Engineering Standards](EngineeringStandards.md). Existing architecture is a baseline, not a constraint against approved redesign.
 
 ## Overview
 
