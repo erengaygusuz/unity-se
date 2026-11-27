@@ -6,6 +6,8 @@ Single authoritative acceptance ledger for the new curriculum. Historical checkm
 - PLANNED: no accepted revision-3 implementation. P14–P41 prior external drafts may be reused or regenerated; not required downloads.
 - IN_PROGRESS / REVIEW / VERIFIED / ACCEPTED / BLOCKED: see [Delivery Plan](DeliveryPlan.md). Update evidence and decision with every status change. Only owner-approved acceptance changes count toward completion.
 
+Episode recording and publication evidence belongs in the [episode records](Episodes/README.md). Preparing metadata or a filming plan does not advance a module state.
+
 | State | Count at initialization |
 |---|---:|
 | REAUDIT | 13 |

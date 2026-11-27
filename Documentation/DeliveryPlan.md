@@ -3,7 +3,7 @@ Revision 3 — approved direction pending owner merge. The MasterRoadmap catalog
 
 ## Baseline audit and migration
 - Current main: Unity 6000.3.21f1, Built-In Render Pipeline, Input System 1.20.0, UniTask 2.5.11 via pinned Git dependency, existing Runtime/Editor/EditMode/PlayMode assemblies. Verify lockfile and project settings before modifying any package. Do not upgrade Unity or switch render pipeline by default.
-- Repository remains erengaygusuz/unity-design-patterns until owner renames it to unity-software-engineering in Settings. Preserve history and visibility. Update origin and all links after rename. No duplicate repository. Rename project display/README separately from namespaces and assembly IDs; namespace migration requires a tested ADR and reference/GUID audit.
+- The repository is erengaygusuz/unity-se. Verify the remote and branch when collecting the baseline. Namespace or assembly migration requires its own tested ADR and reference/GUID audit.
 - Historical status: P01–P13 marked complete in original PatternIndex on main. New standard requires REAUDIT for all 13; retain, refactor or rebuild each based on correctness, educational clarity, demo diversity, platform suitability and evidence. Existing status is historical, not a new pass. P14–P41 earlier review ZIPs are unaccepted drafts, not a requirement to download; regenerate directly in the repository if simpler. Do not claim source is integrated just because a draft existed.
 - Baseline inventory: enumerate tracked scenes/scripts/asmdefs/meta/docs; check missing scripts, duplicate GUIDs, package resolution, compilation, current tests and console, identify unused assets and broken paths. Record exact commit and Unity version. Preserve a baseline tag/branch only with owner approval. No destructive cleanup until dependencies and references checked.
 
@@ -13,7 +13,7 @@ PLANNED -> IN_PROGRESS -> REVIEW -> VERIFIED -> ACCEPTED; BLOCKED and REAUDIT ca
 ## Delivery milestones
 | Milestone | Scope | Exit gate |
 |---|---|---|
-| M00 | Rename, docs, baseline inventory, conventions, initial CI plan | Owner approves docs; baseline compile/test evidence or explicit blocker; no lost files |
+| M00 | Repository identity, docs, baseline inventory, conventions, initial CI plan | Owner approves docs; baseline compile/test evidence or explicit blocker; no lost files |
 | M01 | Level 1 essentials and generic minimal harness; early audits of P01–P13 where prerequisites met | Core C#/Unity foundations, test runner, Git workflow |
 | M02 | Level 2 data structures and basic algorithms | Deterministic tests, visualizer controls and complexity explanations |
 | M03 | Level 3 SOLID, OOP and fundamentals/object creation patterns | P01–P13 reaudited; keep/refactor/rebuild decision and actual acceptance evidence |
@@ -47,3 +47,5 @@ Prioritize C#, OOP/SOLID, clean feature architecture, DI, async/reactive lifecyc
 
 ## Module deliverable template
 ID/title; level and prerequisites; problem and naive approach; implementation choice/alternatives; gameplay genre, dimension, target and controls; class/scene hierarchy; API and invariants; error and edge cases; test matrix with actual outcomes; benchmark procedure and results when applicable; platform compatibility and limitations; dependencies/version/license; source references; how to run from clean clone; learn/avoid guidance; screenshots or capture if useful; reviewer/commit and acceptance date. Use English source/docs/UI labels, consistent naming and no unrelated feature creep.
+
+Recording order preserves the existing 516 positions. Optional C# foundations use separate CF codes. For individual prerequisite checks, recording checkpoints and publication evidence, follow the [episode guide](Episodes/README.md) and [prerequisite register](Episodes/Prerequisites.md).

@@ -60,4 +60,4 @@ Assets/_Project/Runtime holds independent domain and presentation modules; Edito
 ## Project principles
 One clear learning goal, correct C# core, meaningful Unity demo, documented trade-offs, reproducible tests, safe lifecycle, measured performance where relevant, target-specific evidence, owner-reviewed commits. Use the appropriate example genre and dimension (2D, 2.5D, 3D) instead of repeating identical primitive interactions. Planned primary targets: 75 Web, 70 desktop, 49 Android-first mobile, one iOS-specific, 19 Editor/test. Secondary support requires separate evidence.
 
-Repository display title is updated in this documentation. GitHub repository slug remains unity-design-patterns until the owner renames it to unity-software-engineering.
+The repository is [erengaygusuz/unity-se](https://github.com/erengaygusuz/unity-se). Start with the [course setup](START-HERE.md) and [episode recording guide](Documentation/Episodes/README.md).

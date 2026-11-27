@@ -588,3 +588,4 @@ Revision 3 · 214 core modules · 23 phases. This is a normative planning catalo
 10. T02 — Extenject
 11. T05 — UniRx
 
+The optional CF beginner route and preparation materials are publishing aids. Core module count, primary targets and acceptance criteria stay in this catalog. See the [episode guide](Episodes/README.md).
