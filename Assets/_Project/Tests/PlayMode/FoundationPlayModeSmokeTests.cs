@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace Fotbiler.UnityDesignPatterns.Tests.PlayMode
+namespace Fotbiler.UnitySoftwareEngineering.Tests.PlayMode
 {
     public sealed class FoundationPlayModeSmokeTests
     {

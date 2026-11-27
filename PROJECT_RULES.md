@@ -175,9 +175,9 @@ For a completed module use the [module documentation template](Documentation/Cod
 
 ## 12. Naming
 
-Existing pattern code uses `Fotbiler.UnityDesignPatterns.<PatternName>` and `Fotbiler.UnityDesignPatterns.Tests.<PatternName>` in its tests. Preserve these names and references when working with the historical scenes. New module code follows `Fotbiler.UnitySoftwareEngineering.<Category>.<Module>` as described in [Engineering Standards](Documentation/EngineeringStandards.md).
+Use `Fotbiler.UnitySoftwareEngineering.<Category>.<Module>` for module code. Keep tests and Editor-specific code in their appropriate assemblies as described in [Engineering Standards](Documentation/EngineeringStandards.md).
 
-Roadmap and module names should be unambiguous. Use `Simple Factory` for the centralized creation idiom demonstrated by module 08, and reserve `Factory Method` and `Abstract Factory` for their distinct patterns.
+Roadmap and module names should be unambiguous. The catalog assigns separate IDs to P08 Simple Factory, P09 Factory Method and P10 Abstract Factory. Use these names consistently in the lesson and its tests.
 
 ## 13. Git Quality Gate
 
@@ -202,11 +202,11 @@ The owner accepts a core module after the following evidence is available. An in
 1. For the authorized episode, collect the changed files, the commands and actual results, a reproducible demonstration and Turkish recording notes. A documentation-only lesson records its document or tool checks.
 2. Inspect the diff and untracked files, run `git diff --check` and obtain independent review. Fix findings and repeat the affected verification.
 3. Submit the episode handoff. Wait for the owner before moving to the next episode. Record any outstanding module-level gates.
-4. When all the module criteria are met, update [Module Status](Documentation/ModuleStatus.md) with the owner's decision and supporting evidence. If later evidence invalidates that decision, record the reason, affected check and next action there. Use the [pattern archive](Documentation/PatternIndex.md) to find earlier scenes and their guides.
+4. When all the module criteria are met, update [Module Status](Documentation/ModuleStatus.md) with the owner's decision and supporting evidence. If later evidence invalidates that decision, record the reason, affected check and next action there.
 
 ## 16. Demo Variety and Unity Feature Coverage
 
-Pattern clarity remains the highest priority, but the project should also demonstrate a broad range of Unity capabilities across the complete pattern collection.
+Select a Unity feature that makes the catalog objective observable. For a pattern module, the learner should be able to see which responsibility or behavior the pattern changes.
 
 Do not default every module to the same interaction model such as pressing a key to change the color or scale of a primitive.
 
@@ -307,7 +307,6 @@ Before implementing a new pattern, briefly compare its planned demo with recent 
 The pattern completion audit should verify both correctness and whether the demo contributes useful variety to the overall project.
 
 
-## 17. Historical examples and dependencies
+## 17. Module dependencies
 
-- P01–P13 are earlier implementations. Evaluate a proposed reuse in the relevant authorized lesson against the new demo, platform and evidence. Preserve existing GUIDs and check references before an approved migration. P14–P41 can be built directly from the catalog.
 - Use the prerequisites in the [delivery plan](Documentation/DeliveryPlan.md). Record target-specific evidence using the [platform standards](Documentation/PlatformDemoStandards.md) and pin dependencies according to [Engineering Standards](Documentation/EngineeringStandards.md). Use isolated package profiles when needed.

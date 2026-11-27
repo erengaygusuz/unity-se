@@ -5,7 +5,7 @@
 - Summary and teaching outcome:
 - Episode brief, Turkish video notes and reproducible checkpoint links:
 - Remaining checks for this episode:
-- Existing code decisions (retain/refactor/rebuild), deviations and rationale:
+- Implementation decisions, deviations from the brief and rationale:
 - Changed paths and package/setting changes:
 - Prerequisites verified:
 

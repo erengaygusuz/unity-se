@@ -86,7 +86,7 @@ Represent a sequence of moves with a stack, explore adjacent swaps and learn to 
 
 ### Level 3 — Engineering and foundational patterns
 
-Separate responsibilities and make object lifetimes explicit. P03 asks you to detach a health display from its publisher and verify that later changes produce no callback. The historical pattern demos are references for comparison.
+Separate responsibilities and make object lifetimes explicit. P03 asks you to detach a health display from its publisher and verify that later changes produce no callback.
 
 1. ENG03 — Single Responsibility
 2. ENG04 — Open Closed and Liskov
@@ -318,7 +318,7 @@ The 23 phases group related subjects for lookup. Phase 01 contains design patter
 
 Each row names the demo, genre, dimension, primary target, learning level and the specific behavior to verify. Target codes are **W** for a built Web player, **D** for desktop, **M** for Android-first mobile, **I** for iOS and **E** for Editor or tests. For E, the dimension describes the sample context. Record evidence per OS, device or browser following the [platform standards](PlatformDemoStandards.md).
 
-The [status ledger](ModuleStatus.md) identifies the historical P01–P13 examples awaiting review. Use the catalog row when choosing a course demo and the [pattern archive](PatternIndex.md) when inspecting the earlier implementation.
+Use the catalog row to choose the lesson scenario and target. Look up the same module ID in the [status ledger](ModuleStatus.md) for its implementation and acceptance record.
 
 <a id="subject-01"></a>
 

@@ -5,7 +5,7 @@
 - Base commit / branch / dirty-tree status:
 - Module catalog entry and learning level:
 - Required predecessors and their evidence/status:
-- Existing implementation: none / retain / refactor / rebuild; rationale:
+- Starting files, scene or verified prerequisite checkpoint:
 - Out of scope:
 
 ## Learning and demo contract

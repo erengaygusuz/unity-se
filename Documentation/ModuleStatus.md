@@ -2,7 +2,6 @@
 
 Look up the stable ID from the [module catalog](MasterRoadmap.md#catalog) to find its current state and evidence. This ledger covers the 214 core modules. Setup (M00), the optional beginner C# lessons (CF) and showcase projects (X01–X04) are outside that count.
 
-- REAUDIT: historical implementation on main, assess retain/refactor/rebuild.
 - PLANNED: scheduled on the learning route. Implementation and acceptance evidence are pending.
 - IN_PROGRESS / REVIEW / VERIFIED / ACCEPTED / BLOCKED: see [Delivery Plan](DeliveryPlan.md). Update evidence and decision with every status change. Only owner-approved acceptance changes count toward completion.
 
@@ -10,53 +9,52 @@ Episode recording and publication evidence belongs in the [episode records](Epis
 
 | State | Count at initialization |
 |---|---:|
-| REAUDIT | 13 |
-| PLANNED | 201 |
+| PLANNED | 214 |
 | ACCEPTED | 0 |
 
 | ID | State | Decision / evidence |
 |---|---|---|
-| P01 | REAUDIT | Historical completion on main; new evidence pending |
-| P02 | REAUDIT | Historical completion on main; new evidence pending |
-| P03 | REAUDIT | Historical completion on main; new evidence pending |
-| P04 | REAUDIT | Historical completion on main; new evidence pending |
-| P05 | REAUDIT | Historical completion on main; new evidence pending |
-| P06 | REAUDIT | Historical completion on main; new evidence pending |
-| P07 | REAUDIT | Historical completion on main; new evidence pending |
-| P08 | REAUDIT | Historical completion on main; new evidence pending |
-| P09 | REAUDIT | Historical completion on main; new evidence pending |
-| P10 | REAUDIT | Historical completion on main; new evidence pending |
-| P11 | REAUDIT | Historical completion on main; new evidence pending |
-| P12 | REAUDIT | Historical completion on main; new evidence pending |
-| P13 | REAUDIT | Historical completion on main; new evidence pending |
-| P14 | PLANNED | External draft existed; regenerate or audit if available |
-| P15 | PLANNED | External draft existed; regenerate or audit if available |
-| P16 | PLANNED | External draft existed; regenerate or audit if available |
-| P17 | PLANNED | External draft existed; regenerate or audit if available |
-| P18 | PLANNED | External draft existed; regenerate or audit if available |
-| P19 | PLANNED | External draft existed; regenerate or audit if available |
-| P20 | PLANNED | External draft existed; regenerate or audit if available |
-| P21 | PLANNED | External draft existed; regenerate or audit if available |
-| P22 | PLANNED | External draft existed; regenerate or audit if available |
-| P23 | PLANNED | External draft existed; regenerate or audit if available |
-| P24 | PLANNED | External draft existed; regenerate or audit if available |
-| P25 | PLANNED | External draft existed; regenerate or audit if available |
-| P26 | PLANNED | External draft existed; regenerate or audit if available |
-| P27 | PLANNED | External draft existed; regenerate or audit if available |
-| P28 | PLANNED | External draft existed; regenerate or audit if available |
-| P29 | PLANNED | External draft existed; regenerate or audit if available |
-| P30 | PLANNED | External draft existed; regenerate or audit if available |
-| P31 | PLANNED | External draft existed; regenerate or audit if available |
-| P32 | PLANNED | External draft existed; regenerate or audit if available |
-| P33 | PLANNED | External draft existed; regenerate or audit if available |
-| P34 | PLANNED | External draft existed; regenerate or audit if available |
-| P35 | PLANNED | External draft existed; regenerate or audit if available |
-| P36 | PLANNED | External draft existed; regenerate or audit if available |
-| P37 | PLANNED | External draft existed; regenerate or audit if available |
-| P38 | PLANNED | External draft existed; regenerate or audit if available |
-| P39 | PLANNED | External draft existed; regenerate or audit if available |
-| P40 | PLANNED | External draft existed; regenerate or audit if available |
-| P41 | PLANNED | External draft existed; regenerate or audit if available |
+| P01 | PLANNED | Not started |
+| P02 | PLANNED | Not started |
+| P03 | PLANNED | Not started |
+| P04 | PLANNED | Not started |
+| P05 | PLANNED | Not started |
+| P06 | PLANNED | Not started |
+| P07 | PLANNED | Not started |
+| P08 | PLANNED | Not started |
+| P09 | PLANNED | Not started |
+| P10 | PLANNED | Not started |
+| P11 | PLANNED | Not started |
+| P12 | PLANNED | Not started |
+| P13 | PLANNED | Not started |
+| P14 | PLANNED | Not started |
+| P15 | PLANNED | Not started |
+| P16 | PLANNED | Not started |
+| P17 | PLANNED | Not started |
+| P18 | PLANNED | Not started |
+| P19 | PLANNED | Not started |
+| P20 | PLANNED | Not started |
+| P21 | PLANNED | Not started |
+| P22 | PLANNED | Not started |
+| P23 | PLANNED | Not started |
+| P24 | PLANNED | Not started |
+| P25 | PLANNED | Not started |
+| P26 | PLANNED | Not started |
+| P27 | PLANNED | Not started |
+| P28 | PLANNED | Not started |
+| P29 | PLANNED | Not started |
+| P30 | PLANNED | Not started |
+| P31 | PLANNED | Not started |
+| P32 | PLANNED | Not started |
+| P33 | PLANNED | Not started |
+| P34 | PLANNED | Not started |
+| P35 | PLANNED | Not started |
+| P36 | PLANNED | Not started |
+| P37 | PLANNED | Not started |
+| P38 | PLANNED | Not started |
+| P39 | PLANNED | Not started |
+| P40 | PLANNED | Not started |
+| P41 | PLANNED | Not started |
 | T01 | PLANNED | Not started |
 | T02 | PLANNED | Not started |
 | T03 | PLANNED | Not started |

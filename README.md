@@ -21,19 +21,19 @@ Yayın planında hazırlık, sekiz seviye ve ek projeler için **516 video, 10 o
 | [2](Documentation/MasterRoadmap.md#learn-level-2) | Veri yapıları ve temel algoritmalar | Hamle geçmişinden son hamleyi geri al, boş yığın durumunu dene. |
 | [3](Documentation/MasterRoadmap.md#learn-level-3) | Yazılım ilkeleri ve ilk tasarım desenleri | Can göstergesinin aboneliği bitince bildirim almayı bıraktığını göster. |
 | [4](Documentation/MasterRoadmap.md#learn-level-4) | İleri desenler ve Unity kütüphaneleri | Sahne kapanırken asenkron görev yüklemesini iptal et. |
-| [5](Documentation/MasterRoadmap.md#learn-level-5) | Oynanış, mimari ve Editor araçları | Eski bir kayıt dosyasını yeni veri biçimine taşı. |
+| [5](Documentation/MasterRoadmap.md#learn-level-5) | Oynanış, mimari ve Editor araçları | Bir kayıt dosyasını veri biçiminin sonraki sürümüne taşı. |
 | [6](Documentation/MasterRoadmap.md#learn-level-6) | Mobil üretim, performans ve LiveOps | Match-3 oyununu Android cihazda çalıştır ve ölç. |
 | [7](Documentation/MasterRoadmap.md#learn-level-7) | İleri algoritmalar | Engelli bir haritada A* yol maliyetini Dijkstra ile karşılaştır. |
 | [8](Documentation/MasterRoadmap.md#learn-level-8) | Veri odaklı Unity ve ileri teknolojiler | Burst ile derlenen hesabın sonucunu ve süresini karşılaştır. |
 
 ## Bugün ne hazır?
 
-Çekirdek modül kabulü **0/214**. Çizelgede 201 modül planlanıyor, eski Design Patterns reposundan kalan 13 örnek yeniden değerlendirme bekliyor. Örneğin eski P06 sahnesi farklı ateşleme davranışlarını gösteriyor. Yeni P06 dersinin hedefi ise bir kulenin hedef seçme algoritmasını değiştirmek. Çekirdek modül durumunu ve çalışma sonunda aranan kanıtı bu iki kaynaktan kontrol edebilirsin. [Kabul çizelgesi](Documentation/ModuleStatus.md) · [Konu kataloğu](Documentation/MasterRoadmap.md#catalog)
+214 çekirdek modülün tamamı planlama aşamasında, kabul edilen modül sayısı **0/214**. Bir modül için neyin geliştirileceğini katalogda, yapılan çalışmanın sonucunu ve kanıtını kabul çizelgesinde bulabilirsin. [Konu kataloğu](Documentation/MasterRoadmap.md#catalog) · [Kabul çizelgesi](Documentation/ModuleStatus.md)
 
 **İlk videoyu çekeceksen** dersin Türkçe anlatım kartını, başlığını, açıklamasını ve kapağını aynı kayıt klasöründe bulursun. [M00-E01 çekim dosyaları ve doğrulama kapsamı](Documentation/Episodes/README.md#m00-e01)
 
 ## Projeyi açmak ve katkı vermek
 
-Unity Hub’da bu repoyu proje olarak aç. Sabitlenen Editor sürümü **6000.3.21f1**. Proje Built-In Render Pipeline, Input System ve UniTask kullanıyor. Sürümleri kontrol etmek için [Editor sürüm dosyasına](ProjectSettings/ProjectVersion.txt), [paket bildirimine](Packages/manifest.json) ve [çözümlenmiş paket sürümlerine](Packages/packages-lock.json) bak.
+Unity Hub’da bu repoyu proje olarak aç. Sabitlenen Editor sürümü **6000.3.21f1**. Görüntüleme altyapısı Built-In Render Pipeline. Editor ve paket sürümlerini kontrol etmek için [Editor sürüm dosyasına](ProjectSettings/ProjectVersion.txt), [paket bildirimine](Packages/manifest.json) ve [çözümlenmiş paket sürümlerine](Packages/packages-lock.json) bak.
 
-Ders hazırlayanlar için [teslim planı](Documentation/DeliveryPlan.md) ve [proje kuralları](PROJECT_RULES.md) hangi testlerin çalıştırılacağını, bağımsız incelemenin nasıl yapılacağını ve ne zaman proje sahibinin onayının alınacağını açıklar. Unity araçlarıyla çalışırken [araç zinciri rehberini](Documentation/Codex/TOOLCHAIN.md) kullan. Önceki desen sahnelerini araştırıyorsan [tarihsel dizinden](Documentation/PatternIndex.md) başla.
+Ders hazırlayanlar için [teslim planı](Documentation/DeliveryPlan.md) ve [proje kuralları](PROJECT_RULES.md) hangi testlerin çalıştırılacağını, bağımsız incelemenin nasıl yapılacağını ve ne zaman proje sahibinin onayının alınacağını açıklar. Unity araçlarıyla çalışırken [araç zinciri rehberini](Documentation/Codex/TOOLCHAIN.md) kullan.

@@ -10,10 +10,10 @@ The stable episode code identifies one teaching objective. The publishing folder
 |---|---|
 | Türkçe çekim kartı | Yayın klasörünün altında `00-hazirlik/001-m00-e01-nereden-basliyoruz/anlatim-notlari.txt` |
 | Başlık, açıklama, etiketler ve bu videonun kapağı | Çekim kartıyla aynı klasörde `youtube.txt` ve `thumbnail.jpg` |
-| Dersin kapsamı ve Türkçe anlatım metni | Yerel repoda `Documentation/Episodes/M00/` altında `M00-E01-brief.md` ve `M00-E01-video-tr.md` |
-| Gözlenen sonuçlar ve bağımsız inceleme | Yerel repoda `Documentation/Evidence/M00/M00-E01/` altında `Inventory.md` ve `Handoff.md` |
+| Dersin kapsamı ve Türkçe anlatım metni | [Ders hedefi](M00/M00-E01-brief.md) ve [dakika dakika anlatım](M00/M00-E01-video-tr.md) |
+| Kaynak sürümü, araç envanteri ve teslim | [Doğrulama kaydı](../Evidence/M00/M00-E01/Inventory.md) ve [teslim fişi](../Evidence/M00/M00-E01/Handoff.md) |
 
-E01 teslim kaydı proje sahibinin incelemesini bekliyor (`READY_FOR_OWNER_REVIEW`). Envanter hazırlanırken kullanılan belgeler [21a22c6 kaynak sürümünde](https://github.com/erengaygusuz/unity-se/tree/21a22c6119a701d7fe2acf960ea0589b41bf69c8). Yerel teslim dosyaları ve belgelerin sonraki düzenlemeleri bu sürümden sonra hazırlandı. Çekimde başka bir sürüm kullanırsan değişen adımları o sürümde tekrar doğrula ve gösterdiğin commit’i çekim fişine işle.
+Çekim günü kullandığın kaynak sürümünü envanterdeki tam Git SHA ile eşleştir. Kontrol sonuçlarını çekim fişine işle. Repo erişimi, kayıt tarihi ve gerçek YouTube bağlantısı yayın kaydında tutulur.
 
 C#’a yeni başlayanlar için yayın klasöründe ayrı bir liste var. `ek-csharp-programlamaya-giris/001-cf-e01-ilk-ornek-ve-console/` ile başla. CF-E20’den sonra CS01-E01’e dön.
 

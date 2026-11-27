@@ -1,13 +1,16 @@
 using NUnit.Framework;
+using UnityEditor;
 
-namespace Fotbiler.UnityDesignPatterns.Tests.EditMode
+namespace Fotbiler.UnitySoftwareEngineering.Tests.EditMode
 {
     public sealed class FoundationSmokeTests
     {
         [Test]
-        public void TestInfrastructure_CanRunEditModeTest()
+        public void StarterScene_IsAvailableInTheAssetDatabase()
         {
-            Assert.That(true, Is.True);
+            var scene = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/SampleScene.unity");
+
+            Assert.That(scene, Is.Not.Null);
         }
     }
 }

@@ -1,12 +1,11 @@
 # M00-E01 — Read the repository and environment baseline
 
-**Teaching objective.** Given the checkout, identify the exact source revision being inspected and distinguish a planned curriculum entry from evidence that a tool is present.
+**Teaching objective.** Use the source revision, the module ledger and the installed Editor to identify the course's starting point.
 
-- Authorization: the owner approved PR #1 integration followed by M00-E01. Start from merged main at `21a22c6119a701d7fe2acf960ea0589b41bf69c8` on `docs/m00-e01-environment-inventory`.
-- Audience and target: newcomers to the series. The target for this setup lesson is the repository, terminal and tool inventory. No programming background or demo scene is required.
-- Starting materials: the six governing files in FIRST-TASK.md, the official plugin, Unity CLI, the recording guide and read access to the named checkout and Editor installation.
-- Demonstration: identify the merge commit, follow CS01 from catalog to status, run the structural check, then compare the pinned Editor and Android/Web requirements with the installation.
-- Acceptance for this episode: report the real commit, status counts, prerequisite findings, tool paths/versions and unavailable observations. Provide reproducible commands, independent review and Turkish recording notes.
-- Planning allowance: 12 minutes. Live project/device connection belongs to E02, project contents to E03, and baseline compile/tests to E04. The owner authorizes each subsequent episode separately.
+- Audience: learners opening the repository for the first time.
+- Materials: the source checkout, a terminal, the six governing files named in FIRST-TASK.md, the official Unity plugin and Unity CLI.
+- Demonstration: identify the checkout, trace CS01 from the catalog to its status, run the structural check and compare the pinned Editor with the installed Android and Web tools.
+- Evidence: the source revision, observed status counts, prerequisite checks, tool paths and versions appear in the [inventory](../../Evidence/M00/M00-E01/Inventory.md).
+- Suggested length: 12 minutes. E02 verifies the live project connection, E03 inspects project contents and E04 collects the compile and test results. Each subsequent episode requires its own authorization.
 
-[Inventory and results](../../Evidence/M00/M00-E01/Inventory.md) · [Turkish presenter notes](M00-E01-video-tr.md) · [Handoff](../../Evidence/M00/M00-E01/Handoff.md)
+[Turkish recording notes](M00-E01-video-tr.md) · [Review handoff](../../Evidence/M00/M00-E01/Handoff.md)

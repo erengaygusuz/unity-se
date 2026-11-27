@@ -32,7 +32,7 @@ def main():
             ok = fail(f'{label}: expected 214 unique IDs, got {len(values)}; duplicates={dup}') and ok
         if set(values)!=set(ids):
             ok = fail(f'{label}: missing={sorted(set(ids)-set(values))}, extra={sorted(set(values)-set(ids))}') and ok
-    allowed = {'PLANNED','IN_PROGRESS','REVIEW','VERIFIED','ACCEPTED','BLOCKED','REAUDIT'}
+    allowed = {'PLANNED','IN_PROGRESS','REVIEW','VERIFIED','ACCEPTED','BLOCKED'}
     if any(s not in allowed for _,s in ledger): ok=fail('Unknown ledger state') and ok
     pos={i:n for n,i in enumerate(sequence)}
     # Explicit high-value subset, not a full dependency solver; manually inspect DeliveryPlan.

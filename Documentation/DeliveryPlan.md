@@ -1,11 +1,11 @@
 # Delivery and Learning Plan
 Use the [eight-level learning sequence](MasterRoadmap.md#learning-path) to pick the next module and the [subject catalog](MasterRoadmap.md#catalog) to identify its target and acceptance criterion. This plan defines when work may advance.
 
-## Baseline and historical examples
+## Course preparation
 
 Start with the [five M00 episodes](../FIRST-TASK.md). E01 identifies the checkout, checks the catalog and inventories the pinned tools. E02 verifies the live Editor connection. E03 inspects project contents. E04 collects compile, test and smoke results. E05 consolidates the baseline and proposes the first core lesson. Each episode has its own handoff and owner decision.
 
-Record the checkout SHA, Editor and package versions from the checkout being inspected. Preserve GUIDs and check references before removing an asset or changing a namespace. P01–P13 are material from the earlier project. Assess reuse against the current lesson when its turn comes. The old P14–P41 review drafts are optional references.
+Record the checkout SHA, Editor and package versions from the checkout being inspected. Record open prerequisites in the handoff. Use the catalog’s CS01 entry and the observed M00 results to prepare the first inventory-copy experiment.
 
 ## Status workflow and review
 
@@ -15,7 +15,7 @@ Record the checkout SHA, Editor and package versions from the checkout being ins
 | Owner authorizes the next episode | Episode handoff or owner instruction | Explicit decision for the next task |
 | Core module advances | [Module Status](ModuleStatus.md) | Artifact and reason for the transition, applicable tests, target evidence and owner approval for acceptance |
 
-Module states progress from PLANNED through IN_PROGRESS, REVIEW and VERIFIED to ACCEPTED. Record the reason and next action for BLOCKED or REAUDIT. Branch from the current main or continue an approved module branch. Keep one reviewable episode change at a time. The owner controls commits and merges. An unaccepted engineering dependency requires a documented owner waiver before dependent implementation.
+Module states progress from PLANNED through IN_PROGRESS, REVIEW and VERIFIED to ACCEPTED. Record the reason and next action for a BLOCKED module. Branch from the current main or continue an approved module branch. Keep one reviewable episode change at a time. The owner controls commits and merges. An unaccepted engineering dependency requires a documented owner waiver before dependent implementation.
 
 ## Delivery milestones
 | Milestone | Scope | Exit gate |
@@ -23,15 +23,15 @@ Module states progress from PLANNED through IN_PROGRESS, REVIEW and VERIFIED to 
 | M00 | Repository identity, docs, baseline inventory, conventions, initial CI plan | Owner approves docs; baseline compile/test evidence or explicit blocker; no lost files |
 | M01 | Level 1 essentials and the smallest shared support needed by the authorized lesson | Core C#/Unity foundations, test runner, Git workflow |
 | M02 | Level 2 data structures and basic algorithms | Deterministic tests, visualizer controls and complexity explanations |
-| M03 | Level 3 SOLID, OOP and fundamentals/object creation patterns | P01–P13 evaluated against their course targets, with decisions and actual acceptance evidence |
-| M04 | Level 4 structural/behavioral and modern libraries | P14–P34 implemented or rebuilt, tests and relevant builds; isolated packages |
+| M03 | Level 3 SOLID, OOP and fundamentals/object creation patterns | Implement P01–P13 and verify each pattern against its catalog criterion and target |
+| M04 | Level 4 structural/behavioral and modern libraries | P14–P34 implementations, test results, applicable builds and isolated package profiles |
 | M05 | Level 5 gameplay, mobile foundations, architecture and tooling | Independently runnable gameplay features; level editor, Android build, CI baseline |
 | M06 | Level 6 production and optimization plus CAP01/CAP02 | Actual playable mobile slices, profiling, remote content rollback and evidence |
 | M07 | Level 7 advanced CS and P41 | Correctness, invariants, algorithm benchmark and demonstrations |
 | M08 | Level 8 DOTS/advanced and legacy profiles | Package compatibility matrix, isolated restore and test evidence |
 | M09 | Optional X01–X04 cross-platform showcases; final public/portfolio audit | Web + desktop + mobile release evidence, license audit, reproducibility |
 
-Learning order is easy-to-hard, not phase number order. The 214 IDs stay stable. Small just-in-time prerequisite lessons may be revisited without renumbering. Existing code is not a reason to skip fundamentals. Early profile/build lessons precede claims of mobile performance. Do not wait for advanced red-black trees, DOTS or every legacy library to apply for jobs.
+Learning order is easy-to-hard, not phase number order. The 214 IDs stay stable. Small just-in-time prerequisite lessons may be revisited without renumbering. Early profile/build lessons precede claims of mobile performance. Do not wait for advanced red-black trees, DOTS or every legacy library to apply for jobs.
 
 ## Prerequisite graph (mandatory edges, not exhaustive)
 - CS01–CS07 + ENG01 before DS/S/SE; DS01 before sorting; DS03/DS04 and DS12 before graph traversal; AD01 before recursive trees/AD02; DS06 before S06/G03/G09; DS11 before G08; AD09 before DS13/DS14; AD04 before AD03; SE01 before string matching algorithms.
@@ -44,7 +44,7 @@ Prioritize C#, OOP/SOLID, clean feature architecture, DI, async/reactive lifecyc
 
 ## Per-module work order
 1. Read catalog entry, prerequisites and PROJECT_RULES. Match the existing episode plan to the authorized goal. Write the scope, scenario, platform and invariants in the brief.
-2. Baseline existing code (if any); record retain/refactor/rebuild decision and reason.
+2. Identify the episode's starting files, any prerequisite checkpoint and the observable result the learner should produce.
 3. Design pure C# contracts, responsibilities, dependency direction and tests before UI.
 4. Implement one minimal correct example, including naive baseline if useful; test edge cases.
 5. For a gameplay demo, build the catalog scenario with input, controls, a visible result and reset. A pure C# episode can demonstrate a test or trace. An Editor-only module demonstrates the tool operating on a sample asset. Build a player when required by the module target.
