@@ -2,7 +2,16 @@
 
 ## Source and curriculum
 
-Record the full Git SHA used on camera and compare the catalog, sequence and ledger at that revision. Read CS01 in the catalog and in the ledger. Run the structural and numbered-episode prerequisite checks from the course repository root.
+The verified teaching source is [`6716151ad021adc9f4b900222492fbb8f0344ea9`](https://github.com/erengaygusuz/unity-se/tree/6716151ad021adc9f4b900222492fbb8f0344ea9). On 27 November 2026 Git identified the checkout and remote. Both Python checks and the file comparisons used files exported from that exact commit with `git archive`. The workstation observations in the next section were collected separately on the same date.
+
+| Check | Observation |
+|---|---|
+| Project identity | The remote identifies `erengaygusuz/unity-se`. The six governing files, AGENTS.md, FIRST-TASK.md, the episode workflow and the recording prerequisite register were present at the source revision. |
+| Curriculum | The roadmap checker passed. All 214 module IDs, topic names and levels matched the numbered learning sequence. The ledger contained 214 PLANNED and 0 ACCEPTED. CS01 is the first core module. Its target is a 2D Web inventory demo with independent value copies and shared references. |
+| Recording prerequisites | 516 numbered episodes resolved. There were 0 unconditional later-checkpoint references and 248 conditional later-checkpoint references. The latter apply when the corresponding platform, dependency or measurement claim is made. |
+| Project configuration | ProjectVersion.txt requests Editor 6000.3.21f1. The manifest and lock agree on Input System 1.20.0. The resolved Unity Test Framework is 1.6.0. |
+
+For a repeatable source check, open a separate checkout at the full SHA above and run these commands there. Keep the current presenter notes and this evidence record open in the main checkout.
 
 ```sh
 git remote get-url origin

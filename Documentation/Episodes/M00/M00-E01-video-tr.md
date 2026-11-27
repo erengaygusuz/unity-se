@@ -14,6 +14,7 @@
 
 ## Çekim fişi
 
+- Doğrulanan çekim kaynağı [`6716151ad021adc9f4b900222492fbb8f0344ea9`](https://github.com/erengaygusuz/unity-se/tree/6716151ad021adc9f4b900222492fbb8f0344ea9). Bu sürümde 214 çekirdek modül planlandı ve kabul edilen modül sayısı 0.
 - Kaynak sürümü ve gerçek kontroller için [ders envanterini](../../Evidence/M00/M00-E01/Inventory.md) aç. Çekim günü terminaldeki SHA’yı bu kayıtla eşleştir. Çekim fişini güncel repoda açık tut. Ana dal ilerlediyse kaynak SHA’da ayrı bir çalışma kopyası aç ve bölümdeki komutları o kopyanın terminalinde çalıştır. Tek bir belgeyi okumak için ana daldan `git show <tam-SHA>:README.md` kullanabilirsin.
 - Envanter günü ve kayıt günü farklıysa ekranda gözlediğin sürümleri ve tarihi yaz. Açık Editor bağlantısı E02’nin, derleme ve test sonuçları E04’ün kapsamında.
 - Kayıt tarihi, yayın bağlantısı ve izleyicinin kaynak sürümüne erişimi yayın öncesinde doğrulanacak.
@@ -23,6 +24,8 @@
 **Başlık** — Unity Software Engineering’e nereden başlıyoruz? Repo ve yol haritasını okumak
 
 **Açıklama** — Kursun ilk C# dersini yol haritasında bulacak, durumunu kabul çizelgesinden okuyacağız. Ardından projenin istediği Unity sürümünü bilgisayarımızdaki Editor ve platform araçlarıyla karşılaştıracağız.
+
+**Dersin kaynak sürümü** — [GitHub’daki sabit kaynak](https://github.com/erengaygusuz/unity-se/tree/6716151ad021adc9f4b900222492fbb8f0344ea9). Kaynak repo özel. Herkese açık izleyici erişimini yayın öncesinde kontrol et.
 
 **Etiketler** — Unity eğitim projesi yol haritası, Unity Türkçe, Unity proje kurulumu, yol haritası, Git dalı
 

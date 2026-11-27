@@ -13,7 +13,7 @@ The stable episode code identifies one teaching objective. The publishing folder
 | Dersin kapsamı ve Türkçe anlatım metni | [Ders hedefi](M00/M00-E01-brief.md) ve [dakika dakika anlatım](M00/M00-E01-video-tr.md) |
 | Kaynak sürümü, araç envanteri ve teslim | [Doğrulama kaydı](../Evidence/M00/M00-E01/Inventory.md) ve [teslim fişi](../Evidence/M00/M00-E01/Handoff.md) |
 
-Çekim günü kullandığın kaynak sürümünü envanterdeki tam Git SHA ile eşleştir. Kontrol sonuçlarını çekim fişine işle. Repo erişimi, kayıt tarihi ve gerçek YouTube bağlantısı yayın kaydında tutulur.
+E01 için doğrulanan kaynak [`6716151`](https://github.com/erengaygusuz/unity-se/tree/6716151ad021adc9f4b900222492fbb8f0344ea9). Çekim günü kullandığın sürümü envanterdeki tam Git SHA ile eşleştir. Kontrol sonuçlarını çekim fişine işle. Repo erişimi, kayıt tarihi ve gerçek YouTube bağlantısı yayın kaydında tutulur.
 
 C#’a yeni başlayanlar için yayın klasöründe ayrı bir liste var. `ek-csharp-programlamaya-giris/001-cf-e01-ilk-ornek-ve-console/` ile başla. CF-E20’den sonra CS01-E01’e dön.
 
