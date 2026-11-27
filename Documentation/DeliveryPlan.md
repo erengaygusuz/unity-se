@@ -1,5 +1,5 @@
 # Delivery and Learning Plan
-Revision 3 — approved direction pending owner merge. The MasterRoadmap catalog is the single source for module IDs, planned targets, specific criteria and the eight-level learning sequence. This file defines execution.
+Revision 3. The MasterRoadmap catalog is the single source for module IDs, planned targets, specific criteria and the eight-level learning sequence. This file defines execution.
 
 ## Baseline audit and migration
 - Current main: Unity 6000.3.21f1, Built-In Render Pipeline, Input System 1.20.0, UniTask 2.5.11 via pinned Git dependency, existing Runtime/Editor/EditMode/PlayMode assemblies. Verify lockfile and project settings before modifying any package. Do not upgrade Unity or switch render pipeline by default.

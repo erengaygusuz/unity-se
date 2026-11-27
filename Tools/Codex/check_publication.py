@@ -53,7 +53,7 @@ def read_episode(folder, number, supplement, aggregate):
     key = f"{folder.parent.name}/{folder.name}\n\n{data.rstrip()}\n"
     check(aggregate.count(key) == 1, f"{code}: aggregate mismatch")
     notes = (folder / "anlatim-notlari.txt").read_text()
-    check(notes.splitlines()[0] == f"{code}  ·  {title}", f"{code}: note title")
+    check(notes.partition("\n")[0] == f"{code}  ·  {title}", f"{code}: note title")
     check("ÇEKİM FİŞİ" in notes and "Teknik ön koşul" in notes, f"{code}: record or prerequisites missing")
     check(1 <= len(fields["ETİKETLER"]) <= 500, f"{code}: tag length")
     return Episode(folder, code, number, title, fields["KAPAK YAZISI"], notes)
@@ -128,12 +128,16 @@ def verify(root, titles_file):
         check(len(folders) == (20 if supplement else CORE_COUNTS[i]), f"{playlist}: lesson count")
         index = (playlist / "kayit-sirasi.txt").read_text()
         check(index.count("/anlatim-notlari.txt") == len(folders), f"{playlist}: recording index length")
+        index_cursor = 0
         images = [playlist / "oynatma-listesi-kapagi.jpg"]
         for n, folder in enumerate(folders, 1):
             item = read_episode(folder, f"{n:03d}", supplement, aggregate)
             ordinal = f"CF {n:03d}" if supplement else f"{len(numbered)+1:03d}/516"
             line = f"{ordinal}  ·  Liste {item.number}  ·  {item.code}  ·  {item.title}"
-            check(f"{line}\n   {folder.name}/anlatim-notlari.txt" in index, f"{item.code}: index mismatch")
+            entry = f"{line}\n   {folder.name}/anlatim-notlari.txt"
+            offset = index.find(entry, index_cursor)
+            check(offset >= 0, f"{item.code}: missing or out-of-order recording index entry")
+            index_cursor = offset + len(entry)
             (extra if supplement else numbered).append(item)
             all_items.append(item)
             images.append(folder / "thumbnail.jpg")

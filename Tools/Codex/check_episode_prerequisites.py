@@ -79,6 +79,7 @@ def register(path, catalog, positions):
         fields = [part.strip() for part in line.strip("|").split("|")]
         require(len(fields) == 4, f"Invalid dependency row: {line}")
         targets, inputs, kind, reason = fields
+        require(targets and inputs, f"Empty target or input selector: {line}")
         require(kind in {"learn", "gate", "if"} and reason, f"Invalid dependency kind or reason: {line}")
         input_ids = [] if inputs == "-" else [
             key for token in inputs.split() for key in expand(token, catalog, positions)
@@ -89,9 +90,10 @@ def register(path, catalog, positions):
                 for ep in lessons.get(target, [target]):
                     # A course can introduce an Android or NuGet prerequisite while using the same technology.
                     specific = [key for key in input_ids if key != module_id(ep) and key != ep]
+                    if len(specific) != len(input_ids) and kind != "if" and not target_token.startswith("@"):
+                        raise ValueError(f"Self dependency: {line}")
                     if not specific and input_ids and target_token.startswith("@"):
                         continue
-                    require(specific or not input_ids or kind == "if", f"Self dependency: {line}")
                     output[ep].append({"kind": kind, "inputs": specific, "reason": reason})
     edges = {}
     future = []
