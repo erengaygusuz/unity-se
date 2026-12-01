@@ -1,11 +1,11 @@
 # Delivery and Learning Plan
-Use the [eight-level learning sequence](MasterRoadmap.md#learning-path) to pick the next module and the [subject catalog](MasterRoadmap.md#catalog) to identify its target and acceptance criterion. This plan defines when work may advance.
+Use the [ordered course roadmap](MasterRoadmap.md#learning-path) to identify the next lesson and its applicable target and acceptance criteria. This plan defines when work may advance.
 
 ## Course preparation
 
-Start with the [five M00 episodes](../FIRST-TASK.md). E01 identifies the checkout, checks the catalog and inventories the pinned tools. E02 verifies the live Editor connection. E03 inspects project contents. E04 collects compile, test and smoke results. E05 consolidates the baseline and proposes the first core lesson. Each episode has its own handoff and owner decision.
+Start with the [five M00 episodes](../FIRST-TASK.md). E01 identifies the checkout, checks the catalog and inventories the pinned tools. E02 verifies the live Editor connection. E03 inspects project contents. E04 collects compile, test and smoke results. E05 consolidates the baseline and prepares CF-E01. Complete CF-E01–CF-E20 before CS01-E01. Each episode has its own handoff and owner decision.
 
-Record the episode branch, working-tree state, Editor and package versions from the checkout being inspected. Record open prerequisites in the handoff. Use the catalog’s CS01 entry and the observed M00 results to prepare the first inventory-copy experiment.
+Record the episode branch, working-tree state, Editor and package versions from the checkout being inspected. Record open prerequisites in the handoff. Use the observed M00 results to prepare CF-E01. The CS01 inventory-copy experiment follows CF-E20.
 
 ## Status workflow and review
 
@@ -17,27 +17,17 @@ Record the episode branch, working-tree state, Editor and package versions from 
 
 Module states progress from PLANNED through IN_PROGRESS, REVIEW and VERIFIED to ACCEPTED. Record the reason and next action for a BLOCKED module. Create an exact episode-ID branch from current main. Continue it only while the same episode is in progress; retain it unchanged after approved merge. Keep one reviewable episode change at a time. The owner controls commits and merges. An unaccepted engineering dependency requires a documented owner waiver before dependent implementation.
 
-## Delivery milestones
-| Milestone | Scope | Exit gate |
-|---|---|---|
-| M00 | Repository identity, docs, baseline inventory, conventions, initial CI plan | Owner approves docs; baseline compile/test evidence or explicit blocker; no lost files |
-| M01 | Level 1 essentials and the smallest shared support needed by the authorized lesson | Core C#/Unity foundations, test runner, Git workflow |
-| M02 | Level 2 data structures and basic algorithms | Deterministic tests, visualizer controls and complexity explanations |
-| M03 | Level 3 SOLID, OOP and fundamentals/object creation patterns | Implement P01–P13 and verify each pattern against its catalog criterion and target |
-| M04 | Level 4 structural/behavioral and modern libraries | P14–P34 implementations, test results, applicable builds and isolated package profiles |
-| M05 | Level 5 gameplay, mobile foundations, architecture and tooling | Independently runnable gameplay features; level editor, Android build, CI baseline |
-| M06 | Level 6 production and optimization plus CAP01/CAP02 | Actual playable mobile slices, profiling, remote content rollback and evidence |
-| M07 | Level 7 advanced CS and P41 | Correctness, invariants, algorithm benchmark and demonstrations |
-| M08 | Level 8 DOTS/advanced and legacy profiles | Package compatibility matrix, isolated restore and test evidence |
-| M09 | Optional X01–X04 cross-platform showcases; final integration audit | Web + desktop + mobile release evidence, license audit, reproducibility |
+## Delivery order
 
-Learning order is easy-to-hard, not phase number order. The 214 IDs stay stable. Small just-in-time prerequisite lessons may be revisited without renumbering. Early profile/build lessons precede claims of mobile performance. 
+Follow sections 01–11 in [MasterRoadmap.md](MasterRoadmap.md#learning-path). Finish the five M00 lessons, then all twenty CF lessons, then the topics of sections 03–10 in their listed order. Finish X01, X02, X03 and X04 in section 11. All 536 lessons belong to the same course.
+
+Each lesson requires a reproducible outcome, relevant checks and owner review before the next lesson. Topic-level acceptance may span multiple lessons; do not confuse the two. Record blocked platform checks explicitly and never claim unsupported results. Early platform checks may be performed when required to obtain evidence without changing the learning order.
 
 ## Prerequisite graph (mandatory edges, not exhaustive)
 - CS01–CS07 + ENG01 before DS/S/SE; DS01 before sorting; DS03/DS04 and DS12 before graph traversal; AD01 before recursive trees/AD02; DS06 before S06/G03/G09; DS11 before G08; AD09 before DS13/DS14; AD04 before AD03; SE01 before string matching algorithms.
-- CS02/ENG05 before P32 and T03/T04; CS04 before P03/P04/T05/T06/T08; CS08 before T07 and async compositions; CS09 before PERF03; CS10 before jobs. T03/T04 before relevant integrated A modules; T06 before T11/R3 architecture; T12 before A02; T09 before A05; T15 before A07 and LIVE01; T21 and QA02 before A10; T20/T16 before T17, T17 before T18/T19 and A06. T23 is an optional package-tooling prerequisite only if a selected installation actually needs it; teach minimal restore before use.
+- CS02/ENG05 before P32 and T03/T04; CS04 before P03/P04/T05/T06/T08; CS08 before T07 and async compositions; CS09 before PERF03; CS10 before jobs. T03/T04 before relevant integrated A modules; T06 before T11/R3 architecture; T12 before A02; T09 before A05; T15 before A07 and LIVE01; T21 and QA02 before A10; T20/T16 before T17, T17 before T18/T19 and A06. T23 is a required lesson in section 10. If an earlier package needs its tooling, prepare the necessary restore in that earlier lesson without changing the sequence.
 - U01–U08 before runtime architecture; U03/U08 before GP input/UI; GP01 before GP02/GP03/GP04; GP05/GP06 before LiveOps and monetization; ED01–ED04 before production level editor; MOB01/MOB03/MOB04 before Android acceptance; MOB02 is independently blocked if Mac/iOS device unavailable; QA06 before QA07; PERF01 before optimization claims; T15 -> LIVE01 -> LIVE02 -> LIVE03 -> LIVE04; LIVE05/06 before LIVE07/08.
-- CAP01 requires accepted GP01/02/04/05/06/07/08, ED level authoring, selected DI/async/reactive libraries, QA01–QA08 where applicable, Android build and profiling. CAP02 requires GP03, remote content, analytics, lifecycle and rollback. An unavailable iOS device or optional legacy/DOTS module is not a hard prerequisite for Android capstones.
+- CAP01 requires accepted GP01/02/04/05/06/07/08, ED level authoring, selected DI/async/reactive libraries, QA01–QA08 where applicable, Android build and profiling. CAP02 requires GP03, remote content, analytics, lifecycle and rollback. An unavailable iOS device or unrelated legacy/DOTS topic is not a hard prerequisite for Android capstones.
 
 ## Applied integration priorities
 
@@ -54,6 +44,6 @@ Prioritize C#, OOP/SOLID, feature architecture, DI, async/reactive lifecycle, mo
 8. If blocked, keep status non-accepted, state precise missing evidence; never fabricate pass.
 
 ## Module deliverable template
-ID/title; level and prerequisites; problem and naive approach; implementation choice/alternatives; gameplay genre, dimension, target and controls; class/scene hierarchy; API and invariants; error and edge cases; test matrix with actual outcomes; benchmark procedure and results when applicable; platform compatibility and limitations; dependencies/version/license; source references; how to run from clean clone; learn/avoid guidance; screenshots or capture if useful; reviewer, episode branch and acceptance date. Use English source/docs/UI labels, consistent naming and no unrelated feature creep.
+ID/title; section and prerequisites; problem and naive approach; implementation choice/alternatives; gameplay genre, dimension, target and controls; class/scene hierarchy; API and invariants; error and edge cases; test matrix with actual outcomes; benchmark procedure and results when applicable; platform compatibility and limitations; dependencies/version/license; source references; how to run from clean clone; learn/avoid guidance; screenshots or capture if useful; reviewer, episode branch and acceptance date. Use English source/docs/UI labels, consistent naming and no unrelated feature creep.
 
-For individual technical prerequisites and episode checkpoints, follow the [episode guide](Episodes/README.md) and [prerequisite register](Episodes/Prerequisites.md). The optional C# foundations track uses separate CF IDs.
+For individual technical prerequisites and episode checkpoints, follow the [episode guide](Episodes/README.md) and [prerequisite register](Episodes/Prerequisites.md). C# Programming Fundamentals uses CF lesson IDs and is required before CS01.

@@ -31,7 +31,7 @@ Use a consistent demo HUD/launcher for ID/title, objective, controls, current me
 
 <a id="showcases"></a>
 
-## Optional cross-platform showcase vertical slices (not counted in 214)
+## Section 11 — Integration projects
 | ID | Genre and dimension | Primary | Integrates | Evidence |
 |---|---|---|---|---|
 | X01 | 2D browser puzzle/algorithm playground | Web | sorting, searching, graph, undo, UI | hosted build, browser matrix, resize, deterministic replay |
@@ -39,4 +39,4 @@ Use a consistent demo HUD/launcher for ID/title, objective, controls, current me
 | X03 | 3D desktop arcade racing | Linux/Windows | Strategy, DI, physics, camera, Game Loop, profiling | playable race, input bindings, frame-time report |
 | X04 | 2.5D mobile tower defense | Android-first | Factory, Pool, State, Strategy, waves, economy, remote levels | touch, device build, allocation and long-session report |
 
-CAP01 (2D mobile Match-3) and CAP02 (3D mobile Match-3D/LiveOps) remain core integration projects. X01–X04 are integration projects after their prerequisites and do not change the 214-module count. Use original demo IP, no cloned assets or branding. Cross-platform adaptation is a learning exercise, not an automatic release promise.
+CAP01 and CAP02 are part of section 08. Complete the four final integration projects in order, X01 through X04, after section 10. They are required course work. Use original demo IP, no cloned assets or branding. Cross-platform adaptation is a learning exercise, not an automatic release promise.

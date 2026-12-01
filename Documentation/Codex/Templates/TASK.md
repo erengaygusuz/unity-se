@@ -3,7 +3,7 @@
 ## Scope
 - Episode brief and technical documentation paths; primary teaching objective:
 - Exact episode branch / starting branch / working-tree status:
-- Module catalog entry and learning level:
+- Module catalog entry and course section:
 - Required predecessors and their evidence/status:
 - Starting files, scene or verified prerequisite checkpoint:
 - Out of scope:

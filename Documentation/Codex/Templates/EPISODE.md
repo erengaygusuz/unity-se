@@ -1,6 +1,6 @@
 # Episode brief — <ModuleID>-E<nn>
 
-- Module ID / learning level / primary platform / dimension:
+- Lesson ID / course section / related topic ID / primary platform / dimension:
 - Owner authorization / exact episode branch / starting checkpoint:
 - Primary teaching objective (one sentence):
 - Lesson title and intended audience:

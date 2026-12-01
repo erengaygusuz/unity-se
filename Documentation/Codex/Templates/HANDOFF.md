@@ -30,6 +30,6 @@ Record pass/fail/skipped counts, XML freshness, Console warnings/errors and rele
 - Remaining risks, limitations, blockers and owner actions:
 
 ## Acceptance
-- Core module ID, current status from [ModuleStatus](../../ModuleStatus.md), remaining module gates and any proposed update. For M00, CF or an optional X01–X04 showcase, enter “outside the core ledger”:
+- Lesson ID, course section, current [progress](../../ModuleStatus.md), remaining technical acceptance requirements and any proposed update:
 - Owner approval and commit/PR status (do not invent):
 - Stop here. Suggested next episode ID only, conditional on acceptance and owner authorization.

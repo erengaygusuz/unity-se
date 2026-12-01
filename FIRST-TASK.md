@@ -1,6 +1,6 @@
 # Codex task M00 — baseline audit and setup (only)
 
-M00 establishes the starting point for the course. Read [AGENTS.md](AGENTS.md) and its six governing documents. Use a branch named exactly after the authorized episode ID. Use the official Unity plugin, its CLI guidance and the project skills `use-episode-delivery`, `use-baseline-audit` and `use-unity-verification`. Follow the authorized episode’s row below. The first core implementation starts with CS01-E01 after the preparation milestone.
+M00 establishes the starting point for the course. Read [AGENTS.md](AGENTS.md) and its six governing documents. Use a branch named exactly after the authorized episode ID. Use the official Unity plugin, its CLI guidance and the project skills `use-episode-delivery`, `use-baseline-audit` and `use-unity-verification`. Follow the authorized episode’s row below. After M00-E05, complete CF-E01 through CF-E20 in order, then begin CS01-E01.
 
 ## M00 episode sequence (one at a time)
 | Episode | Scope from the audit checklist below | Technical deliverable |

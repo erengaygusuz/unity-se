@@ -2,7 +2,7 @@
 
 ## Scope
 
-The 214 core modules are organized into eight prerequisite-ordered levels and 23 subject categories. A module is the unit of final acceptance; an episode is a smaller unit of learning, implementation and review. M00 preparation, optional CF foundations and X01–X04 integration projects are outside the core count.
+The course has 11 sections and 536 planned lessons in one fixed sequence. Each lesson is one unit of learning, implementation and review; technical topic acceptance may require several lessons. Complete M00, CF, sections 03–10 and X01–X04 in that order.
 
 One authorized episode has one primary learning objective, a coherent change or observation and a reproducible outcome. Preserve stable IDs. Propose a separate approved episode when a second objective is needed; do not bulk-generate examples or advance without authorization.
 
@@ -21,7 +21,7 @@ Complete the implementation, tests, documentation and independent review on the 
 5. Obtain independent review; resolve confirmed findings and rerun affected checks. Document blockers rather than claiming a pass.
 6. Deliver the [handoff](Templates/HANDOFF.md), including branch, files, reproduction steps, actual evidence, remaining module gates and owner decision. Stop before the next episode.
 
-Store briefs as `Documentation/Episodes/<ModuleID>/<EpisodeID>-brief.md` and evidence under `Documentation/Evidence/<ModuleID>/<EpisodeID>/`. Use M00 and CF for supplementary tracks. All repository documentation is English. Keep raw builds, caches and sensitive data outside Git.
+Store briefs as `Documentation/Episodes/<ModuleID>/<EpisodeID>-brief.md` and evidence under `Documentation/Evidence/<ModuleID>/<EpisodeID>/`. Use M00 and CF for the first two sections. All repository documentation is English. Keep raw builds, caches and sensitive data outside Git.
 
 ## Example learning objectives
 
@@ -37,4 +37,4 @@ Store briefs as `Documentation/Episodes/<ModuleID>/<EpisodeID>-brief.md` and evi
 | T03-E02 | Observe a service instance within a mission scope. |
 | T03-E03 | Unload the scene and verify scope cleanup. |
 
-These are objectives, not evidence of completed implementations. Core acceptance requires the applicable tests, target evidence, independent review and owner approval as defined in the [project rules](../../PROJECT_RULES.md). Record the actual state only in [Module Status](../ModuleStatus.md).
+These are objectives, not evidence of completed implementations. Technical acceptance requires the applicable tests, target evidence, independent review and owner approval as defined in the [project rules](../../PROJECT_RULES.md). Record the actual state only in [Module Status](../ModuleStatus.md).

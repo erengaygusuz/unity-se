@@ -1,17 +1,17 @@
-# Technical prerequisites for the main learning route
+# Technical prerequisites
 
-Read this register alongside the prerequisite graph in [DeliveryPlan](../DeliveryPlan.md), the module catalog and the actual episode brief. Episode IDs remain stable. A module ID in the inputs refers to the module checkpoint. An episode ID refers only to that specific lesson. A viewer may already know a teaching input. The owner records acceptance of engineering dependencies in ModuleStatus, or an explicit waiver and its reason.
+Read this register alongside the prerequisite graph in [DeliveryPlan](../DeliveryPlan.md), the module catalog and the actual episode brief. Episode IDs remain stable. A module ID in the inputs refers to the module checkpoint. An episode ID refers only to that specific lesson. The course order applies to every learner. The owner records acceptance of engineering dependencies in ModuleStatus, or an explicit waiver and its reason.
 
 The table also identifies records to collect when an activity involves a particular package, device or performance claim. Apply those conditions when the actual example requires them. A lesson may teach a comparison procedure before the corresponding measurement baseline is available, but a performance conclusion requires PERF01 evidence first. At an early mobile or Web lesson the domain example can be taught and tested separately from final platform acceptance. Preserve an outstanding acceptance item until its device or browser evidence exists. Prepare the [Android and Web tooling during M00](../Codex/TOOLCHAIN.md#platform-preparation-during-m00). Early target runs can produce dated evidence before the corresponding build lesson is completed. Check the remaining module gates in DeliveryPlan and ModuleStatus before acceptance.
 
-Run `python3 Tools/Codex/check_episode_prerequisites.py` from the repository to check register syntax and catalog selectors. For a complete dependency-order check, optionally provide a text file containing the actual ordered episode IDs (one per line, excluding the independent CF track). With that file, use `--episode CS01-E01` or `--json` to inspect resolved prerequisites. Without it, the tool does not claim to validate all episode positions or dependency cycles. An empty teaching dependency means the lesson can introduce its own concept, not that its demo passed. Record the actual starting files, scene or checkpoint in the brief and verify that the learner can reproduce the starting state.
+Run `python3 Tools/Codex/check_episode_prerequisites.py` from the repository to check register syntax and catalog selectors. For a complete dependency-order check, optionally provide a text file containing the actual ordered episode IDs (one per line, including CF-E01–CF-E20). With that file, use `--episode CS01-E01` or `--json` to inspect resolved prerequisites. Without it, the tool does not claim to validate all episode positions or dependency cycles. An empty teaching dependency means the lesson can introduce its own concept, not that its demo passed. Record the actual starting files, scene or checkpoint in the brief and verify that the learner can reproduce the starting state.
 
 ## Reading the register
 
 - **gate** identifies a module prerequisite from DeliveryPlan or a selected integration explicitly named in the catalog.
 - **learn** identifies a concrete concept or earlier example used by a lesson. It is a preparation link, not a new module acceptance gate.
 - **if** identifies a conditional dependency or an environment requirement. Its reason states when to apply it. Record applicability and actual results in the brief.
-- Each row applies to all episodes matching its targets. Whole module selectors, inclusive same-family module ranges, individual episodes and catalog groups can be combined with spaces. `@android`, `@ios` and `@web` select planned primary targets, plus the corresponding optional showcase(s). `@libraries` selects T01–T23 and their integrated A01–A10 examples. Self-references are excluded from group rules. A dash means the check concerns an external resource or prior knowledge rather than another catalog ID.
+- Each row applies to all episodes matching its targets. Whole module selectors, inclusive same-family module ranges, individual episodes and catalog groups can be combined with spaces. `@android`, `@ios` and `@web` select planned primary targets, plus the corresponding integration projects. `@libraries` selects T01–T23 and their integrated A01–A10 examples. Self-references are excluded from group rules. A dash means the check concerns an external resource or prior knowledge rather than another catalog ID.
 - Each lesson also has its own setup and demonstration in its technical brief. Independent lessons within one module may start from the same fixture. This register only names earlier episode IDs when a specific checkpoint or concept is reused.
 
 | Targets | Inputs | Type | Why |
@@ -21,7 +21,27 @@ Run `python3 Tools/Codex/check_episode_prerequisites.py` from the repository to 
 | M00-E04 | M00-E02 M00-E03 | learn | Use the identified project and baseline test assemblies to inspect real results. |
 | M00-E05 | M00-E04 | learn | Derive the next teaching brief from the observed baseline and unresolved checks. |
 | CS01 | M00-E04 | learn | Read one expected/actual assertion and locate its result in Test Runner before copying the inventory value. |
-| CS01 | - | if | A first-time programmer should use the optional C# foundations route for variables, assignment, methods and classes, then return to CS01. |
+| CF-E01 | M00-E05 | learn | Begin C# programming after preparation. |
+| CF-E02 | CF-E01 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E03 | CF-E02 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E04 | CF-E03 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E05 | CF-E04 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E06 | CF-E05 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E07 | CF-E06 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E08 | CF-E07 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E09 | CF-E08 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E10 | CF-E09 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E11 | CF-E10 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E12 | CF-E11 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E13 | CF-E12 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E14 | CF-E13 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E15 | CF-E14 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E16 | CF-E15 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E17 | CF-E16 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E18 | CF-E17 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E19 | CF-E18 | learn | Complete the preceding C# fundamentals lesson. |
+| CF-E20 | CF-E19 | learn | Complete the preceding C# fundamentals lesson. |
+| CS01 | CF-E20 | learn | Complete the C# fundamentals section before the inventory experiments. |
 | CS01-E03 | CS01-E01 CS01-E02 | learn | A struct holding a list combines a copied value with a shared reference. |
 | CS02 | CS01 | learn | Choose between identity, copied data and shared state when modelling an ability. |
 | CS03 CS04 CS07 | CS02 | learn | The examples declare a typed container, callback signature or method boundary. |

@@ -1,6 +1,6 @@
 # Episode guide
 
-A module defines a subject, demonstration and acceptance criteria. An episode is a focused learning step within that module. The stable episode ID is also its Git branch name. Use the [catalog](../MasterRoadmap.md#catalog), [delivery plan](../DeliveryPlan.md) and [module ledger](../ModuleStatus.md) to locate objectives, prerequisites and actual progress.
+A lesson (also called an episode in the development workflow) is a focused learning step. The stable lesson ID is also its Git branch name. Follow the same [11-section roadmap](../MasterRoadmap.md) in order. Use the [catalog](../MasterRoadmap.md#catalog), [delivery plan](../DeliveryPlan.md) and [module ledger](../ModuleStatus.md) to locate objectives, prerequisites and actual progress.
 
 ## M00-E01
 
@@ -21,10 +21,10 @@ Live Editor checks belong to M00-E02, project inventory to M00-E03 and compilati
 - Refer to the completed branch for lesson source and evidence. Use branch links such as `https://github.com/erengaygusuz/unity-se/tree/M00-E01` only after the branch exists and access is verified.
 - If a correction is needed after completion, use a separate approved correction branch and document the relationship; do not silently alter the completed episode branch.
 
-The owner controls commits, pushes, merges and repository visibility unless explicitly delegated. A completed episode is not automatically an accepted core module.
+The owner controls commits, pushes, merges and repository visibility unless explicitly delegated. A completed lesson is not automatically an accepted technical topic.
 
 ## Episode deliverables
 
-Use the [brief template](../Codex/Templates/EPISODE.md) and [handoff template](../Codex/Templates/HANDOFF.md). Store the brief under `Documentation/Episodes/<ModuleID>/<EpisodeID>-brief.md` (M00 or CF for supplementary tracks). Record actual checks under `Documentation/Evidence/<ModuleID>/<EpisodeID>/` or link durable CI evidence. State the branch, starting files, Unity and package versions, actual commands, outcomes, limitations and remaining work. Do not invent missing evidence.
+Use the [brief template](../Codex/Templates/EPISODE.md) and [handoff template](../Codex/Templates/HANDOFF.md). Store the brief under `Documentation/Episodes/<ModuleID>/<EpisodeID>-brief.md` (M00 or CF for the first two sections). Record actual checks under `Documentation/Evidence/<ModuleID>/<EpisodeID>/` or link durable CI evidence. State the branch, starting files, Unity and package versions, actual commands, outcomes, limitations and remaining work. Do not invent missing evidence.
 
-Check the [technical prerequisite register](Prerequisites.md) before dependent work. The optional C# track is CF-E01–CF-E20; return to CS01-E01 afterward. The [pattern scope guide](PatternLessonScope.md) describes focused learning goals and possible follow-up exercises.
+Check the [technical prerequisite register](Prerequisites.md) before dependent work. Complete C# Programming Fundamentals (CF-E01–CF-E20) before CS01-E01; finish X01–X04 after section 10. The [pattern scope guide](PatternLessonScope.md) describes focused learning goals and possible follow-up exercises.

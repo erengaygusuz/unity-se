@@ -1,6 +1,6 @@
 # Unity Software Engineering — Project Rules
 
-These rules apply to all 214 core modules and to the applicable work in setup and optional projects. Use the [learning sequence and subject catalog](Documentation/MasterRoadmap.md#learning-path) for lesson order and the demo target, the [delivery plan](Documentation/DeliveryPlan.md) for dependencies and the [acceptance ledger](Documentation/ModuleStatus.md) for module status. The [episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md) governs one small teaching task at a time.
+These rules apply to all 11 course sections, including preparation, C# fundamentals and integration projects. Use the [ordered course roadmap](Documentation/MasterRoadmap.md#learning-path) for lesson order and the demo target, the [delivery plan](Documentation/DeliveryPlan.md) for dependencies and the [acceptance ledger](Documentation/ModuleStatus.md) for module status. The [episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md) governs one small teaching task at a time.
 
 ## 1. Project Scope
 
@@ -22,7 +22,7 @@ These rules apply to all 214 core modules and to the applicable work in setup an
 
 ## 2. Module Independence
 
-Core examples must run from their documented starting state. Name any required data, package, fixture or earlier checkpoint. Keep shared infrastructure small enough for the learner to follow the concept. Optional integration projects identify the modules they combine.
+Core examples must run from their documented starting state. Name any required data, package, fixture or earlier checkpoint. Keep shared infrastructure small enough for the learner to follow the concept. Integration projects identify the earlier topics they combine.
 
 ## 3. Educational Structure
 
@@ -189,7 +189,7 @@ Commits should represent meaningful milestones. Create one branch per episode fr
 
 ## 14. Definition of Done
 
-The owner accepts a core module after the following evidence is available. An individual episode can reach owner review earlier.
+The owner accepts a technical topic after the following evidence is available. An individual episode can reach owner review earlier.
 
 - [ ] The implementation and demonstration meet the specific criterion in the module's catalog row. Gameplay demos document controls, expected behavior and reset. Pure C# and Editor lessons show the appropriate test, trace or tool.
 - [ ] The problem, design choices, appropriate separation of logic and presentation, input validation and error handling are documented.
