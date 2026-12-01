@@ -1,39 +1,90 @@
 # Unity Software Engineering
 
-Unity ve C# ile yazılım mühendisliğini sıfırdan öğrenmek için hazırlanan Türkçe eğitim serisi. İlk C# dersinde bir envanter eşyasını kopyalayıp miktarını değiştiriyoruz. İki değişkenin ne zaman birbirinden bağımsız davrandığını, ne zaman aynı eşyayı gösterdiğini gözlemliyoruz. İlerleyen seviyelerde aynı çalışma biçimini veri yapılarına, oyun mimarisine ve mobil oyunlara uyguluyoruz.
+A practical software engineering and computer science course using C# and Unity. Learn to design, implement, test and explain software through small, reproducible examples, from fundamental programming concepts to game architecture and production systems.
 
-**İlk durak [M00-E01 · Repo ve yol haritasını okumak](Documentation/Episodes/README.md#m00-e01).** Burada bir dersin planını bulmayı, hangi çalışmanın doğrulandığını okumayı ve projenin istediği Unity sürümünü kendi kurulumunla karşılaştırmayı öğrenirsin.
+**Start with [M00-E01](Documentation/Episodes/README.md#m00-e01) and the [onboarding guide](START-HERE.md).**
 
-## Hangi sırayla ilerlemeliyim?
+## Curriculum
 
-1. **Hazırlık (M00, 5 video).** Repo ve araç envanteriyle başla. Ardından doğru Editor bağlantısını, proje dosyalarını ve ilk NUnit raporunu incele. Beşinci derste ilk C# çalışmasının başlangıç koşullarını çıkar. [Hazırlık derslerinin kapsamı](FIRST-TASK.md)
-2. **C# ile ilk kez karşılaşıyorsan** bağımsız **C# Programlamaya Giriş** listesini kullan (CF, 20 video). Değişken, atama, metot ve sınıflarla rahat çalışabildiğinde **CS01-E01** ile ana sıraya gir. [Başlangıç rehberi](START-HERE.md)
-3. **Sekiz seviyeyi öğrenme sırasıyla izle.** 214 çekirdek modül, her biri tek hedefli 492 videoya ayrılmıştır. Örneğin CS01 bir modül, CS01-E02 ise o modülün referans paylaşımını ele alan ikinci dersidir. [Sekiz seviyenin yol haritası](Documentation/MasterRoadmap.md#learning-path)
-4. **Ek projeler (X01–X04, 19 video).** Ön koşulları sağladığında tarayıcıda bir algoritma laboratuvarı, masaüstünde gizlilik ve yarış oyunları veya Android’de kule savunması üzerinde birkaç konuyu birleştirebilirsin. [Dört projenin hedefleri](Documentation/PlatformDemoStandards.md#showcases)
+The curriculum contains **214 core modules**, grouped into **23 subject categories** and arranged into **eight learning levels**. The subject catalog is a reference by topic; the learning sequence is the recommended order of study. A module defines a topic and acceptance criteria, while an episode teaches one focused part of it.
 
-Yayın planında hazırlık, sekiz seviye ve ek projeler için **516 video, 10 oynatma listesine** ayrılmıştır. Bağımsız C# girişiyle toplam **11 liste ve 536 planlanmış video** ediyor.
+| Learning track | Core modules | Planned lessons |
+|---|---:|---:|
+| Preparation (M00) | — | 5 |
+| Core curriculum (Levels 1–8) | 214 | 492 |
+| Optional integration projects (X01–X04) | — | 19 |
+| Optional beginner C# track (CF) | — | 20 |
+| Total | 214 | 536 |
 
-## Sekiz seviyede ne yapacağım?
+The main learning route contains 516 lessons; the optional beginner track adds 20.
 
-| Seviye | Konu | Planlanan çalışmadan bir örnek |
-|---|---|---|
-| [1](Documentation/MasterRoadmap.md#learn-level-1) | C# ve Unity temelleri | Eşya kopyalarını karşılaştır, sonucu bir NUnit testinde oku. |
-| [2](Documentation/MasterRoadmap.md#learn-level-2) | Veri yapıları ve temel algoritmalar | Hamle geçmişinden son hamleyi geri al, boş yığın durumunu dene. |
-| [3](Documentation/MasterRoadmap.md#learn-level-3) | Yazılım ilkeleri ve ilk tasarım desenleri | Can göstergesinin aboneliği bitince bildirim almayı bıraktığını göster. |
-| [4](Documentation/MasterRoadmap.md#learn-level-4) | İleri desenler ve Unity kütüphaneleri | Sahne kapanırken asenkron görev yüklemesini iptal et. |
-| [5](Documentation/MasterRoadmap.md#learn-level-5) | Oynanış, mimari ve Editor araçları | Bir kayıt dosyasını veri biçiminin sonraki sürümüne taşı. |
-| [6](Documentation/MasterRoadmap.md#learn-level-6) | Mobil üretim, performans ve LiveOps | Match-3 oyununu Android cihazda çalıştır ve ölç. |
-| [7](Documentation/MasterRoadmap.md#learn-level-7) | İleri algoritmalar | Engelli bir haritada A* yol maliyetini Dijkstra ile karşılaştır. |
-| [8](Documentation/MasterRoadmap.md#learn-level-8) | Veri odaklı Unity ve ileri teknolojiler | Burst ile derlenen hesabın sonucunu ve süresini karşılaştır. |
+## Learning sequence
 
-## Bugün ne hazır?
+| Level | Focus | Modules | Lessons |
+|---|---|---:|---:|
+| [1](Documentation/MasterRoadmap.md#learn-level-1) | C# and Unity essentials | 19 | 49 |
+| [2](Documentation/MasterRoadmap.md#learn-level-2) | Basic data structures and algorithms | 18 | 37 |
+| [3](Documentation/MasterRoadmap.md#learn-level-3) | Engineering principles and foundational patterns | 25 | 51 |
+| [4](Documentation/MasterRoadmap.md#learn-level-4) | Advanced patterns and modern libraries | 30 | 63 |
+| [5](Documentation/MasterRoadmap.md#learn-level-5) | Gameplay, architecture and Editor tools | 35 | 88 |
+| [6](Documentation/MasterRoadmap.md#learn-level-6) | Mobile production, performance and LiveOps | 29 | 69 |
+| [7](Documentation/MasterRoadmap.md#learn-level-7) | Advanced algorithms for games | 47 | 104 |
+| [8](Documentation/MasterRoadmap.md#learn-level-8) | Data-oriented Unity and advanced technologies | 11 | 31 |
+| Total | | 214 | 492 |
 
-214 çekirdek modülün tamamı planlama aşamasında, kabul edilen modül sayısı **0/214**. Bir modül için neyin geliştirileceğini katalogda, yapılan çalışmanın sonucunu ve kanıtını kabul çizelgesinde bulabilirsin. [Konu kataloğu](Documentation/MasterRoadmap.md#catalog) · [Kabul çizelgesi](Documentation/ModuleStatus.md)
+Topics include OOP, SOLID, design patterns, data structures, sorting/searching, graph algorithms, game architecture, dependency injection, asynchronous and reactive programming, profiling, mobile development and delivery. Examples span 2D, 2.5D and 3D, targeting Web, desktop, mobile or Editor/test environments as appropriate.
 
-**İlk videoyu çekeceksen** dersin Türkçe anlatım kartını, başlığını, açıklamasını ve kapağını aynı kayıt klasöründe bulursun. [M00-E01 çekim dosyaları ve doğrulama kapsamı](Documentation/Episodes/README.md#m00-e01)
+## How to learn
 
-## Projeyi açmak ve katkı vermek
+1. Complete the [five preparation episodes](FIRST-TASK.md).
+2. If new to C#, complete CF-E01–CF-E20 before CS01-E01.
+3. Follow the [learning sequence](Documentation/MasterRoadmap.md#learning-path). Use the [subject catalog](Documentation/MasterRoadmap.md#catalog) to find each module's scenario, target and acceptance criteria.
+4. Consult [Module Status](Documentation/ModuleStatus.md) to distinguish planned work from verified and accepted implementations.
+5. Explore the [optional integration projects](Documentation/PlatformDemoStandards.md#showcases) when their prerequisites are met.
 
-Unity Hub’da bu repoyu proje olarak aç. Sabitlenen Editor sürümü **6000.3.21f1**. Görüntüleme altyapısı Built-In Render Pipeline. Editor ve paket sürümlerini kontrol etmek için [Editor sürüm dosyasına](ProjectSettings/ProjectVersion.txt), [paket bildirimine](Packages/manifest.json) ve [çözümlenmiş paket sürümlerine](Packages/packages-lock.json) bak.
+## Episode branches
 
-Ders hazırlayanlar için [teslim planı](Documentation/DeliveryPlan.md) ve [proje kuralları](PROJECT_RULES.md) hangi testlerin çalıştırılacağını, bağımsız incelemenin nasıl yapılacağını ve ne zaman proje sahibinin onayının alınacağını açıklar. Unity araçlarıyla çalışırken [araç zinciri rehberini](Documentation/Codex/TOOLCHAIN.md) kullan.
+Each episode has its own Git branch named exactly after its stable ID, such as `M00-E01`, `CS01-E01` or `CF-E01`. Branches are created from `main`, reviewed and merged, then retained unchanged. Use the branch for the lesson you want to study. The `main` branch contains the integrated course. No numerical prefix or Git tag is required.
+
+Once an episode branch exists and is accessible, clone it using its name:
+
+```sh
+git clone --branch M00-E01 --single-branch https://github.com/erengaygusuz/unity-se.git
+```
+
+See the [episode guide](Documentation/Episodes/README.md) for branch conventions. The example does not imply the branch already exists.
+
+## Getting started
+
+- Unity Editor **6000.3.21f1 (Unity 6.3)**, Built-In Render Pipeline.
+- C#, Input System 1.20.0 and Unity Test Framework 1.6.0 at the baseline.
+- Git and Python 3 for source control and curriculum checks.
+- Android and Web Build Support when required by the lesson.
+
+Open the repository root with Unity Hub using the specified Editor version and allow packages to resolve. Inspect [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt), [manifest.json](Packages/manifest.json) and [packages-lock.json](Packages/packages-lock.json). Run applicable tests through Window > General > Test Runner.
+
+```sh
+python3 Tools/Codex/check_roadmap.py
+```
+
+This checks curriculum structure, not Unity compilation or platform compatibility. Libraries are introduced when needed; a planned target is not proof of support.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [Start here](START-HERE.md) | Onboarding and first steps |
+| [Master roadmap](Documentation/MasterRoadmap.md) | Learning order, subject categories and module catalog |
+| [Module status](Documentation/ModuleStatus.md) | Implementation and acceptance evidence |
+| [Delivery plan](Documentation/DeliveryPlan.md) | Milestones, dependencies and review |
+| [Project rules](PROJECT_RULES.md) | Quality and acceptance requirements |
+| [Engineering standards](Documentation/EngineeringStandards.md) | Code, architecture, algorithms and dependencies |
+| [Architecture](Documentation/Architecture.md) | Domain, presentation and test boundaries |
+| [Testing](Documentation/Testing.md) | Verification practices |
+| [Error handling](Documentation/ErrorHandling.md) | Validation and failure contracts |
+| [Platform standards](Documentation/PlatformDemoStandards.md) | Target-specific evidence and demo conventions |
+| [Episode guide](Documentation/Episodes/README.md) | Lesson scope and branch workflow |
+| [Episode prerequisites](Documentation/Episodes/Prerequisites.md) | Technical preparation and dependencies |
+| [Contributor instructions](AGENTS.md) and [toolchain](Documentation/Codex/TOOLCHAIN.md) | Development and verification tooling |
+
+All repository documentation, source code and demo UI use English. The curriculum starts from a minimal Unity project; consult the status ledger for actual progress.

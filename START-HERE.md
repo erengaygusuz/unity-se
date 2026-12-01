@@ -1,34 +1,38 @@
-# Unity Software Engineering’e başlarken
+# Start here
 
-İlk günün sonunda iki şeyi bulabilmelisin. Birincisi, ilk C# dersinde ne öğreneceğin. İkincisi, o dersin hangi kısmının gerçekten doğrulandığı. Tüm seriyi bir arada görmek için [kursun ana sayfasını](README.md) aç.
+Use this guide to begin Unity Software Engineering. The [course overview](README.md) explains the curriculum structure.
 
-## İzleyici olarak nereden başlayacağım?
+## Learning path
 
-1. [M00-E01](Documentation/Episodes/README.md#m00-e01) ile başla. Proje kökünde bir terminal aç. [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt) içindeki Editor sürümünü Unity Hub’da kurulu sürümle karşılaştır.
-2. [Seviye 1](Documentation/MasterRoadmap.md#learn-level-1) altında CS01’i bul. Katalogda bir envanter eşyasının kopyalanması örneğini, [kabul çizelgesinde](Documentation/ModuleStatus.md) ise aynı kimliğin güncel durumunu görürsün.
-3. [Beş hazırlık dersini](FIRST-TASK.md) sırayla takip et. M00-E04 için planlanan çalışma, testleri çalıştırmak ve bir NUnit sonucunda beklenen değerle gözlenen değeri okumak. Değişken, atama, metot ve sınıf kavramlarını ilk kez görüyorsan ilk çekirdek dersten önce CF-E01–CF-E20 arasındaki **C# Programlamaya Giriş** listesini kullan.
-4. **CS01-E01** başlarken tahminini yaz. Bir eşyayı temsil eden struct’ı kopyalayıp kopyadaki miktarı değiştirirsen ilk eşyada ne görürsün? CS01-E02’de aynı deneyi bir class ile yapacaksın. CS01-E03’te kopyalanan struct’ın içindeki listeyi değiştirdiğinde ne olacağını inceleyeceksin. [Öğrenme sırası](Documentation/MasterRoadmap.md#learning-path)
+1. Start with [M00-E01](Documentation/Episodes/README.md#m00-e01). Compare the version in [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt) with the Editor installed through Unity Hub.
+2. Follow the [five preparation episodes](FIRST-TASK.md) in order. M00-E04 introduces Unity Test Runner and NUnit assertions.
+3. If variables, assignment, methods and classes are unfamiliar, complete the optional CF-E01–CF-E20 track before starting CS01.
+4. Find CS01 in [Level 1](Documentation/MasterRoadmap.md#learn-level-1), inspect its catalog row and look up the same ID in [Module Status](Documentation/ModuleStatus.md).
+5. In CS01-E01, predict what happens when an inventory struct is copied and the copy's quantity changes. CS01-E02 repeats the experiment with a class; CS01-E03 examines a reference field inside a copied struct.
 
-Bilgisayarında ripgrep kuruluysa, CS01’in hedefini ve güncel durumunu terminalde yan yana okuyabilirsin. Başka bir çekirdek modülü aramak için kimliği değiştir.
+## Source branches
+
+The branch name is the episode ID. For example, use `CS01-E01` for the first value-type lesson once the branch exists.
 
 ```sh
-rg '^\| CS01 \|' Documentation/MasterRoadmap.md Documentation/ModuleStatus.md
+git fetch origin
+git switch CS01-E01
 ```
 
-## Eğitmen olarak ilk kaydı nasıl açacağım?
+If the branch is not yet available, consult the status ledger and continue with the available prerequisite lessons. Completed branches are retained unchanged. See the [episode guide](Documentation/Episodes/README.md).
 
-[M00-E01 çekim dosyalarını](Documentation/Episodes/README.md#m00-e01) bul. Ayrı yayın klasöründeki `anlatim-notlari.txt` ekranda neyi hangi sırayla göstereceğini anlatır. `youtube.txt` başlığı, açıklamayı ve etiketleri, `thumbnail.jpg` ise o videonun kapağını içerir. Kayda başlamadan önce ekranda açtığın Git sürümünü çekim fişindeki sürümle eşleştir. Sonraki dersler için gereken kavram ve kontroller [ön koşul çizelgesinde](Documentation/Episodes/Prerequisites.md) yer alır.
+## Check the environment
 
-## Repoda bir ders üzerinde nasıl çalışacağım?
-
-[AGENTS.md](AGENTS.md), [proje kuralları](PROJECT_RULES.md) ve [bölüm teslim akışını](Documentation/Codex/EPISODE-WORKFLOW.md) oku. Hazırlık aşamasında her dersin sınırını [FIRST-TASK.md](FIRST-TASK.md) tanımlar. Düzenleme yapmadan önce onay verilen dersin kimliğini ve tek öğrenme hedefini çekim kartıyla eşleştir. Unity kontrolleri için [araç zinciri rehberini](Documentation/Codex/TOOLCHAIN.md) kullan.
-
-Repo kökünde aşağıdaki komutlarla açık dalı, kaynak sürümünü ve müfredatın yapısını kontrol edebilirsin.
+From the repository root:
 
 ```sh
+git remote get-url origin
 git status --short --branch
-git rev-parse HEAD
 python3 Tools/Codex/check_roadmap.py
 ```
 
-Son komut katalogdaki modül kimliklerini, öğrenme sırasını, durum çizelgesini ve seçili ön koşulları kontrol eder. Derleme, Test Runner ve hedef cihaz sonuçlarını ilgili dersin kanıt dosyasında bulursun.
+The last command checks module IDs, learning order, the status ledger and selected prerequisites. It does not run Unity tests.
+
+## Contribute
+
+Read [AGENTS.md](AGENTS.md), [project rules](PROJECT_RULES.md), [engineering standards](Documentation/EngineeringStandards.md) and the [episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md). Use the [toolchain guide](Documentation/Codex/TOOLCHAIN.md) for actual Unity operations. Work on one authorized episode at a time and record its evidence.
