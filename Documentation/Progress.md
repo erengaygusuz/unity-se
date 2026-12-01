@@ -5,7 +5,7 @@ Progress follows the [course roadmap](MasterRoadmap.md). Topic-level acceptance 
 - PLANNED: scheduled on the learning route. Implementation and acceptance evidence are pending.
 - IN_PROGRESS / REVIEW / VERIFIED / ACCEPTED / BLOCKED: see [Delivery Plan](DeliveryPlan.md). Update evidence and decision with every status change. Only owner-approved acceptance changes count toward completion.
 
-Episode scope, branch and technical evidence belong in the [episode records](Episodes/README.md). Planning an episode does not advance a module state.
+Episode scope, branch and technical evidence belong in the [episode records](Codex/EPISODE-WORKFLOW.md). Planning a lesson does not advance its technical acceptance state.
 
 | State | Topic count at initialization |
 |---|---:|

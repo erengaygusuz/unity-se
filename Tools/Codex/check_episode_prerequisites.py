@@ -48,6 +48,8 @@ def inventory(path, catalog):
     require(ordered[:5] == [f"M00-E{i:02}" for i in range(1, 6)], "Preparation order differs")
     require(ordered[5:25] == [f"CF-E{i:02}" for i in range(1, 21)], "C# fundamentals order differs")
     require(list(dict.fromkeys(map(module_id, ordered))) == list(catalog), "Topic order differs from roadmap")
+    rank = {topic: index for index, topic in enumerate(catalog)}
+    require(ordered == sorted(ordered, key=lambda ep: (rank[module_id(ep)], ep)), "Lessons must be contiguous and sequential within each topic")
     for topic in catalog:
         actual = [ep for ep in ordered if module_id(ep) == topic]
         require(actual == [f"{topic}-E{i:02}" for i in range(1, len(actual)+1)], f"Lesson numbering differs for {topic}")

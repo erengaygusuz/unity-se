@@ -26,7 +26,7 @@ Start with [M00-E01](Documentation/MasterRoadmap.md#section-01) and follow the c
 | | **Total** | **536** | **1–536** |
 
 
-The [complete roadmap](Documentation/MasterRoadmap.md) lists the topics in teaching order. [Progress](Documentation/ModuleStatus.md) records verified work.
+The [complete roadmap](Documentation/MasterRoadmap.md) lists the topics in teaching order. [Progress](Documentation/Progress.md) records verified work.
 
 ## Episode branches
 
@@ -58,7 +58,7 @@ This checks curriculum structure, not Unity compilation or platform compatibilit
 ## Documentation
 
 - [Course roadmap](Documentation/MasterRoadmap.md) — what to learn and in which order.
-- [Progress](Documentation/ModuleStatus.md) — what has been completed.
+- [Progress](Documentation/Progress.md) — what has been completed.
 - [Engineering standards](Documentation/EngineeringStandards.md) and [contributor instructions](AGENTS.md) — technical guidance for contributors.
 
 All repository documentation, code and demo UI use English.

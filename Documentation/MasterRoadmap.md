@@ -24,7 +24,7 @@ Follow the sections in the order shown below, from the first preparation lesson 
 
 ## Section details
 
-The following tables list topics in teaching order. A topic may span several lessons. The technical identifiers and checks help contributors reproduce the examples; learners can follow the headings from top to bottom. Target codes: W = Web, D = desktop, M = Android, I = iOS, E = Editor/tests. See [platform standards](PlatformDemoStandards.md) for verification requirements and [progress](ModuleStatus.md) for actual completion.
+The following tables list topics in teaching order. A topic may span several lessons. The technical identifiers and checks help contributors reproduce the examples; learners can follow the headings from top to bottom. Target codes: W = Web, D = desktop, M = Android, I = iOS, E = Editor/tests. See [platform standards](PlatformDemoStandards.md) for verification requirements and [progress](Progress.md) for actual completion.
 
 <a id="section-01"></a>
 
@@ -346,6 +346,6 @@ See [integration project requirements](PlatformDemoStandards.md#showcases) for t
 ## Technical references
 
 - [Technical prerequisites](Episodes/Prerequisites.md)
-- [Progress and acceptance](ModuleStatus.md)
+- [Progress and acceptance](Progress.md)
 - [Episode branch and delivery workflow](Codex/EPISODE-WORKFLOW.md)
 

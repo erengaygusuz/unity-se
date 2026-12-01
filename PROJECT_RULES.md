@@ -1,6 +1,6 @@
 # Unity Software Engineering — Project Rules
 
-These rules apply to all 11 course sections, including preparation, C# fundamentals and integration projects. Use the [ordered course roadmap](Documentation/MasterRoadmap.md#learning-path) for lesson order and the demo target, the [delivery plan](Documentation/DeliveryPlan.md) for dependencies and the [acceptance ledger](Documentation/ModuleStatus.md) for module status. The [episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md) governs one small teaching task at a time.
+These rules apply to all 11 course sections, including preparation, C# fundamentals and integration projects. Use the [ordered course roadmap](Documentation/MasterRoadmap.md#learning-path) for lesson order and the demo target, the [delivery plan](Documentation/DeliveryPlan.md) for dependencies and the [acceptance ledger](Documentation/Progress.md) for module status. The [episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md) governs one small teaching task at a time.
 
 ## 1. Project Scope
 
@@ -202,7 +202,7 @@ The owner accepts a technical topic after the following evidence is available. A
 1. For the authorized episode, collect the changed files, the commands and actual results, a reproducible demonstration and technical lesson documentation. A documentation-only lesson records its document or tool checks.
 2. Inspect the diff and untracked files, run `git diff --check` and obtain independent review. Fix findings and repeat the affected verification.
 3. Submit the episode handoff. Wait for the owner before moving to the next episode. Record any outstanding module-level gates.
-4. When all the module criteria are met, update [Module Status](Documentation/ModuleStatus.md) with the owner's decision and supporting evidence. If later evidence invalidates that decision, record the reason, affected check and next action there.
+4. When all the module criteria are met, update [Progress](Documentation/Progress.md) with the owner's decision and supporting evidence. If later evidence invalidates that decision, record the reason, affected check and next action there.
 
 ## 16. Demo Variety and Unity Feature Coverage
 

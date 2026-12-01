@@ -13,7 +13,7 @@ Record the episode branch, working-tree state, Editor and package versions from 
 |---|---|---|
 | Episode ready for owner review | Episode brief and technical handoff | One observable outcome, actual checks, independent review and outstanding work |
 | Owner authorizes the next episode | Episode handoff or owner instruction | Explicit decision for the next task |
-| Core module advances | [Module Status](ModuleStatus.md) | Artifact and reason for the transition, applicable tests, target evidence and owner approval for acceptance |
+| Core module advances | [Progress](Progress.md) | Artifact and reason for the transition, applicable tests, target evidence and owner approval for acceptance |
 
 Module states progress from PLANNED through IN_PROGRESS, REVIEW and VERIFIED to ACCEPTED. Record the reason and next action for a BLOCKED module. Create an exact episode-ID branch from current main. Continue it only while the same episode is in progress; retain it unchanged after approved merge. Keep one reviewable episode change at a time. The owner controls commits and merges. An unaccepted engineering dependency requires a documented owner waiver before dependent implementation.
 
@@ -40,7 +40,7 @@ Prioritize C#, OOP/SOLID, feature architecture, DI, async/reactive lifecycle, mo
 4. Implement one minimal correct example, including naive baseline if useful; test edge cases.
 5. For a gameplay demo, build the catalog scenario with input, controls, a visible result and reset. A pure C# episode can demonstrate a test or trace. An Editor-only module demonstrates the tool operating on a sample asset. Build a player when required by the module target.
 6. For implementation, verify compilation and run the required EditMode tests. Run PlayMode tests for runtime behavior and perform the applicable target smoke checks. Benchmark separately where required. Record the episode branch, working-tree state, logs, environment and actual results.
-7. Review code/style, lifecycle, validation, missing references, package licenses, GUIDs, docs and diff; record the supported state and evidence in ModuleStatus. Owner commits/merges according to repository policy.
+7. Review code/style, lifecycle, validation, missing references, package licenses, GUIDs, docs and diff; record the supported state and evidence in Progress. Owner commits/merges according to repository policy.
 8. If blocked, keep status non-accepted, state precise missing evidence; never fabricate pass.
 
 ## Module deliverable template

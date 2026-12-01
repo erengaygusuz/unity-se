@@ -45,7 +45,7 @@ A module starts with a question the learner can answer by changing an input and 
 
 ### Start with the behavior
 
-For CS01-E01 the question is whether changing the quantity on a copied inventory item also changes the original. A struct with a numeric quantity and a test that reads both quantities are enough to exercise the behavior. CS01-E02 uses a class so the learner can observe two references to one instance. CS01 as a whole has a 2D Web demonstration and a separate player verification target. [C# foundations](MasterRoadmap.md#subject-14)
+For CS01-E01 the question is whether changing the quantity on a copied inventory item also changes the original. A struct with a numeric quantity and a test that reads both quantities are enough to exercise the behavior. CS01-E02 uses a class so the learner can observe two references to one instance. CS01 as a whole has a 2D Web demonstration and a separate player verification target. [C# foundations](MasterRoadmap.md#section-03)
 
 Keep rules that can run independently of Unity in ordinary C#. Pass the inputs into the operation and make its result inspectable. Add time, random or storage dependencies at the point where a lesson actually needs them.
 
@@ -89,7 +89,7 @@ In M00-E04, select the EditMode smoke fixture in Test Runner and locate its NUni
 
 Record the checkout, exact Editor version, commands, process exit codes, fresh XML output and passed, failed and skipped counts. An empty suite means that no test ran. A failed required test or unavailable required environment remains visible in the handoff. [preparation tasks](DeliveryPlan.md#preparation-tasks) · [Toolchain and test commands](Codex/TOOLCHAIN.md)
 
-A later core module reaches acceptance when its tests pass, its catalog and platform criteria are verified, an independent reviewer has reviewed the change and the owner approves. Record the decision and evidence against the completed episode branch. [Platform standards](PlatformDemoStandards.md) · [Module status](ModuleStatus.md)
+A later core module reaches acceptance when its tests pass, its catalog and platform criteria are verified, an independent reviewer has reviewed the change and the owner approves. Record the decision and evidence against the completed episode branch. [Platform standards](PlatformDemoStandards.md) · [Progress](Progress.md)
 
 ## Error handling
 
