@@ -173,7 +173,9 @@ For a completed module use the [module documentation template](Documentation/Cod
 - When Not to Use
 - Related Patterns
 
-## 12. Naming
+## 12. Naming and language
+
+Use English for all repository documentation, source code and demo UI.
 
 Use `Fotbiler.UnitySoftwareEngineering.<Category>.<Module>` for module code. Keep tests and Editor-specific code in their appropriate assemblies as described in [Engineering Standards](Documentation/EngineeringStandards.md).
 
@@ -183,9 +185,7 @@ Roadmap and module names should be unambiguous. The catalog assigns separate IDs
 
 Do not treat a module as complete until its implementation, tests and documentation are complete.
 
-Commits should represent meaningful milestones.
-
-The main branch should remain in a working state.
+Commits should represent meaningful milestones. Create one branch per episode from `main`, using its exact episode ID. After owner-approved merge, retain that branch unchanged. Do not delete or rewrite completed branches. See the [episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md). The main branch should remain in a working state.
 
 ## 14. Definition of Done
 
@@ -195,11 +195,11 @@ The owner accepts a core module after the following evidence is available. An in
 - [ ] The problem, design choices, appropriate separation of logic and presentation, input validation and error handling are documented.
 - [ ] The project compiles. Required EditMode and applicable PlayMode tests pass, with actual results recorded. A failed required check blocks acceptance. Unexpected Console errors and warnings are resolved.
 - [ ] The [primary target](Documentation/PlatformDemoStandards.md) has the required evidence. Document why any check is inapplicable. If a required check could not run, record the blocker.
-- [ ] The reviewer can reproduce the result from the recorded revision, controls and evidence. An independent reviewer has examined the change. The owner records the acceptance decision in the ledger and controls commit, push and merge unless explicitly delegated.
+- [ ] The reviewer can reproduce the result from the completed episode branch, controls and evidence. An independent reviewer has examined the change. The owner records the acceptance decision in the ledger and controls commit, push and merge unless explicitly delegated.
 
 ## 15. Episode review and module acceptance
 
-1. For the authorized episode, collect the changed files, the commands and actual results, a reproducible demonstration and Turkish recording notes. A documentation-only lesson records its document or tool checks.
+1. For the authorized episode, collect the changed files, the commands and actual results, a reproducible demonstration and technical lesson documentation. A documentation-only lesson records its document or tool checks.
 2. Inspect the diff and untracked files, run `git diff --check` and obtain independent review. Fix findings and repeat the affected verification.
 3. Submit the episode handoff. Wait for the owner before moving to the next episode. Record any outstanding module-level gates.
 4. When all the module criteria are met, update [Module Status](Documentation/ModuleStatus.md) with the owner's decision and supporting evidence. If later evidence invalidates that decision, record the reason, affected check and next action there.

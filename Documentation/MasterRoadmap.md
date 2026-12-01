@@ -1,8 +1,8 @@
 # Unity Software Engineering — Learning Roadmap and Module Catalog
 
-Start with [M00 preparation](../FIRST-TASK.md), then follow the eight levels below. If you are new to programming, the optional CF lessons introduce variables, methods and classes before CS01. The Turkish [course overview](../README.md) explains where each playlist fits.
+Start with [M00 preparation](../FIRST-TASK.md), then follow the eight levels below. If you are new to programming, the optional CF lessons introduce variables, methods and classes before CS01. The [course overview](../README.md) explains how each learning track fits.
 
-A **module** has a stable ID, a demo target and acceptance criteria. An **episode** teaches one part of it. For example, CS01 is one module with three planned recordings:
+A **module** has a stable ID, a demo target and acceptance criteria. An **episode** teaches one part of it. For example, CS01 is one module with three planned lessons:
 
 | Episode | Experiment | What the learner should observe |
 |---|---|---|
@@ -10,13 +10,13 @@ A **module** has a stable ID, a demo target and acceptance criteria. An **episod
 | CS01-E02 | Assign a class instance to a second variable, then change its quantity. | Both references see the same change. |
 | CS01-E03 | Copy a struct that contains a list, then mutate that list. | Both structs refer to the same list. |
 
-[CS01's catalog entry](#subject-14) calls for a 2D inventory demo on Web. The three episodes explain the behavior. To accept the module, the reviewer also needs the applicable tests and evidence from the built player in the named browser. Look up the current state by ID in the [acceptance ledger](ModuleStatus.md). For a recording, consult the [episode prerequisites](Episodes/Prerequisites.md).
+[CS01's catalog entry](#subject-14) calls for a 2D inventory demo on Web. The three episodes explain the behavior. To accept the module, the reviewer also needs the applicable tests and evidence from the built player in the named browser. Look up the current state by ID in the [acceptance ledger](ModuleStatus.md). Before starting an episode, consult the [episode prerequisites](Episodes/Prerequisites.md).
 
 <a id="learning-path"></a>
 
 ## Learning sequence (all IDs exactly once)
 
-| Level | Focus | Core modules | Planned videos |
+| Level | Focus | Core modules | Planned lessons |
 |---|---|---:|---:|
 | [1](#learn-level-1) | C# and Unity essentials | 19 | 49 |
 | [2](#learn-level-2) | Basic data structures and algorithms | 18 | 37 |
@@ -27,7 +27,7 @@ A **module** has a stable ID, a demo target and acceptance criteria. An **episod
 | [7](#learn-level-7) | Advanced algorithms for games | 47 | 104 |
 | [8](#learn-level-8) | Data-oriented Unity and advanced technologies | 11 | 31 |
 
-The levels contain 214 modules and 492 planned videos. The five M00 setup episodes precede Level 1. The optional [X01–X04 projects](PlatformDemoStandards.md#showcases) follow their technical prerequisites. The separate 20-lesson C# introduction uses its own CF numbering.
+The levels contain 214 modules and 492 planned lessons. The five M00 setup episodes precede Level 1. The optional [X01–X04 projects](PlatformDemoStandards.md#showcases) follow their technical prerequisites. The separate 20-lesson C# introduction uses its own CF numbering.
 
 Use the [subject catalog](#catalog) to find a demo or its acceptance criteria by ID. For the dependencies between modules, see the [delivery plan](DeliveryPlan.md).
 

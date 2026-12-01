@@ -1,6 +1,6 @@
 # Designing a course module
 
-A module starts with a question the learner can answer by changing an input and observing a result. Use its catalog entry for the demonstration, target platform and acceptance criterion. The episode brief selects the single behavior to build in this recording. [Module catalog](MasterRoadmap.md#catalog) · [Episode workflow](Codex/EPISODE-WORKFLOW.md)
+A module starts with a question the learner can answer by changing an input and observing a result. Use its catalog entry for the demonstration, target platform and acceptance criterion. The episode brief selects the single behavior to build in this episode. [Module catalog](MasterRoadmap.md#catalog) · [Episode workflow](Codex/EPISODE-WORKFLOW.md)
 
 ## Start with the behavior
 

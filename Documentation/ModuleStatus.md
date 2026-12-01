@@ -5,7 +5,7 @@ Look up the stable ID from the [module catalog](MasterRoadmap.md#catalog) to fin
 - PLANNED: scheduled on the learning route. Implementation and acceptance evidence are pending.
 - IN_PROGRESS / REVIEW / VERIFIED / ACCEPTED / BLOCKED: see [Delivery Plan](DeliveryPlan.md). Update evidence and decision with every status change. Only owner-approved acceptance changes count toward completion.
 
-Episode recording and publication evidence belongs in the [episode records](Episodes/README.md). Preparing metadata or a filming plan does not advance a module state.
+Episode scope, branch and technical evidence belong in the [episode records](Episodes/README.md). Planning an episode does not advance a module state.
 
 | State | Count at initialization |
 |---|---:|
