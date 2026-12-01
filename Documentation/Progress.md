@@ -4,9 +4,9 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 
 **Completed: 0 / 536 (0%)**
 
-**Course status:** Not started.
+**Course status:** In progress.
 
-**Next lesson:** 001 — M00-E01 — Repository, roadmap and installed tools.
+**Next lesson:** 001 — M00-E01 — Repository, roadmap and installed tools (in progress).
 
 ## Section overview
 
@@ -46,7 +46,7 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
-| 001 | `M00-E01` | Repository, roadmap and installed tools | PLANNED | — |
+| 001 | `M00-E01` | Repository, roadmap and installed tools | IN_PROGRESS | [Lesson guide](Lessons/01-Preparation/M00-E01.md); local observations and review pending. |
 | 002 | `M00-E02` | Live Unity Editor connection and platform configuration | PLANNED | — |
 | 003 | `M00-E03` | Project structure, assets, assemblies and packages | PLANNED | — |
 | 004 | `M00-E04` | Compilation, Unity Test Runner and NUnit | PLANNED | — |
