@@ -1,39 +1,66 @@
 # Unity Software Engineering
 
-Unity ve C# ile yazılım mühendisliğini sıfırdan öğrenmek için hazırlanan Türkçe eğitim serisi. İlk C# dersinde bir envanter eşyasını kopyalayıp miktarını değiştiriyoruz. İki değişkenin ne zaman birbirinden bağımsız davrandığını, ne zaman aynı eşyayı gösterdiğini gözlemliyoruz. İlerleyen seviyelerde aynı çalışma biçimini veri yapılarına, oyun mimarisine ve mobil oyunlara uyguluyoruz.
+A practical C# and Unity course covering programming, computer science, software engineering and game development. Learn through focused examples, automated tests and playable projects.
 
-**İlk durak [M00-E01 · Repo ve yol haritasını okumak](Documentation/Episodes/README.md#m00-e01).** Burada bir dersin planını bulmayı, hangi çalışmanın doğrulandığını okumayı ve projenin istediği Unity sürümünü kendi kurulumunla karşılaştırmayı öğrenirsin.
+**11 sections · 536 planned lessons · one learning sequence**
 
-## Hangi sırayla ilerlemeliyim?
+## Start here
 
-1. **Hazırlık (M00, 5 video).** Repo ve araç envanteriyle başla. Ardından doğru Editor bağlantısını, proje dosyalarını ve ilk NUnit raporunu incele. Beşinci derste ilk C# çalışmasının başlangıç koşullarını çıkar. [Hazırlık derslerinin kapsamı](FIRST-TASK.md)
-2. **C# ile ilk kez karşılaşıyorsan** bağımsız **C# Programlamaya Giriş** listesini kullan (CF, 20 video). Değişken, atama, metot ve sınıflarla rahat çalışabildiğinde **CS01-E01** ile ana sıraya gir. [Başlangıç rehberi](START-HERE.md)
-3. **Sekiz seviyeyi öğrenme sırasıyla izle.** 214 çekirdek modül, her biri tek hedefli 492 videoya ayrılmıştır. Örneğin CS01 bir modül, CS01-E02 ise o modülün referans paylaşımını ele alan ikinci dersidir. [Sekiz seviyenin yol haritası](Documentation/MasterRoadmap.md#learning-path)
-4. **Ek projeler (X01–X04, 19 video).** Ön koşulları sağladığında tarayıcıda bir algoritma laboratuvarı, masaüstünde gizlilik ve yarış oyunları veya Android’de kule savunması üzerinde birkaç konuyu birleştirebilirsin. [Dört projenin hedefleri](Documentation/PlatformDemoStandards.md#showcases)
+Open [M00-E01 — Read the repository and identify your Unity Editor](Documentation/Lessons/01-Preparation/M00-E01.md). Follow the sections below in order. After the five preparation lessons, continue with CF-E01, the first C# programming lesson.
 
-Yayın planında hazırlık, sekiz seviye ve ek projeler için **516 video, 10 oynatma listesine** ayrılmıştır. Bağımsız C# girişiyle toplam **11 liste ve 536 planlanmış video** ediyor.
+## Course outline
 
-## Sekiz seviyede ne yapacağım?
+| Section | Topic | Lessons | Lesson numbers |
+|---:|---|---:|---:|
+| 01 | [Preparation](Documentation/MasterRoadmap.md#section-01) | 5 | 1–5 |
+| 02 | [C# Programming Fundamentals](Documentation/MasterRoadmap.md#section-02) | 20 | 6–25 |
+| 03 | [C# and Unity Essentials](Documentation/MasterRoadmap.md#section-03) | 49 | 26–74 |
+| 04 | [Basic Data Structures and Algorithms](Documentation/MasterRoadmap.md#section-04) | 37 | 75–111 |
+| 05 | [Software Engineering Principles and Foundational Patterns](Documentation/MasterRoadmap.md#section-05) | 51 | 112–162 |
+| 06 | [Advanced Patterns and Modern Libraries](Documentation/MasterRoadmap.md#section-06) | 63 | 163–225 |
+| 07 | [Gameplay, Architecture and Editor Tools](Documentation/MasterRoadmap.md#section-07) | 88 | 226–313 |
+| 08 | [Mobile Development, Performance and LiveOps](Documentation/MasterRoadmap.md#section-08) | 69 | 314–382 |
+| 09 | [Advanced Data Structures and Algorithms](Documentation/MasterRoadmap.md#section-09) | 104 | 383–486 |
+| 10 | [Data-Oriented Unity and Advanced Technologies](Documentation/MasterRoadmap.md#section-10) | 31 | 487–517 |
+| 11 | [Integration Projects](Documentation/MasterRoadmap.md#section-11) | 19 | 518–536 |
+| | **Total** | **536** | **1–536** |
 
-| Seviye | Konu | Planlanan çalışmadan bir örnek |
-|---|---|---|
-| [1](Documentation/MasterRoadmap.md#learn-level-1) | C# ve Unity temelleri | Eşya kopyalarını karşılaştır, sonucu bir NUnit testinde oku. |
-| [2](Documentation/MasterRoadmap.md#learn-level-2) | Veri yapıları ve temel algoritmalar | Hamle geçmişinden son hamleyi geri al, boş yığın durumunu dene. |
-| [3](Documentation/MasterRoadmap.md#learn-level-3) | Yazılım ilkeleri ve ilk tasarım desenleri | Can göstergesinin aboneliği bitince bildirim almayı bıraktığını göster. |
-| [4](Documentation/MasterRoadmap.md#learn-level-4) | İleri desenler ve Unity kütüphaneleri | Sahne kapanırken asenkron görev yüklemesini iptal et. |
-| [5](Documentation/MasterRoadmap.md#learn-level-5) | Oynanış, mimari ve Editor araçları | Bir kayıt dosyasını veri biçiminin sonraki sürümüne taşı. |
-| [6](Documentation/MasterRoadmap.md#learn-level-6) | Mobil üretim, performans ve LiveOps | Match-3 oyununu Android cihazda çalıştır ve ölç. |
-| [7](Documentation/MasterRoadmap.md#learn-level-7) | İleri algoritmalar | Engelli bir haritada A* yol maliyetini Dijkstra ile karşılaştır. |
-| [8](Documentation/MasterRoadmap.md#learn-level-8) | Veri odaklı Unity ve ileri teknolojiler | Burst ile derlenen hesabın sonucunu ve süresini karşılaştır. |
+The [course roadmap](Documentation/MasterRoadmap.md) describes each topic and its demonstration. Use the [ordered lesson IDs](Documentation/Lessons/LessonOrder.txt) to find the exact sequence and [course progress](Documentation/Progress.md) to check implementation status.
 
-## Bugün ne hazır?
+## Episode branches
 
-214 çekirdek modülün tamamı planlama aşamasında, kabul edilen modül sayısı **0/214**. Bir modül için neyin geliştirileceğini katalogda, yapılan çalışmanın sonucunu ve kanıtını kabul çizelgesinde bulabilirsin. [Konu kataloğu](Documentation/MasterRoadmap.md#catalog) · [Kabul çizelgesi](Documentation/ModuleStatus.md)
+A lesson branch uses its ID, such as `M00-E01`, `CF-E01` or `CS01-E01`. Use GitHub's branch selector to look up the lesson you are studying. A completed lesson branch stays available as a reference and `main` follows the integrated course.
 
-**İlk videoyu çekeceksen** dersin Türkçe anlatım kartını, başlığını, açıklamasını ve kapağını aynı kayıt klasöründe bulursun. [M00-E01 çekim dosyaları ve doğrulama kapsamı](Documentation/Episodes/README.md#m00-e01)
+To list an exact lesson branch and clone it once it exists, run these commands in order:
 
-## Projeyi açmak ve katkı vermek
+```sh
+git ls-remote --exit-code --heads https://github.com/erengaygusuz/unity-se.git refs/heads/M00-E01
+git clone --branch M00-E01 --single-branch https://github.com/erengaygusuz/unity-se.git
+```
 
-Unity Hub’da bu repoyu proje olarak aç. Sabitlenen Editor sürümü **6000.3.21f1**. Görüntüleme altyapısı Built-In Render Pipeline. Editor ve paket sürümlerini kontrol etmek için [Editor sürüm dosyasına](ProjectSettings/ProjectVersion.txt), [paket bildirimine](Packages/manifest.json) ve [çözümlenmiş paket sürümlerine](Packages/packages-lock.json) bak.
+If the first command exits with status 2, the remote has no branch by that name yet. You can still read the roadmap and the published lesson guides.
 
-Ders hazırlayanlar için [teslim planı](Documentation/DeliveryPlan.md) ve [proje kuralları](PROJECT_RULES.md) hangi testlerin çalıştırılacağını, bağımsız incelemenin nasıl yapılacağını ve ne zaman proje sahibinin onayının alınacağını açıklar. Unity araçlarıyla çalışırken [araç zinciri rehberini](Documentation/Codex/TOOLCHAIN.md) kullan.
+## Getting started
+
+- Unity Editor **6000.3.21f1 (Unity 6.3)**, Built-In Render Pipeline.
+- C#, Input System 1.20.0 and Unity Test Framework 1.6.0 at the baseline.
+- Git and Python 3 for source control and curriculum checks.
+- Android and Web Build Support when required by the lesson.
+
+Open the folder containing `Assets`, `Packages` and `ProjectSettings` in Unity Hub with the specified Editor version. Wait for package resolution and script compilation to finish. The [project version](ProjectSettings/ProjectVersion.txt), [manifest](Packages/manifest.json) and [package lock](Packages/packages-lock.json) record the required versions.
+
+To check the lesson order and topic status against the course outline, run the validator from the repository root:
+
+```sh
+python3 Tools/Validation/check_roadmap.py
+```
+
+## Try the starter tests
+
+Open **Window → General → Test Runner**. In **EditMode**, run `StarterScene_IsAvailableInTheAssetDatabase` to check that Unity can load the starter scene as an asset. In **PlayMode**, run `TestInfrastructure_CanRunPlayModeTest` to create a GameObject and inspect it after a frame. Read the two [test fixtures](Assets/_Project/Tests) alongside the runner results.
+
+The [engineering standards](Documentation/EngineeringStandards.md) explain how later lessons test C# behavior, Unity runtime interactions and platform builds.
+
+## License
+
+The course's original code and documentation use the [MIT License](LICENSE). Unity and packages listed in the manifest retain their respective licenses.
