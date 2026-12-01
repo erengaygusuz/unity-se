@@ -6,7 +6,7 @@ A practical C# and Unity course covering programming, computer science, software
 
 ## Start here
 
-Start with [M00-E01](Documentation/Episodes/README.md#m00-e01) and follow the course in order. Each lesson builds on the previous work. The [onboarding guide](START-HERE.md) explains how to open the project and find lesson branches.
+Start with [M00-E01](Documentation/MasterRoadmap.md#section-01) and follow the course from section 01 through section 11.
 
 ## Course outline
 
@@ -38,7 +38,7 @@ Once an episode branch exists and is accessible, clone it using its name:
 git clone --branch M00-E01 --single-branch https://github.com/erengaygusuz/unity-se.git
 ```
 
-See the [episode guide](Documentation/Episodes/README.md) for branch conventions. The example does not imply the branch already exists.
+Use the lesson ID in the branch selector. Branches become available as lessons are completed.
 
 ## Getting started
 
@@ -57,20 +57,8 @@ This checks curriculum structure, not Unity compilation or platform compatibilit
 
 ## Documentation
 
-| Document | Purpose |
-|---|---|
-| [Start here](START-HERE.md) | Onboarding and first steps |
-| [Master roadmap](Documentation/MasterRoadmap.md) | Ordered course sections and topic details |
-| [Progress](Documentation/ModuleStatus.md) | Implementation and acceptance evidence |
-| [Delivery plan](Documentation/DeliveryPlan.md) | Milestones, dependencies and review |
-| [Project rules](PROJECT_RULES.md) | Quality and acceptance requirements |
-| [Engineering standards](Documentation/EngineeringStandards.md) | Code, architecture, algorithms and dependencies |
-| [Architecture](Documentation/Architecture.md) | Domain, presentation and test boundaries |
-| [Testing](Documentation/Testing.md) | Verification practices |
-| [Error handling](Documentation/ErrorHandling.md) | Validation and failure contracts |
-| [Platform standards](Documentation/PlatformDemoStandards.md) | Target-specific evidence and demo conventions |
-| [Episode guide](Documentation/Episodes/README.md) | Lesson scope and branch workflow |
-| [Episode prerequisites](Documentation/Episodes/Prerequisites.md) | Technical preparation and dependencies |
-| [Contributor instructions](AGENTS.md) and [toolchain](Documentation/Codex/TOOLCHAIN.md) | Development and verification tooling |
+- [Course roadmap](Documentation/MasterRoadmap.md) — what to learn and in which order.
+- [Progress](Documentation/ModuleStatus.md) — what has been completed.
+- [Engineering standards](Documentation/EngineeringStandards.md) and [contributor instructions](AGENTS.md) — technical guidance for contributors.
 
-All repository documentation, source code and demo UI use English. The course starts from a minimal Unity project. Consult the progress record for actual completion.
+All repository documentation, code and demo UI use English.
