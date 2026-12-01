@@ -44,7 +44,30 @@ See [preparation tasks](DeliveryPlan.md#preparation-tasks).
 
 ### 02 — C# Programming Fundamentals (20 lessons)
 
-Complete CF-E01 through CF-E20 in numerical order. Start with basic programming concepts, variables, assignment, methods and classes. These lessons establish the foundations for the C# and Unity examples that follow.
+Complete these 20 C# lessons in the listed order before section 03. The examples focus on C# language behavior rather than a specific game dimension.
+
+| ID | Topic | Demo | Genre | Dimension | Primary target | Specific acceptance evidence |
+|---|---|---|---|---|---|---|
+| CF-E01 | First C# Example and Console | Hello World and console output | Educational | — | E | Run the first program and observe its output |
+| CF-E02 | Variables and Assignment | Store and update a score | Educational | — | E | Read the value before and after assignment |
+| CF-E03 | Basic Data Types | Player name, health and active state | Educational | — | E | Choose appropriate types and observe stored values |
+| CF-E04 | Arithmetic Operators | Score and resource calculations | Educational | — | E | Check arithmetic results and division behavior |
+| CF-E05 | If / Else | Health-based decisions | Educational | — | E | Exercise both branches of a condition |
+| CF-E06 | Switch | Select a game menu action | Educational | — | E | Handle matching cases and the default case |
+| CF-E07 | Debugging and Breakpoints | Inspect a score calculation | Educational | — | E | Pause execution and inspect variable values |
+| CF-E08 | Methods, Parameters and Return | Calculate damage with a method | Educational | — | E | Pass inputs and check the returned value |
+| CF-E09 | Arrays | Store player scores | Educational | — | E | Access valid indices and explain array bounds |
+| CF-E10 | For Loop | Process a sequence of scores | Educational | — | E | Verify iteration count and index range |
+| CF-E11 | While Loop | Count down remaining turns | Educational | — | E | Verify the loop condition and termination |
+| CF-E12 | Foreach Loop | Read inventory item names | Educational | — | E | Visit each element in order |
+| CF-E13 | Class and New | Create player objects | Educational | — | E | Create and inspect distinct instances |
+| CF-E14 | Constructor | Initialize a player object | Educational | — | E | Verify its initial state after construction |
+| CF-E15 | Access Modifiers | Control access to player members | Educational | — | E | Explain permitted access to public and private members |
+| CF-E16 | Properties | Expose a health value through a property | Educational | — | E | Read and update the value through its accessors |
+| CF-E17 | Encapsulation | Protect a health value | Educational | — | E | Change state through a defined public interface |
+| CF-E18 | Inheritance | Create specialized character types | Educational | — | E | Reuse inherited behavior in a derived class |
+| CF-E19 | Polymorphism | Execute different character abilities | Educational | — | E | Observe implementation selection through a base reference |
+| CF-E20 | Abstract Class | Define a common character contract | Educational | — | E | Implement abstract behavior in concrete derived classes |
 
 <a id="catalog"></a>
 
