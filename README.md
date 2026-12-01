@@ -44,16 +44,10 @@ If the first command exits with status 2, the remote has no branch by that name 
 
 - Unity Editor **6000.3.21f1 (Unity 6.3)**, Built-In Render Pipeline.
 - C#, Input System 1.20.0 and Unity Test Framework 1.6.0 at the baseline.
-- Git and Python 3 for source control and curriculum checks.
+- Git for source control.
 - Android and Web Build Support when required by the lesson.
 
 Open the folder containing `Assets`, `Packages` and `ProjectSettings` in Unity Hub with the specified Editor version. Wait for package resolution and script compilation to finish. The [project version](ProjectSettings/ProjectVersion.txt), [manifest](Packages/manifest.json) and [package lock](Packages/packages-lock.json) record the required versions.
-
-To check the lesson order and topic status against the course outline, run the validator from the repository root:
-
-```sh
-python3 Tools/Validation/check_roadmap.py
-```
 
 ## Try the starter tests
 
