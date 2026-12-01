@@ -6,7 +6,7 @@ A practical C# and Unity course covering programming, computer science, software
 
 ## Start here
 
-Open [M00-E01 — Read the repository and identify your Unity Editor](Documentation/Lessons/01-Preparation/M00-E01.md). Follow the sections below in order. After the five preparation lessons, continue with CF-E01, the first C# programming lesson.
+The course has not started yet. Begin with M00-E01 in [Section 01 — Preparation](Documentation/MasterRoadmap.md#section-01). Follow the sections below in order. After the five preparation lessons, continue with CF-E01, the first C# programming lesson.
 
 ## Course outline
 
@@ -38,7 +38,7 @@ git ls-remote --exit-code --heads https://github.com/erengaygusuz/unity-se.git r
 git clone --branch M00-E01 --single-branch https://github.com/erengaygusuz/unity-se.git
 ```
 
-If the first command exits with status 2, the remote has no branch by that name yet. You can still read the roadmap and the published lesson guides.
+If the first command exits with status 2, the remote has no branch by that name yet. You can still read the roadmap and course progress while waiting for lesson branches to become available.
 
 ## Getting started
 
