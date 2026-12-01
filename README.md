@@ -6,7 +6,7 @@ A practical C# and Unity course covering programming, computer science, software
 
 ## Start here
 
-Start with [M00-E01](Documentation/MasterRoadmap.md#section-01) and follow the course from section 01 through section 11.
+Open [M00-E01 — Read the repository and identify your Unity Editor](Documentation/Lessons/01-Preparation/M00-E01.md). Follow the sections below in order. After the five preparation lessons, continue with CF-E01, the first C# programming lesson.
 
 ## Course outline
 
@@ -25,20 +25,20 @@ Start with [M00-E01](Documentation/MasterRoadmap.md#section-01) and follow the c
 | 11 | [Integration Projects](Documentation/MasterRoadmap.md#section-11) | 19 | 518–536 |
 | | **Total** | **536** | **1–536** |
 
-
-The [complete roadmap](Documentation/MasterRoadmap.md) lists the topics in teaching order. [Progress](Documentation/Progress.md) records verified work.
+The [course roadmap](Documentation/MasterRoadmap.md) describes each topic and its demonstration. Use the [ordered lesson IDs](Documentation/Lessons/LessonOrder.txt) to find the exact sequence and [course progress](Documentation/Progress.md) to check implementation status.
 
 ## Episode branches
 
-Each episode has its own Git branch named exactly after its stable ID, such as `M00-E01`, `CS01-E01` or `CF-E01`. Branches are created from `main`, reviewed and merged, then retained unchanged. Use the branch for the lesson you want to study. The `main` branch contains the integrated course. 
+A lesson branch uses its ID, such as `M00-E01`, `CF-E01` or `CS01-E01`. Use GitHub's branch selector to look up the lesson you are studying. A completed lesson branch stays available as a reference and `main` follows the integrated course.
 
-Once an episode branch exists and is accessible, clone it using its name:
+To list an exact lesson branch and clone it once it exists, run these commands in order:
 
 ```sh
+git ls-remote --exit-code --heads https://github.com/erengaygusuz/unity-se.git refs/heads/M00-E01
 git clone --branch M00-E01 --single-branch https://github.com/erengaygusuz/unity-se.git
 ```
 
-Use the lesson ID in the branch selector. Branches become available as lessons are completed.
+If the first command exits with status 2, the remote has no branch by that name yet. You can still read the roadmap and the published lesson guides.
 
 ## Getting started
 
@@ -47,18 +47,20 @@ Use the lesson ID in the branch selector. Branches become available as lessons a
 - Git and Python 3 for source control and curriculum checks.
 - Android and Web Build Support when required by the lesson.
 
-Open the repository root with Unity Hub using the specified Editor version and allow packages to resolve. Inspect [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt), [manifest.json](Packages/manifest.json) and [packages-lock.json](Packages/packages-lock.json). Run applicable tests through Window > General > Test Runner.
+Open the folder containing `Assets`, `Packages` and `ProjectSettings` in Unity Hub with the specified Editor version. Wait for package resolution and script compilation to finish. The [project version](ProjectSettings/ProjectVersion.txt), [manifest](Packages/manifest.json) and [package lock](Packages/packages-lock.json) record the required versions.
+
+To check the lesson order and topic status against the course outline, run the validator from the repository root:
 
 ```sh
-python3 Tools/Codex/check_roadmap.py
+python3 Tools/Validation/check_roadmap.py
 ```
 
-This checks curriculum structure, not Unity compilation or platform compatibility. Libraries are introduced when needed; a planned target is not proof of support.
+## Try the starter tests
 
-## Documentation
+Open **Window → General → Test Runner**. In **EditMode**, run `StarterScene_IsAvailableInTheAssetDatabase` to check that Unity can load the starter scene as an asset. In **PlayMode**, run `TestInfrastructure_CanRunPlayModeTest` to create a GameObject and inspect it after a frame. Read the two [test fixtures](Assets/_Project/Tests) alongside the runner results.
 
-- [Course roadmap](Documentation/MasterRoadmap.md) — what to learn and in which order.
-- [Progress](Documentation/Progress.md) — what has been completed.
-- [Engineering standards](Documentation/EngineeringStandards.md) and [contributor instructions](AGENTS.md) — technical guidance for contributors.
+The [engineering standards](Documentation/EngineeringStandards.md) explain how later lessons test C# behavior, Unity runtime interactions and platform builds.
 
-All repository documentation, code and demo UI use English.
+## License
+
+The course's original code and documentation use the [MIT License](LICENSE). Unity and packages listed in the manifest retain their respective licenses.

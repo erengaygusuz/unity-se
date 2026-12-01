@@ -1,6 +1,6 @@
 # Course Roadmap
 
-Follow the sections in the order shown below, from the first preparation lesson to the final integration project. Every learner follows the same 536-lesson sequence. The numbers in the summary describe the overall lesson order; the stable lesson codes identify the Git branches.
+Follow the sections in the order shown below, from the first preparation lesson to the final integration project. Every learner follows the same 536-lesson sequence. The [ordered lesson IDs](Lessons/LessonOrder.txt) expand the section totals into individual lessons. Each ID is also the name of its lesson branch.
 
 <a id="learning-path"></a>
 
@@ -24,7 +24,7 @@ Follow the sections in the order shown below, from the first preparation lesson 
 
 ## Section details
 
-The following tables list topics in teaching order. A topic may span several lessons. The technical identifiers and checks help contributors reproduce the examples; learners can follow the headings from top to bottom. Target codes: W = Web, D = desktop, M = Android, I = iOS, E = Editor/tests. See [platform standards](PlatformDemoStandards.md) for verification requirements and [progress](Progress.md) for actual completion.
+Read each row from left to right to find the technical topic, the example you will work through, its target and the behavior you should observe. Some topics span several lessons. W means Web, D desktop, M Android, I iOS and E Editor or tests. See the [platform checks](EngineeringStandards.md#platform-targets) and the [topic progress table](Progress.md).
 
 <a id="section-01"></a>
 
@@ -32,13 +32,13 @@ The following tables list topics in teaching order. A topic may span several les
 
 | Lesson | Topic |
 |---|---|
-| M00-E01 | [Repository, roadmap and installed tools](Episodes/M00/M00-E01-brief.md) |
+| M00-E01 | [Repository, roadmap and installed tools](Lessons/01-Preparation/M00-E01.md) |
 | M00-E02 | Live Unity Editor connection and platform configuration |
 | M00-E03 | Project structure, assets, assemblies and packages |
 | M00-E04 | Compilation, Unity Test Runner and NUnit |
 | M00-E05 | Baseline review and preparation for C# |
 
-See [preparation tasks](DeliveryPlan.md#preparation-tasks).
+The preparation sequence ends at M00-E05. Continue with CF-E01 in section 02.
 
 <a id="section-02"></a>
 
@@ -48,26 +48,26 @@ Complete these 20 C# lessons in the listed order before section 03. The examples
 
 | ID | Topic | Demo | Genre | Dimension | Primary target | Specific acceptance evidence |
 |---|---|---|---|---|---|---|
-| CF-E01 | First C# Example and Console | Hello World and console output | Educational | — | E | Run the first program and observe its output |
-| CF-E02 | Variables and Assignment | Store and update a score | Educational | — | E | Read the value before and after assignment |
-| CF-E03 | Basic Data Types | Player name, health and active state | Educational | — | E | Choose appropriate types and observe stored values |
-| CF-E04 | Arithmetic Operators | Score and resource calculations | Educational | — | E | Check arithmetic results and division behavior |
-| CF-E05 | If / Else | Health-based decisions | Educational | — | E | Exercise both branches of a condition |
-| CF-E06 | Switch | Select a game menu action | Educational | — | E | Handle matching cases and the default case |
-| CF-E07 | Debugging and Breakpoints | Inspect a score calculation | Educational | — | E | Pause execution and inspect variable values |
-| CF-E08 | Methods, Parameters and Return | Calculate damage with a method | Educational | — | E | Pass inputs and check the returned value |
-| CF-E09 | Arrays | Store player scores | Educational | — | E | Access valid indices and explain array bounds |
-| CF-E10 | For Loop | Process a sequence of scores | Educational | — | E | Verify iteration count and index range |
-| CF-E11 | While Loop | Count down remaining turns | Educational | — | E | Verify the loop condition and termination |
-| CF-E12 | Foreach Loop | Read inventory item names | Educational | — | E | Visit each element in order |
-| CF-E13 | Class and New | Create player objects | Educational | — | E | Create and inspect distinct instances |
-| CF-E14 | Constructor | Initialize a player object | Educational | — | E | Verify its initial state after construction |
-| CF-E15 | Access Modifiers | Control access to player members | Educational | — | E | Explain permitted access to public and private members |
-| CF-E16 | Properties | Expose a health value through a property | Educational | — | E | Read and update the value through its accessors |
-| CF-E17 | Encapsulation | Protect a health value | Educational | — | E | Change state through a defined public interface |
-| CF-E18 | Inheritance | Create specialized character types | Educational | — | E | Reuse inherited behavior in a derived class |
-| CF-E19 | Polymorphism | Execute different character abilities | Educational | — | E | Observe implementation selection through a base reference |
-| CF-E20 | Abstract Class | Define a common character contract | Educational | — | E | Implement abstract behavior in concrete derived classes |
+| CF-E01 | First C# Example and Console | Run a prepared scene that logs a startup message | Educational | — | E | Clear the Console before each of two Play Mode runs and observe one new startup message per run |
+| CF-E02 | Variables and Assignment | Assign a new value to an integer score | Educational | — | E | Log `score` as 5, assign 8 to the same variable and observe 5 then 8 |
+| CF-E03 | Basic Data Types | Choose types for lives, movement speed, a character name and key possession | Educational | — | E | Use `int`, `float`, `string` and `bool`; change speed from 2.5 to 2.75 and verify the other three values stay the same |
+| CF-E04 | Arithmetic Operators | Compare two damage formulas using attack 8, multiplier 2 and armor 3 | Educational | — | E | Predict and verify that `attack * multiplier - armor` gives 13 and `(attack - armor) * multiplier` gives 10 |
+| CF-E05 | If / Else | Use a key flag to decide whether a door opens | Educational | — | E | Run once with `hasKey` false and once with it true; only the matching message appears in each run |
+| CF-E06 | Switch | Classify an item code as a potion, a key or an unknown item | Educational | — | E | The potion and key each select their own case; a stone selects only the default case |
+| CF-E07 | Debugging and Breakpoints | Debug a door that incorrectly rejects a player with a key | Educational | — | E | Pause at `if (!hasKey)` with `hasKey` true, use Step Over to observe the locked path, then remove the negation and confirm the same input opens the door |
+| CF-E08 | Methods, Parameters and Return | Call `RemainingHealth(health, damage)` from two independent inputs | Educational | — | E | The calls with (10, 3) and (10, 5) return 7 and 5 respectively |
+| CF-E09 | Arrays | Replace the key in a three-slot inventory array with a torch | Educational | — | E | Read and update index 1, confirm the length stays 3 and read the unchanged final item at index 2 |
+| CF-E10 | For Loop | Traverse an inventory array by index with `for` | Educational | — | E | Visit indices 0, 1 and 2 in sequence, stop before index 3 and perform no reads for an empty array |
+| CF-E11 | While Loop | Count down while a counter is positive | Educational | — | E | Starting at 3 logs 3, 2 and 1, then stops; starting at 0 produces no countdown output |
+| CF-E12 | Foreach Loop | Read inventory slots in order with `foreach` | Educational | — | E | Visit potion, key and potion in order, including the repeated item; appending a fourth item adds one visit |
+| CF-E13 | Class and New | Create two named `Character` instances with `new` | Educational | — | E | Rename the first character from Ada to Mira and verify the second still has the name Efe |
+| CF-E14 | Constructor | Pass starting health to the `Character` constructor | Educational | — | E | Construct characters with 8 and 12 health and read the corresponding initial value from each instance |
+| CF-E15 | Access Modifiers | Protect a character's health field and expose `ReadHealth()` | Educational | — | E | Direct access from the caller fails to compile after the field becomes private; the public method compiles and returns the starting health |
+| CF-E16 | Properties | Expose `Health` with a public getter and a private setter | Educational | — | E | The constructor sets the initial value and the caller reads it; an attempted assignment from that caller fails to compile |
+| CF-E17 | Encapsulation | Apply damage through `Character.TakeDamage` and enforce a zero health floor | Educational | — | E | From separate characters at 5 health, damage of 2 leaves 3 and damage of 8 leaves 0 without either caller applying the floor |
+| CF-E18 | Inheritance | Share the base `Character.Walk` method between `Scout` and `Guard` | Educational | — | E | Change the base method's message once and observe the new message from both derived types |
+| CF-E19 | Polymorphism | Call `Signal()` on a `Character` parameter holding a `Scout` or `Guard` | Educational | — | E | The same call selects the matching override and returns a distinct signal for each concrete type |
+| CF-E20 | Abstract Class | Require each concrete character to implement the abstract `Signal()` method | Educational | — | E | Removing one concrete override causes a compile error; restoring it allows both signals to be produced through the base type |
 
 <a id="catalog"></a>
 
@@ -364,11 +364,10 @@ Complete the four projects in this order.
 | X03 | Arcade racing | Desktop |
 | X04 | Tower defense | Android |
 
-See [integration project requirements](PlatformDemoStandards.md#showcases) for the detailed demonstrations and evidence.
+See [integration project requirements](EngineeringStandards.md#integration-projects) for the detailed demonstrations and evidence.
 
 ## Technical references
 
-- [Technical prerequisites](Episodes/Prerequisites.md)
-- [Progress and acceptance](Progress.md)
-- [Episode branch and delivery workflow](Codex/EPISODE-WORKFLOW.md)
-
+- [Ordered lesson IDs](Lessons/LessonOrder.txt)
+- [Topic progress and status definitions](Progress.md)
+- [Engineering standards and tests](EngineeringStandards.md)

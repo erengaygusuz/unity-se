@@ -1,187 +1,53 @@
-# Engineering Standards
+# Engineering standards
 
-Apply these standards to the specific behavior in the [catalog](MasterRoadmap.md#catalog). The [project rules](../PROJECT_RULES.md) define acceptance, and the [platform standards](PlatformDemoStandards.md) describe what to collect from the target. The [architecture section](#architecture) explains how domain code, Unity presentation and tests should depend on each other.
-
-## Project layout and boundaries
-The Unity project opens at the repository root. Keep `Assets/`, `Packages/` and `ProjectSettings/` there.
-
-| New work | Location or dependency rule |
-|---|---|
-| Module logic | `Assets/_Project/Runtime/<Category>/<ID>_<Name>/`. Categories include Foundations, Patterns, Technologies, Architectures, DataStructures, Algorithms, Gameplay, Mobile, Optimization, LiveOps and Capstones. Group algorithms under Sorting, Searching, Graph, DesignTechniques or GameAlgorithms. |
-| Unity presentation and content | Presenters depend on domain logic. Put scenes and materials under `Assets/_Project/Demos/<Kind>/<Category>/`. |
-| Editor tools | `Assets/_Project/Editor/<Category>/`. Editor code may reference runtime assemblies. Runtime code must build without Editor assemblies. |
-| Verification | Separate EditMode, PlayMode and performance suites. Test assemblies reference their subject. Record outputs using the [toolchain guide](Codex/TOOLCHAIN.md). |
-
-Keep shared Core responsibilities small. Use `noEngineReferences` for pure C# assemblies where feasible. Introduce assembly definitions for real dependency boundaries and avoid cycles. Use `Fotbiler.UnitySoftwareEngineering.<Category>.<Module>` for module code. Match file and class names. Introduce interfaces where callers benefit from their contract.
-
-## Code quality
-Readable PascalCase types/methods, camelCase locals/private fields consistent with existing style, explicit visibility, focused classes, validated public API, read-only immutable data when appropriate. Constructor injection for pure C#; explicit composition root for MonoBehaviour graphs; serialize only necessary references. Avoid global state, magic numbers and hidden service lookups except in educational demonstrations of those approaches. Avoid allocations/logging in hot paths without evidence. No async void except documented UI handlers with observed exceptions; cancel tasks/subscriptions on lifetime end. Release handles, native collections, jobs, pooled objects, listeners, input actions and owned Unity objects predictably. Avoid mutating authored ScriptableObjects at runtime. Respect main-thread Unity API access. No overengineering.
-
-## Algorithms and data structures
-Pure C# implementation, input domain and comparer/equality contract, pseudocode, invariants and correctness argument, best/average/worst time and auxiliary memory complexity with assumptions. Separate algorithm core, step-event trace and visualization. Pause/step/reset/speed/seed; large benchmark never retains animation frames. Deterministic tests empty/singleton/duplicates/invalid/boundary and seeded properties; compare against .NET reference or brute force where meaningful. Sorting tests check permutation, sortedness, stability via original indices; distinguish comparisons, writes, swaps and non-comparison operations. Search states sorted precondition and duplicate contract. Graph defines directedness, weights, unreachable values, negative cycles, tie-breaking and heuristic assumptions; validate paths against oracle. Trees validate height/color/order invariants. Spatial methods specify geometry and numeric tolerance. Procedural generators specify seed, termination and failure policy.
-
-## Package governance
-No mass install. Document upstream, verified maintenance status, version/tag or commit, license, Unity 6.3 support, target/AOT/IL2CPP constraints, installation, removal, lockfile and transitive dependencies. Use official registry when applicable; pin reproducible versions. T01 Zenject, T02 Extenject and T05 UniRx are legacy study profiles; validate each independently, never install Zenject and Extenject together. Use separate sample Unity projects under Samples/Profiles/<Profile> with independent manifests/lockfiles where package conflicts or render-pipeline requirements make single project unsafe; asmdefs alone do not isolate duplicate package types. Modern DI alternatives taught separately; don't combine multiple containers in a feature unless interoperability is the lesson. For T07, verify the chosen UniTask version, then demonstrate cancellation on scene unload and observation of exceptions. Test AOT/reflection/source generation/native packages on required players. For unsupported targets select alternate profile or document unsupported; do not patch third-party internals casually.
-
-## Test and performance policy
-| What the lesson claims | What the review should contain |
-|---|---|
-| Domain behavior | Named NUnit/EditMode cases, actual counts and results. Exercise boundaries and invariants, use independent oracles where useful and reproduce a bug with a regression test where practical. |
-| Runtime interaction | PlayMode evidence for the relevant scene, lifecycle, input or physics behavior. Tear down created objects and subscriptions. Inject the clock or random source and record the seed when the behavior depends on them. |
-| The player or visible demo works | Manual smoke steps, expected and observed results, and target-specific evidence. Resolve unexpected Console warnings and errors. For CI, run in a clean licensed Unity environment and preserve XML and logs even on failure. |
-| Performance improvement | Show equivalent outputs for the baseline and the change. Warm up and repeat the same data, seed, device and build configuration. Measure the core separately from visualization. |
-
-For a performance claim, report median and appropriate percentiles, allocated bytes and peak or live memory separately. Include CPU/GPU and frame time where relevant. Document the device and frame budget. Mobile measurements come from the actual device.
-
-## Security, operations and delivery
-No production credentials, signing keys, tokens, private user data or real purchases/ads in repo. Use fake/sandbox providers for monetization, analytics and LiveOps by default. Consent, minimal event schema, idempotency, offline and retry limits, rollback and compatibility. Web hosting HTTPS/CORS/cache configuration verified for remote content. Versioned artifact, release notes and checksums; test clean clone/package restore. Store generated builds outside source tree. Use semantic versions for releases, not arbitrary commit hash as user-facing version. Create each exact episode-ID branch from main; keep the diff focused, obtain owner review, merge and retain the completed branch unchanged. No force push. Maintain links and status consistently.
-
-## Definition of Done extension
-Accept a technical topic when the project rules, its specific catalog criterion and the applicable platform checks are satisfied. For Editor-only modules explicitly mark player tests not applicable with reason; for unavailable target mark blocked rather than pass. Documentation is not implementation. Keep verified evidence under Documentation/Evidence/<ID>/ or linked CI artifacts (no secrets); record episode branch, working-tree state, environment, date, test output, device/build/browser and limitations.
+The [roadmap](MasterRoadmap.md#catalog) names the behavior, demonstration and primary target for each technical topic. These standards describe how to implement an example, test it and reproduce the result on its target.
 
 ## Architecture
 
-A module starts with a question the learner can answer by changing an input and observing a result. Use its catalog entry for the demonstration, target platform and acceptance criterion. The episode brief selects the single behavior to build in this episode. [Module catalog](MasterRoadmap.md#catalog) · [Episode workflow](Codex/EPISODE-WORKFLOW.md)
+Give each lesson one question with an observable answer. For example, in CS01-E01 an inventory struct starts with a quantity of one. Copy the struct and change the copy's quantity to three. A test can read both quantities. CS01-E02 repeats the operation with two variables referencing a single class instance. The first test should read one and three, and the second should read three and three. The topic also calls for a 2D Web demo. Run its player separately when testing that claim.
 
-### Start with the behavior
+Keep domain state and its rules in ordinary C# when the behavior can run independently of Unity. A MonoBehaviour integrates the Unity lifecycle, input, physics or scene references as needed. A presenter passes an action to the domain and displays the result. Keep ownership explicit at the point where an object, subscription or resource is created. Use constructor parameters for domain dependencies and a composition root to connect scene objects.
 
-For CS01-E01 the question is whether changing the quantity on a copied inventory item also changes the original. A struct with a numeric quantity and a test that reads both quantities are enough to exercise the behavior. CS01-E02 uses a class so the learner can observe two references to one instance. CS01 as a whole has a 2D Web demonstration and a separate player verification target. [C# foundations](MasterRoadmap.md#section-03)
-
-Keep rules that can run independently of Unity in ordinary C#. Pass the inputs into the operation and make its result inspectable. Add time, random or storage dependencies at the point where a lesson actually needs them.
-
-### Place the code where its dependencies belong
-
-| Responsibility | What belongs there |
+| Responsibility | Organization |
 |---|---|
-| Domain | The state and rules the lesson teaches, including boundary conditions. |
-| Unity presentation | Input, scene references, visuals and lifecycle. A presenter sends the user's action to the domain and displays the resulting state. |
-| Editor tooling | Authoring, inspectors and validation that run in the Editor. Keep those references out of the player. |
-| Tests | Assertions about the subject's public behavior. Select EditMode, PlayMode and target checks according to what the lesson claims. |
+| Domain and runtime code | `Assets/_Project/Runtime/<Category>/<ID>_<Name>/`. Use the topic ID and a descriptive name. Pure C# assemblies can use `noEngineReferences`. |
+| Unity presentation | Presenters depend on the domain. Place demo scenes and materials under `Assets/_Project/Demos/<Kind>/<Category>/`. |
+| Editor tooling | `Assets/_Project/Editor/<Category>/`. Keep `UnityEditor` references in Editor assemblies so runtime assemblies can build for players. |
+| Tests | Separate EditMode, PlayMode and performance suites. Each test assembly references the subject it exercises. |
 
-Introduce folders and assembly definitions as these boundaries become necessary. Name each module with its stable catalog ID and follow the course namespace and dependency rules. [Engineering standards](EngineeringStandards.md) · [Test guidance](#testing)
+Introduce assembly definitions at meaningful dependency boundaries and keep dependencies acyclic. Use `Fotbiler.UnitySoftwareEngineering.<Category>.<Module>` for module namespaces. Match type and file names. Keep public APIs focused, state ownership visible and serialized references limited to what the scene requires. Run Unity APIs on the main thread. Cancel tasks at the end of their owner's lifetime and release input actions, event subscriptions, Addressables handles, native collections and pooled objects predictably.
 
-### Keep the example teachable
+## Example scenes
 
-The brief identifies the starting files, any technical prerequisites and the result a learner should see. A module can build on a checkpoint from an earlier episode. An integration project records which modules it combines. At handoff, explain which objects own the changing state and where the reviewer can reproduce the result. [Technical prerequisites](Episodes/Prerequisites.md) · [Delivery plan](DeliveryPlan.md)
+A runtime example has a repeatable starting state, a meaningful interaction, an observable result and a reset. A gameplay loop can also have a goal and a failure condition. Document the controls and any required package, fixture, earlier lesson or sample data. For a design pattern, describe the problem first, show how responsibility changes, and identify an example where the simpler implementation is sufficient.
 
-## Testing
+Build the examples from Unity primitives, built-in assets and original or procedural visuals. Use each feature to make the behavior visible. For example, a line renderer can expose a path and two distinguishable inventory entries can expose a copy. Use labels or icons as well as color when displaying state.
 
-Start with the behavior stated in the episode brief. Name the input, the action and the observable result. Check the module's catalog entry for any additional evidence required at acceptance. [Episode workflow](Codex/EPISODE-WORKFLOW.md) · [Module catalog](MasterRoadmap.md#catalog)
+- **2D.** Use 2D physics and an orthographic view when they suit the task. Keep algorithms independent of how they are drawn.
+- **2.5D.** State the movement plane, camera and physics system. Choose between Rigidbody and Rigidbody2D according to the simulation.
+- **3D.** Include readable spatial relationships, camera controls, scale and lighting. Use three-axis behavior where the lesson calls for it.
+- **Editor tools.** Describe the assets, scene or selected object that the tool operates on and how to repeat its effect.
 
-### Choose the check
+Place a course demo scene at `Assets/_Project/Demos/Scenes/<Category>/<ID>_<Name>/<Name>Demo.unity`. Use explicit references and preserve asset GUIDs and their `.meta` files when moving content. Scope scene builders to the Editor. Repeated invocations should produce a predictable scene, avoid duplicate objects and preserve the user's open scene on failure. Confirm before overwriting authored content.
 
-| Claim | How to check it |
+Show the objective, controls, relevant values and reset action in the demo UI. Use explicit Input System action maps. Adapt browser and desktop UI to window resizing and mobile UI to safe areas and the supported orientation.
+
+## Algorithms and data structures
+
+Specify the input domain, comparer or equality contract, invariants and termination condition. State the best, average and worst running time and auxiliary memory under explicit assumptions. Keep the algorithm separate from the trace and visualization. Allow demonstrations to pause, step and reset with a known seed. In benchmarks, run the core directly and avoid collecting a frame-by-frame animation.
+
+| Topic | Useful correctness checks |
 |---|---|
-| A rule produces an outcome for a given input | Use NUnit in EditMode. Exercise normal inputs, relevant boundaries and failure cases. |
-| A behavior depends on a frame, lifecycle, physics or a scene | Use a PlayMode test that exercises that interaction. Dispose subscriptions and destroy objects created by the test. |
-| A build works on the target | Run that build on the named browser, OS or device and repeat the documented inputs. Record the observed output and Console or player logs. |
-| A setup lesson identifies a tool or project file | Run the named command or inspect the file on the episode branch. Save the actual observation and environment. |
+| Sorting and searching | Check ordering and preservation of input elements, and stability when claimed. Define behavior for duplicates and whether search requires sorted input. Count comparisons, writes and swaps separately. |
+| Graphs and paths | Specify directedness, allowed weights, unreachable nodes, ties and heuristic assumptions. Compare small cases against a reference algorithm and cover negative cycles when applicable. |
+| Trees and spatial structures | Test ordering, balance, heights or node colors as applicable. State coordinate system and tolerances for geometric queries. |
+| Procedural generation | Record the seed and termination rule. Exercise both successful generation and the documented failure condition. |
 
-For the planned CS01-E01 exercise, copy an inventory struct whose quantity is one, change the copy to three and read both values. The assertions should find one in the original and three in the copy. CS01-E02 repeats the operation with two variables that reference one class instance. Both should then read three. The tests answer different questions even though the inputs are identical. [C# learning sequence](MasterRoadmap.md#learn-level-1)
-
-### Make failures reproducible
-
-Name the scenario and expected outcome in each test. Control time, randomness and external state when they affect the result. Define empty input, repeated calls and invalid values according to the module's contract. For lifecycle behavior, exercise acquisition and release and observe the effect after cleanup. If the component intentionally logs an error, assert the expected log and investigate any additional messages. [error handling](#error-handling)
-
-### Record the outcome
-
-In M00-E04, select the EditMode smoke fixture in Test Runner and locate its NUnit assertion. Then select the PlayMode fixture, which creates a GameObject, waits one frame and checks that the object is active. These checks establish that the runners execute tests in their respective modes.
-
-Record the checkout, exact Editor version, commands, process exit codes, fresh XML output and passed, failed and skipped counts. An empty suite means that no test ran. A failed required test or unavailable required environment remains visible in the handoff. [preparation tasks](DeliveryPlan.md#preparation-tasks) · [Toolchain and test commands](Codex/TOOLCHAIN.md)
-
-A later core module reaches acceptance when its tests pass, its catalog and platform criteria are verified, an independent reviewer has reviewed the change and the owner approves. Record the decision and evidence against the completed episode branch. [Platform standards](PlatformDemoStandards.md) · [Progress](Progress.md)
+Use empty collections, single elements, duplicates, invalid inputs and boundary values in deterministic tests. Compare results with a trusted .NET implementation or brute-force oracle where it provides an independent check.
 
 ## Error handling
 
-### Principle
-
-An error should be handled according to what kind of failure it represents.
-
-Not every unusual condition is an exception, and not every invalid configuration should be silently ignored.
-
-### Programmer Errors
-
-Examples:
-
-- Null required dependency
-- Invalid constructor argument
-- Unsupported operation
-- Impossible internal state
-- Invalid transition required by an API contract
-
-Prefer fail-fast behaviour.
-
-Typical exceptions include:
-
-```text
-ArgumentNullException
-ArgumentOutOfRangeException
-InvalidOperationException
-ArgumentException
-```
-
-### Expected Runtime Conditions
-
-Examples:
-
-- No target is currently available
-- No nearby object was found
-- Undo history is empty
-- Optional object is absent
-- Pool currently has no inactive objects and is allowed to grow
-
-These are normally not exceptional.
-
-Prefer explicit APIs such as:
-
-```text
-TryGet...
-TryFind...
-TryExecute...
-```
-
-or explicit result values representing the outcome.
-
-### Unity Configuration Errors
-
-Detect invalid Inspector configuration as early as practical.
-
-Available mechanisms include:
-
-- RequireComponent
-- Min
-- Range
-- OnValidate
-- Awake-time validation
-
-If a component cannot function without a dependency, do not silently continue in an invalid state.
-
-Where appropriate:
-
-1. Log a contextual error
-2. Disable the affected component
-3. Prevent repeated errors every frame
-
-### Silent Failure
-
-Avoid patterns such as:
-
-```csharp
-if (dependency == null)
-{
-    return;
-}
-```
-
-when the dependency is mandatory.
-
-This hides configuration problems and makes debugging more difficult.
-
-### Fail Fast
-
-Fail fast when continuing would violate the API contract or leave the object in an invalid internal state.
-
-Example:
+Validate required arguments and configuration at the boundary that owns the contract. For example, a health model can reject an invalid maximum in its constructor:
 
 ```csharp
 public Health(int maximum)
@@ -193,103 +59,49 @@ public Health(int maximum)
 }
 ```
 
-### Graceful Handling
+In Unity, `RequireComponent`, `Min`, `Range` and `OnValidate` help identify invalid Inspector data. Check required runtime references in `Awake`. If a component cannot work, log which dependency is missing with the Unity object as context and prevent repeated errors each frame.
 
-Gracefully handle valid runtime outcomes.
+Use explicit outcomes for expected conditions such as an empty undo history or a search that finds no target. APIs such as `TryGet` or `TryFindTarget` let callers choose the next action. Test invalid contracts and expected absence separately. Keep the Console free of unexpected errors and warnings, and assert any intentional error log in its test.
 
-Example:
+## Package dependencies
 
-```csharp
-if (!targetSelector.TryFindTarget(out var target))
-{
-    return;
-}
-```
+Pin versions and keep the manifest and lockfile together. For each package document its purpose, upstream source, maintenance status, license, transitive dependencies, Unity version support, target restrictions and reproducible installation and removal steps. Test the package on the named player when it uses AOT, IL2CPP, reflection, code generation or native plugins.
 
-No target being available is not necessarily an error.
+T01 (Zenject), T02 (Extenject) and T05 (UniRx) use separate study profiles. Give incompatible packages their own project under `Samples/Profiles/<Profile>/`, including an independent manifest and lockfile. Keep Zenject and Extenject in distinct profiles because assembly definitions cannot isolate duplicate package types. For T07 (UniTask), demonstrate cancellation on scene unload and observation of exceptions. Document unsupported targets so the exercise can be reproduced on a supported configuration.
 
-### Logging
+## Testing
 
-Use contextual messages.
+Use **EditMode** for pure C# rules and Editor APIs. Name the input, action and expected result in each test. Exercise upper and lower bounds and repeated operations, as well as the successful example. Use **PlayMode** when the result depends on a frame, MonoBehaviour lifecycle, physics, a coroutine, object destruction or runtime component interaction. Dispose subscriptions and destroy objects created by tests. Inject clocks and randomness where timing or seeds affect reproducibility.
 
-Good:
+The starter fixtures show both approaches. [The EditMode fixture](../Assets/_Project/Tests/EditMode/FoundationSmokeTests.cs) loads `SampleScene.unity` through the AssetDatabase. [The PlayMode fixture](../Assets/_Project/Tests/PlayMode/FoundationPlayModeSmokeTests.cs) creates a GameObject, yields for one frame and checks its active state. You can run them in **Window → General → Test Runner**.
 
-```text
-[EnemyFactory] No definition registered for type 'Heavy'.
-```
+For repeatable results, identify the lesson branch, exact Editor version and relevant package versions. Record the command or Test Runner selection, the fresh pass/fail/skip counts and any unexpected Console messages. A suite with zero executed tests provides no behavioral result. For a player demo, also record the build target, launch it on the intended platform, perform the first interaction, reset, and exit or unload while checking for errors.
 
-Poor:
+### Performance
 
-```text
-Error
-```
+Compare equivalent outputs on the same device, build configuration, input data and seed. Warm up the workload and repeat it. Separate core execution from visualization. Report the median and relevant percentiles, allocated bytes, and peak or live memory as appropriate. For frame budgets, report frame time and relevant CPU/GPU measurements. Collect mobile measurements on the actual device.
 
-When logging from a MonoBehaviour, pass the Unity object as context when useful so the object can be selected from the Console.
+## Platform targets
 
-### Logging Levels
+The primary target in a roadmap row indicates where its claim must be tested. Report any missing device, browser, signing access or configuration as a limitation of the result. Use explicit build profiles and document controls and settings for each supported target.
 
-#### Debug.Log
+| Target | What to exercise | Conditions to record |
+|---|---|---|
+| W — Web | Serve the built player, wait for loading, resize the view, test the supported inputs and inspect browser console and network errors. | Browser/version, input method, memory limits, WebAssembly/AOT, storage quotas, focus and audio activation. Check CORS, caching, threading or async behavior when used. |
+| M — Android | Run the APK on a physical Android device. Exercise touch, suspend/resume, orientation and safe areas. Test the store delivery format separately when relevant. | Device model, OS, CPU architecture, IL2CPP/AOT, interruptions and relevant frame-time, memory or thermal observations. |
+| I — iOS | Build and sign with macOS and Xcode. Run the app on the intended iPhone or iPad and exercise permissions, lifecycle and layout. | Actual Xcode/OS/device versions, architecture and signing method. Keep signing material local. |
+| D — Desktop | Launch the reference build on its named OS. Exercise controls, window resizing, fullscreen and filesystem behavior. Check each additional claimed OS independently. | OS, GPU, graphics backend, resolution, keyboard/mouse or gamepad, and any relevant case-sensitive path or permission constraints. |
+| E — Editor or tests | Reproduce the operation or test in the pinned Editor. Exercise Undo, import and domain reload where applicable. | Editor version, starting asset or scene, steps and relevant EditMode or PlayMode results. Keep Editor code outside player assemblies. |
 
-Use for meaningful demo information when it helps explain behaviour.
+## Integration projects
 
-#### Debug.LogWarning
+Complete section 11 in order after section 10. CAP01 and CAP02 are distinct section 08 projects.
 
-Use for suspicious but recoverable situations.
+| ID | Playable example | What to demonstrate |
+|---|---|---|
+| X01 | 2D Web puzzle and algorithm playground | Combine sorting, searching, graphs, undo and UI. Exercise the hosted build on the named browsers, resize it and reproduce the same replay. |
+| X02 | 2.5D desktop stealth adventure | Combine State, A*, line of sight, Memento, audio and modular architecture. Complete the objective, inspect an AI trace, and save and reload in the desktop build. |
+| X03 | 3D desktop arcade racing | Combine Strategy, dependency injection, physics, camera and the game loop. Drive the race using the documented bindings and collect frame-time measurements on the target. |
+| X04 | 2.5D Android tower defense | Combine Factory, Pool, State, Strategy, waves, economy and remote level data. Exercise real touch input and inspect allocation and long-session behavior on a device. |
 
-#### Debug.LogError
-
-Use when a Unity component cannot operate correctly because of scene or Inspector configuration.
-
-#### Exception
-
-Use primarily for broken API contracts and programmer errors in core logic.
-
-### Validation Timing
-
-Prefer validation at the earliest useful point.
-
-Examples:
-
-- Constructor for pure C# objects
-- Awake for runtime Unity dependencies
-- OnValidate for editor-visible configuration feedback
-- Factory creation boundary for invalid creation requests
-
-Avoid validating the same required reference every frame.
-
-### Error Messages
-
-Messages should identify:
-
-- The failing system
-- The invalid value or missing dependency when useful
-- What was expected
-
-Example:
-
-```text
-[ProjectilePool] Initial capacity must be greater than zero. Received: 0.
-```
-
-### Expected Console State
-
-A completed module should produce:
-
-```text
-0 unexpected errors
-0 unexpected warnings
-```
-
-Intentional logs used for teaching should be clearly documented.
-
-### Testing Error Handling
-
-Error handling itself should be tested.
-
-Examples:
-
-- Invalid constructor arguments throw the expected exception
-- Missing required Unity configuration emits the expected log
-- Component disables itself after unrecoverable setup failure
-- Boundary values do not corrupt internal state
-- Expected runtime absence does not throw
+For remote content and LiveOps examples use sandbox services, limited retries, idempotent operations and rollback. Collect only the data needed by the exercise. Keep credentials, signing material, private player data and generated build artifacts outside Git. For distributable builds, provide the version, target, release notes and artifact checksums.

@@ -109,8 +109,80 @@ InitTestScene*.unity*
 # Unity generated solution files
 *.slnx
 
-# Local Unity batchmode outputs referenced by the toolchain guide
-/Artifacts/LocalTests/
+# Private course operations and local workspace settings
+/AGENTS.md
+/.agents/
+/.codex/
+/.mcp.json
+/.private/
+/.local/
+/.publication/
+/.vscode/
+/PROJECT_RULES.md
+/Documentation/Codex/
+/Documentation/DeliveryPlan.md
+/Documentation/PlatformDemoStandards.md
+/Documentation/Episodes/
+/Documentation/Evidence/
+/Tools/Codex/
 
-# Python validation tool bytecode
-/Tools/Codex/__pycache__/
+# Generated reports and test/build artifacts
+/Artifacts/
+/TestResults/
+/CoverageResults/
+/codecoverage/
+
+# Local tools, OS files, and credentials
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.upmconfig.toml
+.npmrc
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.ulf
+*.alf
+
+# Course publication exports at the root; lesson assets inside Assets remain trackable.
+/publication/
+/Recordings/
+/*.zip
+/*.tar
+/*.tar.gz
+/*.tgz
+/*.7z
+/*.rar
+/*.mp4
+/*.mkv
+/*.srt
+/youtube.txt
+/transkript.txt
+/thumbnail.jpg
+/anlatim-notlari.txt
+/tum-videolar-youtube.txt
+
+# Cache and output directories belonging to the nested Unity sample projects.
+/Samples/Profiles/**/[Ll]ibrary/
+/Samples/Profiles/**/[Tt]emp/
+/Samples/Profiles/**/[Oo]bj/
+/Samples/Profiles/**/[Bb]uild/
+/Samples/Profiles/**/[Bb]uilds/
+/Samples/Profiles/**/[Ll]ogs/
+/Samples/Profiles/**/[Uu]ser[Ss]ettings/
+/Samples/Profiles/**/[Mm]emoryCaptures/
+/Samples/Profiles/**/[Rr]ecordings/

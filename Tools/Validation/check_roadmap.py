@@ -13,9 +13,9 @@ COUNTS = [5, 20, 49, 37, 51, 63, 88, 69, 104, 31, 19]
 def main():
     errors = []
     docs = ROOT / 'Documentation'
-    required = ['MasterRoadmap.md', 'Progress.md', 'DeliveryPlan.md',
-                'EngineeringStandards.md', 'PlatformDemoStandards.md']
-    for path in [docs / name for name in required] + [ROOT / 'README.md', ROOT / 'PROJECT_RULES.md']:
+    required = ['MasterRoadmap.md', 'Progress.md', 'EngineeringStandards.md',
+                'Lessons/LessonOrder.txt', 'Lessons/01-Preparation/M00-E01.md']
+    for path in [docs / name for name in required] + [ROOT / 'README.md']:
         if not path.is_file():
             errors.append(f'Missing file: {path.name}')
     if errors:
@@ -56,6 +56,30 @@ def main():
         if len(re.findall(r'^\| ' + ID + r' \|', block, re.M)) != count:
             errors.append(f'Section {section:02d}: topic count differs')
 
+    # Check each published lesson against its section and topic in the roadmap.
+    lessons = [line for line in (docs / 'Lessons/LessonOrder.txt').read_text(encoding='utf-8').splitlines()
+               if line and not line.startswith('#')]
+    sections = re.split(r'^<a id="section-\d{2}"></a>$', roadmap, flags=re.M)[1:]
+    if len(lessons) != sum(COUNTS) or len(set(lessons)) != len(lessons):
+        errors.append('Expected 536 unique lesson IDs')
+    if len(sections) != len(COUNTS):
+        errors.append('Expected 11 roadmap sections')
+    offset = 0
+    for number, (block, size) in enumerate(zip(sections, COUNTS), 1):
+        recorded = lessons[offset:offset + size]
+        offset += size
+        if number <= 2:
+            correct = re.findall(r'^\| ((?:M00|CF)-E\d{2}) \|', block, re.M)
+        else:
+            topics = re.findall(r'^\| (' + ID + r') \|', block, re.M)
+            per_topic = Counter(lesson.partition('-')[0] for lesson in recorded)
+            correct = [f'{topic}-E{index:02d}' for topic in topics
+                       for index in range(1, per_topic[topic] + 1)]
+            if any(topic not in per_topic for topic in topics):
+                errors.append(f'Section {number:02d}: a topic has no lesson IDs')
+        if len(correct) != size or recorded != correct:
+            errors.append(f'Section {number:02d}: lesson order differs from the roadmap')
+
     pos = {key: index for index, key in enumerate(ids)}
     edges = [('DS01','S01'),('DS03','G02'),('DS04','G01'),('DS12','G01'),('DS06','G03'),('DS11','G08'),('AD09','DS13'),('AD04','AD03'),('ENG05','P32'),('ENG05','T03'),('CS04','T06'),('CS08','T07'),('CS09','PERF03'),('T03','A01'),('T06','A02'),('T12','A02'),('T04','A03'),('T08','A04'),('T09','A05'),('T15','A07'),('T21','A10'),('GP01','GP02'),('GP01','GP03'),('GP01','GP04'),('QA06','QA07'),('PERF01','CAP01'),('T15','LIVE01'),('LIVE01','LIVE02'),('LIVE02','LIVE03'),('LIVE03','LIVE04'),('LIVE06','LIVE07'),('LIVE04','CAP02'),('T16','T17'),('T17','T18'),('T18','A06'),('T19','A06')]
     for before, after in edges:
@@ -66,7 +90,7 @@ def main():
     print('Course:', len(COUNTS), 'sections,', sum(COUNTS), 'planned lessons')
     print('Technical topic status:', dict(Counter(state for _, state in ledger)))
     print('Structural course check:', 'FAIL' if errors else 'PASS')
-    print('Does not verify individual lesson inventory, Unity compilation, tests or platforms.')
+    print('Lesson order and topic progress are structural checks. Run the Unity tests separately.')
     return int(bool(errors))
 
 

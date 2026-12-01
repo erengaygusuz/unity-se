@@ -1,13 +1,19 @@
 # Course progress
 
-Progress follows the [course roadmap](MasterRoadmap.md). Topic-level acceptance records track the engineering work behind one or more lessons. Preparation, C# fundamentals and integration projects are required course sections; their episode evidence is tracked separately.
+This table tracks the 214 technical topics in sections 03–10. A topic can span several lessons. For example, CS01 has three lessons and a single Web demonstration to verify. The [course roadmap](MasterRoadmap.md) lists each topic's observable outcome, and the [lesson sequence](Lessons/LessonOrder.txt) includes all 536 lesson IDs.
 
-- PLANNED: scheduled on the learning route. Implementation and acceptance evidence are pending.
-- IN_PROGRESS / REVIEW / VERIFIED / ACCEPTED / BLOCKED: see [Delivery Plan](DeliveryPlan.md). Update evidence and decision with every status change. Only owner-approved acceptance changes count toward completion.
+## Reading a topic's status
 
-Episode scope, branch and technical evidence belong in the [episode records](Codex/EPISODE-WORKFLOW.md). Planning a lesson does not advance its technical acceptance state.
+| State | Meaning |
+|---|---|
+| PLANNED | The topic has a place in the curriculum. Its implementation and checks are pending. |
+| IN_PROGRESS | Implementation has started. |
+| REVIEW | The example is under technical review. |
+| VERIFIED | The recorded tests and target checks have been reproduced. |
+| ACCEPTED | The completed example meets its documented technical criteria. |
+| BLOCKED | A required check or dependency is unavailable. The evidence column identifies it. |
 
-| State | Topic count at initialization |
+| State | Topic count |
 |---|---:|
 | PLANNED | 214 |
 | ACCEPTED | 0 |
@@ -233,6 +239,6 @@ Episode scope, branch and technical evidence belong in the [episode records](Cod
 
 | Section | State | Evidence |
 |---|---|---|
-| 01 — Preparation | PLANNED | Earlier M00-E01 inventory exists; current branch verification pending |
+| 01 — Preparation | PLANNED | [M00-E01 guide](Lessons/01-Preparation/M00-E01.md) available. Verification on the lesson branch is pending. |
 | 02 — C# Programming Fundamentals | PLANNED | Not started |
 | 11 — Integration Projects | PLANNED | Not started |
