@@ -1,5 +1,5 @@
 # Platform, Gameplay and Presentation Standards
-Use these criteria when reviewing the primary target in the [module catalog](MasterRoadmap.md#catalog). Each video records the subset actually demonstrated.
+Use these criteria when reviewing the primary target in the [module catalog](MasterRoadmap.md#catalog). Each episode records the subset actually demonstrated.
 
 ## Purpose
 Every module has one primary educational objective, a playable or interactive demonstration where meaningful, a named genre, a dimension and a primary validation target in MasterRoadmap.md. These labels are planned, not proof of compatibility. Do not force an irrelevant gameplay metaphor onto a pure algorithm or a runtime scene onto Editor-only tooling. A module may have optional secondary builds, but must never claim support without evidence.
@@ -39,4 +39,4 @@ Use a consistent demo HUD/launcher for ID/title, objective, controls, current me
 | X03 | 3D desktop arcade racing | Linux/Windows | Strategy, DI, physics, camera, Game Loop, profiling | playable race, input bindings, frame-time report |
 | X04 | 2.5D mobile tower defense | Android-first | Factory, Pool, State, Strategy, waves, economy, remote levels | touch, device build, allocation and long-session report |
 
-CAP01 (2D mobile Match-3) and CAP02 (3D mobile Match-3D/LiveOps) remain core career priorities. X01–X04 are integration projects after their prerequisites and do not change the 214-module count. Use original demo IP, no cloned assets or branding. Cross-platform adaptation is a learning exercise, not an automatic release promise.
+CAP01 (2D mobile Match-3) and CAP02 (3D mobile Match-3D/LiveOps) remain core integration projects. X01–X04 are integration projects after their prerequisites and do not change the 214-module count. Use original demo IP, no cloned assets or branding. Cross-platform adaptation is a learning exercise, not an automatic release promise.

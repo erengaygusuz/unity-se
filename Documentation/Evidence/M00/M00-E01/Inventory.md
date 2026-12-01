@@ -1,54 +1,54 @@
 # M00-E01 baseline inventory
 
-## Source and curriculum
+## Technical baseline
 
-The verified teaching source is [`6716151ad021adc9f4b900222492fbb8f0344ea9`](https://github.com/erengaygusuz/unity-se/tree/6716151ad021adc9f4b900222492fbb8f0344ea9). On 27 November 2026 Git identified the checkout and remote. Both Python checks and the file comparisons used files exported from that exact commit with `git archive`. The workstation observations in the next section were collected separately on the same date.
+The following observations were collected on 27 November 2026 from an earlier repository checkout. They are historical evidence, not verification of the new M00-E01 episode branch. Repeat the applicable read-only checks on that branch before owner approval.
 
-| Check | Observation |
+| Check | Historical observation |
 |---|---|
-| Project identity | The remote identifies `erengaygusuz/unity-se`. The six governing files, AGENTS.md, FIRST-TASK.md, the episode workflow and the recording prerequisite register were present at the source revision. |
-| Curriculum | The roadmap checker passed. All 214 module IDs, topic names and levels matched the numbered learning sequence. The ledger contained 214 PLANNED and 0 ACCEPTED. CS01 is the first core module. Its target is a 2D Web inventory demo with independent value copies and shared references. |
-| Recording prerequisites | 516 numbered episodes resolved. There were 0 unconditional later-checkpoint references and 248 conditional later-checkpoint references. The latter apply when the corresponding platform, dependency or measurement claim is made. |
-| Project configuration | ProjectVersion.txt requests Editor 6000.3.21f1. The manifest and lock agree on Input System 1.20.0. The resolved Unity Test Framework is 1.6.0. |
-
-For a repeatable source check, open a separate checkout at the full SHA above and run these commands there. Keep the current presenter notes and this evidence record open in the main checkout.
-
-```sh
-git remote get-url origin
-git rev-parse HEAD
-python3 Tools/Codex/check_roadmap.py
-python3 Tools/Codex/check_episode_prerequisites.py /run/media/ereng/files/videos/courses/unity/unity-se
-```
-
-The second Python command uses the separate publication directory. A planned primary platform identifies the evidence needed for module acceptance.
+| Repository identity | The remote identified erengaygusuz/unity-se; the six governing documents were present. |
+| Curriculum | The structural roadmap check passed. The catalog, learning order and ledger contained 214 core modules, with 214 PLANNED and 0 ACCEPTED. CS01 is the first core module, a 2D Web inventory example. |
+| Project configuration | Editor 6000.3.21f1; Input System 1.20.0; Unity Test Framework 1.6.0. |
 
 ## Installed tools
 
-The following observations were collected on the local CachyOS workstation on 27 November 2026.
-
-| Item | Observation |
+| Item | Observed version or state |
 |---|---|
-| Host | Linux 6.18.60-3-cachyos-lts, x86_64. Git 2.56.1, Python 3.14.10, Codex CLI 0.162.1, Unity Hub 3.21.0-1. |
-| Official Unity Codex Plugin | The host’s `codex plugin list` reported `unity@openai-curated-remote` installed and enabled at 0.1.10-beta. |
-| Unity CLI and Editor | CLI 1.0.0-beta.5. The user-context CLI reported the install root `/run/media/ereng/files/unity/editors`. Its installed list included 6000.3.21f1, 2022.3.62f3 and 2021.3.45f2. The selected executable returned 6000.3.21f1, matching ProjectVersion.txt. |
-| Android | SDK platforms android-34, android-35 and android-36, build-tools 36.0.0, NDK 27.2.12479018, Temurin OpenJDK 17.0.18+8 and ADB 1.0.41 (36.0.0-13206524). |
-| Web | Web Build Support was listed for 6000.3.21f1 and its BuildTools directory was present. Firefox 160.0.1 and Chromium 158.0.8127.36 reported their versions. |
+| Host | Linux x86_64; Git 2.56.1; Python 3.14.10; Codex CLI 0.162.1; Unity Hub 3.21.0-1 |
+| Unity plugin | Installed and enabled, 0.1.10-beta |
+| Unity CLI | 1.0.0-beta.5 |
+| Unity Editor | 6000.3.21f1 matched ProjectVersion.txt |
+| Android | SDK platforms 34–36; build-tools 36.0.0; NDK 27.2.12479018; OpenJDK 17.0.18+8; ADB 1.0.41 |
+| Web | Web Build Support present; Firefox 160.0.1 and Chromium 158.0.8127.36 |
 
-To reproduce the installation checks in a host terminal:
+## Reproduce the checks
+
+Run the following in a checkout of the episode branch when available:
 
 ```sh
+git remote get-url origin
+git status --short --branch
+python3 Tools/Codex/check_roadmap.py
+git --version
+python3 --version
+codex --version
+codex plugin list
 unity --version
 unity install-path --get --format json
 unity editors --installed --format json
-codex plugin list
-editor_dir=/run/media/ereng/files/unity/editors/6000.3.21f1/Editor
-android_dir="$editor_dir/Data/PlaybackEngines/AndroidPlayer"
-"$editor_dir/Unity" -version
+```
+
+Compare the actual Editor with ProjectVersion.txt. Use the installed Editor directory reported on the current host:
+
+```sh
+: "${EDITOR_DIR:?Set the directory containing the Unity executable}"
+android_dir="$EDITOR_DIR/Data/PlaybackEngines/AndroidPlayer"
+"$EDITOR_DIR/Unity" -version
 ls "$android_dir/SDK/platforms" "$android_dir/SDK/build-tools"
 cat "$android_dir/NDK/source.properties"
 "$android_dir/OpenJDK/bin/java" -version
 "$android_dir/SDK/platform-tools/adb" version
-ls "$editor_dir/Data/PlaybackEngines/WebGLSupport/BuildTools"
+ls "$EDITOR_DIR/Data/PlaybackEngines/WebGLSupport/BuildTools"
 ```
 
-E02 owns the live project identity, configured Android paths, licensing and device observation. E04 owns baseline compile, Console and fresh EditMode/PlayMode results. Mobile and browser playback require target evidence from their respective lessons.
+Use the [toolchain guide](../../../Codex/TOOLCHAIN.md) for platform-specific paths. E02 owns live Editor identity, configured Android paths, licensing and device observation. E04 owns baseline compilation, Console and fresh EditMode/PlayMode results. Record current results separately; do not infer mobile or Web build success from installed tools.

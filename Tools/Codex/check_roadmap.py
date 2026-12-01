@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only revision-3 catalog/sequence/status consistency check (no Unity verification)."""
+"""Read-only catalog/sequence/status consistency check (no Unity verification)."""
 from pathlib import Path
 from collections import Counter
 import re

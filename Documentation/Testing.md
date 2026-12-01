@@ -9,7 +9,7 @@ Start with the behavior stated in the episode brief. Name the input, the action 
 | A rule produces an outcome for a given input | Use NUnit in EditMode. Exercise normal inputs, relevant boundaries and failure cases. |
 | A behavior depends on a frame, lifecycle, physics or a scene | Use a PlayMode test that exercises that interaction. Dispose subscriptions and destroy objects created by the test. |
 | A build works on the target | Run that build on the named browser, OS or device and repeat the documented inputs. Record the observed output and Console or player logs. |
-| A setup lesson identifies a tool or project file | Run the named command or inspect the file at the recorded revision. Save the actual observation and environment. |
+| A setup lesson identifies a tool or project file | Run the named command or inspect the file on the episode branch. Save the actual observation and environment. |
 
 For the planned CS01-E01 exercise, copy an inventory struct whose quantity is one, change the copy to three and read both values. The assertions should find one in the original and three in the copy. CS01-E02 repeats the operation with two variables that reference one class instance. Both should then read three. The tests answer different questions even though the inputs are identical. [C# learning sequence](MasterRoadmap.md#learn-level-1)
 
@@ -23,4 +23,4 @@ In M00-E04, select the EditMode smoke fixture in Test Runner and locate its NUni
 
 Record the checkout, exact Editor version, commands, process exit codes, fresh XML output and passed, failed and skipped counts. An empty suite means that no test ran. A failed required test or unavailable required environment remains visible in the handoff. [M00 task sequence](../FIRST-TASK.md) · [Toolchain and test commands](Codex/TOOLCHAIN.md)
 
-A later core module reaches acceptance when its tests pass, its catalog and platform criteria are verified, an independent reviewer has reviewed the change and the owner approves. Record the decision and evidence against the tested revision. [Platform standards](PlatformDemoStandards.md) · [Module status](ModuleStatus.md)
+A later core module reaches acceptance when its tests pass, its catalog and platform criteria are verified, an independent reviewer has reviewed the change and the owner approves. Record the decision and evidence against the completed episode branch. [Platform standards](PlatformDemoStandards.md) · [Module status](ModuleStatus.md)

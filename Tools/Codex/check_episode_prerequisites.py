@@ -1,4 +1,4 @@
-"""Resolve the technical preparation for each stable video, independently of release order."""
+"""Check the technical prerequisite register; optionally resolve an ordered episode list."""
 import argparse
 from collections import defaultdict
 from graphlib import CycleError, TopologicalSorter
@@ -32,21 +32,18 @@ def catalog_targets(roadmap):
     return targets | {"M00": "E", "X01": "W", "X02": "D", "X03": "D", "X04": "M"}
 
 
-def inventory(root, catalog):
+def inventory(path, catalog):
     positions = {}
-    for path in sorted(root.glob("*/*/youtube.txt")):
-        if not re.match(r"^0[0-9]-", path.parents[1].name):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        episode = line.strip()
+        if not episode or episode.startswith("#"):
             continue
-        lines = path.read_text(encoding="utf-8").splitlines()
-        require(lines.count("DERS KODU") == 1, f"Missing/duplicate ID label in {path}")
-        offset = lines.index("DERS KODU") + 1
-        require(offset < len(lines), f"Missing ID in {path}")
-        episode = lines[offset].strip()
-        require(re.fullmatch(EPISODE, episode), f"Invalid episode ID in {path}: {episode}")
+        require(re.fullmatch(EPISODE, episode), f"Invalid episode ID: {episode}")
         require(episode not in positions, f"Duplicate episode: {episode}")
         positions[episode] = len(positions) + 1
     modules = {module_id(episode) for episode in positions}
-    require(modules == set(catalog), f"Catalog/publishing mismatch: {sorted(modules ^ set(catalog))}")
+    require(modules == set(catalog), f"Catalog/episode mismatch: {sorted(modules ^ set(catalog))}")
+    require(len(positions) == 516, f"Expected 516 main-route episodes, found {len(positions)}")
     return positions
 
 
@@ -66,6 +63,33 @@ def expand(selector, catalog, positions):
         require(all(key in catalog for key in keys), f"Unknown module in {selector}")
         return keys
     raise ValueError(f"Unknown selector or referenced episode: {selector}")
+
+
+def check_register(path, catalog):
+    """Validate selectors and row shape without inferring missing episode IDs or positions."""
+    rows = []
+    explicit = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or line.startswith(("| Targets", "|---")):
+            continue
+        fields = [part.strip() for part in line.strip("|").split("|")]
+        require(len(fields) == 4, f"Invalid dependency row: {line}")
+        targets, inputs, kind, reason = fields
+        require(targets and inputs and kind in {"learn", "gate", "if"} and reason,
+                f"Invalid dependency row: {line}")
+        for token in (targets + " " + inputs).split():
+            if re.fullmatch(EPISODE, token):
+                require(module_id(token) in catalog, f"Unknown episode module: {token}")
+                explicit.add(token)
+        rows.append((targets, inputs, kind, reason))
+    require(rows, "No dependency rows found")
+    for targets, inputs, kind, reason in rows:
+        for token in targets.split():
+            expand(token, catalog, explicit)
+        if inputs != "-":
+            resolved = [key for token in inputs.split() for key in expand(token, catalog, explicit)]
+            require(len(resolved) == len(set(resolved)), f"Duplicate input selectors: {inputs}")
+    return len(rows), len(explicit)
 
 
 def register(path, catalog, positions):
@@ -119,14 +143,20 @@ def register(path, catalog, positions):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("publishing_root", type=Path)
+    parser.add_argument("episode_list", type=Path, nargs="?", help="Optional ordered main-route episode IDs, one per line")
     parser.add_argument("--episode", help="Show the preparation for one episode")
     parser.add_argument("--json", action="store_true", help="Print records keyed by episode ID")
     parser.add_argument("--roadmap", type=Path, default=ROOT / "Documentation/MasterRoadmap.md")
     parser.add_argument("--register", type=Path, default=ROOT / "Documentation/Episodes/Prerequisites.md")
     args = parser.parse_args()
     catalog = catalog_targets(args.roadmap)
-    positions = inventory(args.publishing_root, catalog)
+    if args.episode_list is None:
+        require(not args.episode and not args.json, "--episode and --json require an ordered episode list")
+        rows, explicit = check_register(args.register, catalog)
+        print(f"{rows} dependency rows; {explicit} explicit episode IDs; catalog selectors valid.")
+        print("Register structure only: full episode order and cycle checks require an ordered episode list.")
+        return
+    positions = inventory(args.episode_list, catalog)
     result, forward_preparation, future = register(args.register, catalog, positions)
     if args.episode:
         require(args.episode in result, f"Unknown episode: {args.episode}")
@@ -140,7 +170,7 @@ def main():
     else:
         print(f"{len(positions)} episodes, {len(catalog) - 5} core modules, all unconditional references checked.")
         for target, source in sorted(set(forward_preparation)):
-            print(f"Prepare {source} before {target}; the prerequisite is later in publication order.")
+            print(f"Prepare {source} before {target}; the prerequisite is later in the supplied learning order.")
         print(f"{len(set(forward_preparation))} unconditional later-checkpoint references.")
         print(f"{len(set(future))} conditional later-checkpoint references. Evaluate applicability in the brief.")
 

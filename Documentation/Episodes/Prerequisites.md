@@ -1,10 +1,10 @@
 # Technical prerequisites for the ten numbered playlists
 
-Read this register alongside the prerequisite graph in [DeliveryPlan](../DeliveryPlan.md), the module catalog and the actual episode brief. Publication positions remain stable. A module ID in the inputs refers to the module checkpoint. An episode ID refers only to that specific lesson. A viewer may already know a teaching input. The owner records acceptance of engineering dependencies in ModuleStatus, or an explicit waiver and its reason.
+Read this register alongside the prerequisite graph in [DeliveryPlan](../DeliveryPlan.md), the module catalog and the actual episode brief. Episode IDs remain stable. A module ID in the inputs refers to the module checkpoint. An episode ID refers only to that specific lesson. A viewer may already know a teaching input. The owner records acceptance of engineering dependencies in ModuleStatus, or an explicit waiver and its reason.
 
-The table also identifies records to collect when an activity involves a particular package, device or performance claim. Apply those conditions when the actual example requires them. For example video 295 can teach the comparison procedure, but a performance conclusion requires the PERF01 measurement baseline (videos 304–305) first. At an early mobile or Web lesson the domain example can be taught and tested separately from final platform acceptance. Preserve an outstanding acceptance item until its device or browser evidence exists. Prepare the [Android and Web tooling during M00](../Codex/TOOLCHAIN.md#platform-preparation-during-m00). Early target runs can produce dated evidence before the corresponding build tutorial is published. Check the remaining module gates in DeliveryPlan and ModuleStatus before acceptance.
+The table also identifies records to collect when an activity involves a particular package, device or performance claim. Apply those conditions when the actual example requires them. A lesson may teach a comparison procedure before the corresponding measurement baseline is available, but a performance conclusion requires PERF01 evidence first. At an early mobile or Web lesson the domain example can be taught and tested separately from final platform acceptance. Preserve an outstanding acceptance item until its device or browser evidence exists. Prepare the [Android and Web tooling during M00](../Codex/TOOLCHAIN.md#platform-preparation-during-m00). Early target runs can produce dated evidence before the corresponding build lesson is completed. Check the remaining module gates in DeliveryPlan and ModuleStatus before acceptance.
 
-Run `python3 Tools/Codex/check_episode_prerequisites.py <publishing-root>` from the repository. Use `--episode CS01-E01` to prepare one recording or `--json` to export the resolved register. An empty teaching dependency means that a lesson can introduce its own concept, not that its demo has passed. Before implementation, record the **actual starting files, scene or checkpoint** in the brief. Verify that a learner can reproduce the starting state. The preceding publication number alone does not identify that state.
+Run `python3 Tools/Codex/check_episode_prerequisites.py` from the repository to check register syntax and catalog selectors. For a complete dependency-order check, optionally provide a text file containing the actual ordered episode IDs (one per line, excluding the independent CF track). With that file, use `--episode CS01-E01` or `--json` to inspect resolved prerequisites. Without it, the tool does not claim to validate all episode positions or dependency cycles. An empty teaching dependency means the lesson can introduce its own concept, not that its demo passed. Record the actual starting files, scene or checkpoint in the brief and verify that the learner can reproduce the starting state.
 
 ## Reading the register
 
@@ -12,11 +12,11 @@ Run `python3 Tools/Codex/check_episode_prerequisites.py <publishing-root>` from 
 - **learn** identifies a concrete concept or earlier example used by a lesson. It is a preparation link, not a new module acceptance gate.
 - **if** identifies a conditional dependency or an environment requirement. Its reason states when to apply it. Record applicability and actual results in the brief.
 - Each row applies to all episodes matching its targets. Whole module selectors, inclusive same-family module ranges, individual episodes and catalog groups can be combined with spaces. `@android`, `@ios` and `@web` select planned primary targets, plus the corresponding optional showcase(s). `@libraries` selects T01–T23 and their integrated A01–A10 examples. Self-references are excluded from group rules. A dash means the check concerns an external resource or prior knowledge rather than another catalog ID.
-- Each lesson also has its own setup and demonstration in its recording notes. Independent lessons within one module may start from the same fixture. This register only names earlier episode IDs when a specific checkpoint or concept is reused.
+- Each lesson also has its own setup and demonstration in its technical brief. Independent lessons within one module may start from the same fixture. This register only names earlier episode IDs when a specific checkpoint or concept is reused.
 
 | Targets | Inputs | Type | Why |
 |---|---|---|---|
-| M00-E01 | - | learn | Open the teaching checkout and locate the roadmap at the source commit recorded for the lesson. |
+| M00-E01 | - | learn | Open the teaching checkout and locate the roadmap on the lesson branch. |
 | M00-E02 M00-E03 | M00-E01 | learn | Use the project identity established in the inventory to select the intended Editor or inspect tracked assets. |
 | M00-E04 | M00-E02 M00-E03 | learn | Use the identified project and baseline test assemblies to inspect real results. |
 | M00-E05 | M00-E04 | learn | Derive the next teaching brief from the observed baseline and unresolved checks. |
@@ -164,7 +164,7 @@ Run `python3 Tools/Codex/check_episode_prerequisites.py <publishing-root>` from 
 
 ## Checkpoints reused within an episode sequence
 
-A lesson below consumes the indicated earlier construct. Lessons outside this table use the setup and preparation links above. Verify the actual checkpoint before recording.
+A lesson below consumes the indicated earlier construct. Lessons outside this table use the setup and preparation links above. Verify the actual checkpoint before starting the lesson.
 
 | Targets | Inputs | Type | Why |
 |---|---|---|---|
