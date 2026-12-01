@@ -30,6 +30,6 @@ Record pass/fail/skipped counts, XML freshness, Console warnings/errors and rele
 - Remaining risks, limitations, blockers and owner actions:
 
 ## Acceptance
-- Lesson ID, course section, current [progress](../../ModuleStatus.md), remaining technical acceptance requirements and any proposed update:
+- Lesson ID, course section, current [progress](../../Progress.md), remaining technical acceptance requirements and any proposed update:
 - Owner approval and commit/PR status (do not invent):
 - Stop here. Suggested next episode ID only, conditional on acceptance and owner authorization.

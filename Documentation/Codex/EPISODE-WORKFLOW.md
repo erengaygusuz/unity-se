@@ -37,7 +37,7 @@ Store briefs as `Documentation/Episodes/<ModuleID>/<EpisodeID>-brief.md` and evi
 | T03-E02 | Observe a service instance within a mission scope. |
 | T03-E03 | Unload the scene and verify scope cleanup. |
 
-These are objectives, not evidence of completed implementations. Technical acceptance requires the applicable tests, target evidence, independent review and owner approval as defined in the [project rules](../../PROJECT_RULES.md). Record the actual state only in [Module Status](../ModuleStatus.md).
+These are objectives, not evidence of completed implementations. Technical acceptance requires the applicable tests, target evidence, independent review and owner approval as defined in the [project rules](../../PROJECT_RULES.md). Record the actual state only in [Progress](../Progress.md).
 
 ## Pattern lesson scope
 
