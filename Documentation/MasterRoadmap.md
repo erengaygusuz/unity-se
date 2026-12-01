@@ -24,7 +24,7 @@ Follow the sections in the order shown below, from the first preparation lesson 
 
 ## Section details
 
-Read each row from left to right to find the technical topic, the example you will work through, its target and the behavior you should observe. Some topics span several lessons. W means Web, D desktop, M Android, I iOS and E Editor or tests. See the [platform checks](EngineeringStandards.md#platform-targets) and the [topic progress table](Progress.md).
+Read each row from left to right to find the technical topic, the example you will work through, its target and the behavior you should observe. Some topics span several lessons. W means Web, D desktop, M Android, I iOS and E Editor or tests. See the [platform checks](EngineeringStandards.md#platform-targets) and the [lesson progress table](Progress.md).
 
 <a id="section-01"></a>
 
@@ -32,7 +32,7 @@ Read each row from left to right to find the technical topic, the example you wi
 
 | Lesson | Topic |
 |---|---|
-| M00-E01 | [Repository, roadmap and installed tools](Lessons/01-Preparation/M00-E01.md) |
+| M00-E01 | Repository, roadmap and installed tools |
 | M00-E02 | Live Unity Editor connection and platform configuration |
 | M00-E03 | Project structure, assets, assemblies and packages |
 | M00-E04 | Compilation, Unity Test Runner and NUnit |
@@ -369,5 +369,5 @@ See [integration project requirements](EngineeringStandards.md#integration-proje
 ## Technical references
 
 - [Ordered lesson IDs](Lessons/LessonOrder.txt)
-- [Topic progress and status definitions](Progress.md)
+- [Lesson progress and status definitions](Progress.md)
 - [Engineering standards and tests](EngineeringStandards.md)

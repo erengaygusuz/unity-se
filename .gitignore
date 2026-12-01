@@ -124,7 +124,7 @@ InitTestScene*.unity*
 /Documentation/PlatformDemoStandards.md
 /Documentation/Episodes/
 /Documentation/Evidence/
-/Tools/Codex/
+/Tools/
 
 # Generated reports and test/build artifacts
 /Artifacts/

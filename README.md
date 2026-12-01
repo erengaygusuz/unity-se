@@ -6,7 +6,7 @@ A practical C# and Unity course covering programming, computer science, software
 
 ## Start here
 
-Open [M00-E01 — Read the repository and identify your Unity Editor](Documentation/Lessons/01-Preparation/M00-E01.md). Follow the sections below in order. After the five preparation lessons, continue with CF-E01, the first C# programming lesson.
+The course has not started yet. Begin with M00-E01 in [Section 01 — Preparation](Documentation/MasterRoadmap.md#section-01). Follow the sections below in order. After the five preparation lessons, continue with CF-E01, the first C# programming lesson.
 
 ## Course outline
 
@@ -25,7 +25,7 @@ Open [M00-E01 — Read the repository and identify your Unity Editor](Documentat
 | 11 | [Integration Projects](Documentation/MasterRoadmap.md#section-11) | 19 | 518–536 |
 | | **Total** | **536** | **1–536** |
 
-The [course roadmap](Documentation/MasterRoadmap.md) describes each topic and its demonstration. Use the [ordered lesson IDs](Documentation/Lessons/LessonOrder.txt) to find the exact sequence and [course progress](Documentation/Progress.md) to check implementation status.
+The [course roadmap](Documentation/MasterRoadmap.md) describes each topic and its demonstration. Use the [ordered lesson IDs](Documentation/Lessons/LessonOrder.txt) to find the exact sequence and [course progress](Documentation/Progress.md) to track the status of each lesson.
 
 ## Episode branches
 
@@ -38,22 +38,16 @@ git ls-remote --exit-code --heads https://github.com/erengaygusuz/unity-se.git r
 git clone --branch M00-E01 --single-branch https://github.com/erengaygusuz/unity-se.git
 ```
 
-If the first command exits with status 2, the remote has no branch by that name yet. You can still read the roadmap and the published lesson guides.
+If the first command exits with status 2, the remote has no branch by that name yet. You can still read the roadmap and course progress while waiting for lesson branches to become available.
 
 ## Getting started
 
 - Unity Editor **6000.3.21f1 (Unity 6.3)**, Built-In Render Pipeline.
 - C#, Input System 1.20.0 and Unity Test Framework 1.6.0 at the baseline.
-- Git and Python 3 for source control and curriculum checks.
+- Git for source control.
 - Android and Web Build Support when required by the lesson.
 
 Open the folder containing `Assets`, `Packages` and `ProjectSettings` in Unity Hub with the specified Editor version. Wait for package resolution and script compilation to finish. The [project version](ProjectSettings/ProjectVersion.txt), [manifest](Packages/manifest.json) and [package lock](Packages/packages-lock.json) record the required versions.
-
-To check the lesson order and topic status against the course outline, run the validator from the repository root:
-
-```sh
-python3 Tools/Validation/check_roadmap.py
-```
 
 ## Try the starter tests
 
