@@ -1,4 +1,4 @@
-# Technical prerequisites for the ten numbered playlists
+# Technical prerequisites for the main learning route
 
 Read this register alongside the prerequisite graph in [DeliveryPlan](../DeliveryPlan.md), the module catalog and the actual episode brief. Episode IDs remain stable. A module ID in the inputs refers to the module checkpoint. An episode ID refers only to that specific lesson. A viewer may already know a teaching input. The owner records acceptance of engineering dependencies in ModuleStatus, or an explicit waiver and its reason.
 

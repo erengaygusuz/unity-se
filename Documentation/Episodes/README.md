@@ -27,4 +27,4 @@ The owner controls commits, pushes, merges and repository visibility unless expl
 
 Use the [brief template](../Codex/Templates/EPISODE.md) and [handoff template](../Codex/Templates/HANDOFF.md). Store the brief under `Documentation/Episodes/<ModuleID>/<EpisodeID>-brief.md` (M00 or CF for supplementary tracks). Record actual checks under `Documentation/Evidence/<ModuleID>/<EpisodeID>/` or link durable CI evidence. State the branch, starting files, Unity and package versions, actual commands, outcomes, limitations and remaining work. Do not invent missing evidence.
 
-Check the [technical prerequisite register](Prerequisites.md) before dependent work. The optional C# track is CF-E01–CF-E20; return to CS01-E01 afterward. The [pattern scope guide](PatternRecordingScope.md) describes focused learning goals and possible follow-up exercises.
+Check the [technical prerequisite register](Prerequisites.md) before dependent work. The optional C# track is CF-E01–CF-E20; return to CS01-E01 afterward. The [pattern scope guide](PatternLessonScope.md) describes focused learning goals and possible follow-up exercises.

@@ -3,7 +3,7 @@
 M00 establishes the starting point for the course. Read [AGENTS.md](AGENTS.md) and its six governing documents. Use a branch named exactly after the authorized episode ID. Use the official Unity plugin, its CLI guidance and the project skills `use-episode-delivery`, `use-baseline-audit` and `use-unity-verification`. Follow the authorized episode’s row below. The first core implementation starts with CS01-E01 after the preparation milestone.
 
 ## M00 episode sequence (one at a time)
-| Episode | Scope from the audit checklist below | Deliverable for video/review |
+| Episode | Scope from the audit checklist below | Technical deliverable |
 |---|---|---|
 | M00-E01 | Step 1 + read-only environment inventory from step 2 | Identify the checkout and roadmap, run the structural check and record the installed Android/Web tools for the pinned Editor |
 | M00-E02 | Remaining step 2 | Check the live Editor connection, configured Android tools and authorized device availability; record Web support and remaining platform blockers |
