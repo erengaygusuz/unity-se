@@ -4,11 +4,12 @@ Use this guide to begin Unity Software Engineering. The [course overview](README
 
 ## Learning path
 
-1. Start with [M00-E01](Documentation/Episodes/README.md#m00-e01). Compare the version in [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt) with the Editor installed through Unity Hub.
-2. Follow the [five preparation episodes](FIRST-TASK.md) in order. M00-E04 introduces Unity Test Runner and NUnit assertions.
-3. If variables, assignment, methods and classes are unfamiliar, complete the optional CF-E01–CF-E20 track before starting CS01.
-4. Find CS01 in [Level 1](Documentation/MasterRoadmap.md#learn-level-1), inspect its catalog row and look up the same ID in [Module Status](Documentation/ModuleStatus.md).
-5. In CS01-E01, predict what happens when an inventory struct is copied and the copy's quantity changes. CS01-E02 repeats the experiment with a class; CS01-E03 examines a reference field inside a copied struct.
+1. Complete the five preparation lessons, M00-E01 through M00-E05.
+2. Complete C# Programming Fundamentals, CF-E01 through CF-E20.
+3. Continue with CS01-E01 in [section 03](Documentation/MasterRoadmap.md#section-03), then follow sections 03–10 in order.
+4. Finish the four integration projects in [section 11](Documentation/MasterRoadmap.md#section-11).
+
+The [course roadmap](Documentation/MasterRoadmap.md) is the single learning sequence for everyone. No separate route or skipped section is needed.
 
 ## Source branches
 
