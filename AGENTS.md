@@ -5,7 +5,7 @@ Build a reproducible educational reference, not a collection of disconnected sni
 
 ## Task boundary
 - Deliver one owner-authorized episode per task. Create a branch from current `main` named exactly after the episode ID, without a numerical prefix. Continue that branch only while the episode is in progress. After owner-approved merge, retain the episode branch unchanged. Corrections require a separate approved branch. Preserve unrelated uncommitted work. Never force-push, run `git reset --hard` or run `git clean -fdx`. The owner controls commits, pushes and merges unless explicitly delegated. Release and production access require their own authorization.
-- Start at M00 and develop each module from its catalog brief when its prerequisites and episode are approved. M00-E05 identifies the starting state, evidence and open checks for CS01-E01.
+- Start at M00 and develop each module from its catalog brief when its prerequisites and episode are approved. M00-E05 identifies the starting state, evidence and open checks for CF-E01.
 - Use learning sequence plus mandatory prerequisites, not ascending IDs. A dependency must be accepted or explicitly waived by owner with rationale; do not silently skip gates. Record blockers. Do not begin another episode or module until the current episode is handed back and the owner authorizes next. Independent agents may investigate in parallel, but one writer per file and one Editor writer per project.
 
 ## Engineering contract
@@ -17,7 +17,7 @@ Build a reproducible educational reference, not a collection of disconnected sni
 
 ## Mandatory workflow
 
-For M00, [FIRST-TASK.md](FIRST-TASK.md) assigns each check to a specific episode. E01 collects the read-only inventory, E02 checks the live connection, E03 inspects project contents, and E04 runs the baseline compile and tests. Apply the steps below to the authorized episode and record later checks as pending.
+For M00, [Preparation tasks](Documentation/DeliveryPlan.md#preparation-tasks) assigns each check to a specific episode. E01 collects the read-only inventory, E02 checks the live connection, E03 inspects project contents, and E04 runs the baseline compile and tests. Apply the steps below to the authorized episode and record later checks as pending.
 
 1. Preflight: `git status --short`, current branch/base, project version, manifest/lock, actual tools/Editor/project connection. Read module entry, prerequisite status and relevant skill. Write task plan and acceptance criteria using templates.
 2. Implement domain logic and tests, then presentation/scene/tool. Use deterministic seeds and lifecycle cleanup. Verify actual compile after Unity refresh. Run relevant EditMode and PlayMode; run suite regressions before acceptance. No reducing tests to hide defects.
@@ -29,4 +29,4 @@ For M00, [FIRST-TASK.md](FIRST-TASK.md) assigns each check to a specific episode
 Project skills live in `.agents/skills/*/SKILL.md`. Invoke explicitly by name if auto discovery is unavailable. Role prompts in `Documentation/Codex/Agents/` can be used in separate Codex sessions or supported subagents. They are not automatically registered agents; do not assume concurrency or shared state. Do not duplicate the official Unity skills; these enforce project-specific gates.
 
 ## Episode task granularity (mandatory)
-Read `Documentation/Codex/EPISODE-WORKFLOW.md` and use `use-episode-delivery` for episode work. Match the authorized ID to its learning objective and prerequisites. Preserve assigned lesson IDs and technical acceptance requirements. Use the EPISODE and HANDOFF templates to record actual checks, files, reproduction steps and limitations. M00 follows FIRST-TASK.md. Stop after each episode for owner review. The module ledger tracks final acceptance separately. See [the episode guide](Documentation/Episodes/README.md) for branch conventions and evidence.
+Read `Documentation/Codex/EPISODE-WORKFLOW.md` and use `use-episode-delivery` for episode work. Match the authorized ID to its learning objective and prerequisites. Preserve assigned lesson IDs and technical acceptance requirements. Use the EPISODE and HANDOFF templates to record actual checks, files, reproduction steps and limitations. M00 follows the preparation tasks in Documentation/DeliveryPlan.md. Stop after each episode for owner review. The module ledger tracks final acceptance separately. See [the episode workflow](Documentation/Codex/EPISODE-WORKFLOW.md) for branch conventions and evidence.

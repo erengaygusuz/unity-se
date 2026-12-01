@@ -58,7 +58,7 @@ Keep rules that can run independently of Unity in ordinary C#. Pass the inputs i
 | Editor tooling | Authoring, inspectors and validation that run in the Editor. Keep those references out of the player. |
 | Tests | Assertions about the subject's public behavior. Select EditMode, PlayMode and target checks according to what the lesson claims. |
 
-Introduce folders and assembly definitions as these boundaries become necessary. Name each module with its stable catalog ID and follow the course namespace and dependency rules. [Engineering standards](EngineeringStandards.md) · [Test guidance](Testing.md)
+Introduce folders and assembly definitions as these boundaries become necessary. Name each module with its stable catalog ID and follow the course namespace and dependency rules. [Engineering standards](EngineeringStandards.md) · [Test guidance](#testing)
 
 ### Keep the example teachable
 

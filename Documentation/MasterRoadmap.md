@@ -32,13 +32,13 @@ The following tables list topics in teaching order. A topic may span several les
 
 | Lesson | Topic |
 |---|---|
-| M00-E01 | Repository, roadmap and installed tools |
+| M00-E01 | [Repository, roadmap and installed tools](Episodes/M00/M00-E01-brief.md) |
 | M00-E02 | Live Unity Editor connection and platform configuration |
 | M00-E03 | Project structure, assets, assemblies and packages |
 | M00-E04 | Compilation, Unity Test Runner and NUnit |
 | M00-E05 | Baseline review and preparation for C# |
 
-See [preparation tasks](../FIRST-TASK.md).
+See [preparation tasks](DeliveryPlan.md#preparation-tasks).
 
 <a id="section-02"></a>
 
@@ -347,5 +347,5 @@ See [integration project requirements](PlatformDemoStandards.md#showcases) for t
 
 - [Technical prerequisites](Episodes/Prerequisites.md)
 - [Progress and acceptance](ModuleStatus.md)
-- [Episode branch and delivery workflow](Episodes/README.md)
+- [Episode branch and delivery workflow](Codex/EPISODE-WORKFLOW.md)
 

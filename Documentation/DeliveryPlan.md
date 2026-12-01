@@ -3,7 +3,7 @@ Use the [ordered course roadmap](MasterRoadmap.md#learning-path) to identify the
 
 ## Course preparation
 
-Start with the [five M00 episodes](../FIRST-TASK.md). E01 identifies the checkout, checks the catalog and inventories the pinned tools. E02 verifies the live Editor connection. E03 inspects project contents. E04 collects compile, test and smoke results. E05 consolidates the baseline and prepares CF-E01. Complete CF-E01–CF-E20 before CS01-E01. Each episode has its own handoff and owner decision.
+Start with the [five M00 episodes](#preparation-tasks). E01 identifies the checkout, checks the catalog and inventories the pinned tools. E02 verifies the live Editor connection. E03 inspects project contents. E04 collects compile, test and smoke results. E05 consolidates the baseline and prepares CF-E01. Complete CF-E01–CF-E20 before CS01-E01. Each episode has its own handoff and owner decision.
 
 Record the episode branch, working-tree state, Editor and package versions from the checkout being inspected. Record open prerequisites in the handoff. Use the observed M00 results to prepare CF-E01. The CS01 inventory-copy experiment follows CF-E20.
 
@@ -46,7 +46,7 @@ Prioritize C#, OOP/SOLID, feature architecture, DI, async/reactive lifecycle, mo
 ## Module deliverable template
 ID/title; section and prerequisites; problem and naive approach; implementation choice/alternatives; gameplay genre, dimension, target and controls; class/scene hierarchy; API and invariants; error and edge cases; test matrix with actual outcomes; benchmark procedure and results when applicable; platform compatibility and limitations; dependencies/version/license; source references; how to run from clean clone; learn/avoid guidance; screenshots or capture if useful; reviewer, episode branch and acceptance date. Use English source/docs/UI labels, consistent naming and no unrelated feature creep.
 
-For individual technical prerequisites and episode checkpoints, follow the [episode guide](Episodes/README.md) and [prerequisite register](Episodes/Prerequisites.md). C# Programming Fundamentals uses CF lesson IDs and is required before CS01.
+For individual technical prerequisites and episode checkpoints, follow the [episode guide](Codex/EPISODE-WORKFLOW.md) and [prerequisite register](Episodes/Prerequisites.md). C# Programming Fundamentals uses CF lesson IDs and is required before CS01.
 
 ## Preparation tasks
 
@@ -68,7 +68,7 @@ Begin the sequence at M00-E01. When resuming, read the existing episode handoff 
 3. Inventory tracked assets, project settings, packages and documentation. List the scenes, scripts, assemblies, test fixtures and CI configuration present at the selected checkout. Check asset references and meta/GUID pairs. Inspect scene references in Unity when a scene is present. Record counts and distinguish static checks from Editor observations.
 4. Capture clean compile/import and current EditMode/PlayMode results using Editor batchmode or installed verified equivalent. Do not open a second Editor on locked project. Logs/XML in ignored artifacts directory; commit summary only. If tools unavailable, explicitly mark blocked and do not count tests as passed. Inspect the starting scene and Console for the applicable smoke check. Record the actual observation and list any pending manual, device or browser checks.
 5. Use the M00 evidence to identify what a learner needs to start CF-E01. Record the checkout, required tools, observed test-runner result and any blocker.
-6. Draft the CS01-E01 brief using its planned objective: change the quantity in a copied inventory struct and inspect both values. List only the files, prerequisites, setup and checks needed for this experiment. Leave implementation to the authorized CS01-E01 task.
+6. Draft the CF-E01 brief for the first programming exercise. List only its learning objective, starting files, prerequisites, setup and checks. Leave implementation to the authorized CF-E01 task.
 7. Save `Documentation/Evidence/M00/BaselineAudit.md` (redacted, actual evidence) and handoff report. If docs/working tree constraints prevent writing there, report findings in response. Report structural check, compile/tests separately, exact command/results, issues by severity, owner actions. Stop and wait for owner approval; do not move to the next module or commit/push by default.
 
 For the learning and branch workflow see the [episode guide](Codex/EPISODE-WORKFLOW.md). E02 uses the installed CLI for a read-only project and scene check. A supported MCP client may show the same observation when appropriate. E04 introduces how to read an NUnit assertion in the Test Runner before CS01 uses it. Keep the original episode boundaries and record only actual observations.

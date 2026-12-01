@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 
-MODULE = r"[A-Z]+[0-9]{2}"
+MODULE = r"(?:[A-Z]+[0-9]{2}|CF)"
 EPISODE = MODULE + r"-E[0-9]{2}"
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -25,11 +25,11 @@ def catalog_targets(roadmap):
     targets = {}
     for line in roadmap.read_text(encoding="utf-8").splitlines():
         cells = [part.strip() for part in line.strip("|").split("|")]
-        if len(cells) == 8 and re.fullmatch(MODULE, cells[0]):
+        if len(cells) == 7 and re.fullmatch(MODULE, cells[0]):
             require(cells[0] not in targets, f"Duplicate catalog ID: {cells[0]}")
             targets[cells[0]] = cells[5]
-    require(len(targets) == 214, f"Expected 214 core modules, found {len(targets)}")
-    return targets | {"M00": "E", "X01": "W", "X02": "D", "X03": "D", "X04": "M"}
+    require(len(targets) == 214, f"Expected 214 technical topics, found {len(targets)}")
+    return {"M00": "E", "CF": "E"} | targets | {"X01": "W", "X02": "D", "X03": "D", "X04": "M"}
 
 
 def inventory(path, catalog):
@@ -43,7 +43,15 @@ def inventory(path, catalog):
         positions[episode] = len(positions) + 1
     modules = {module_id(episode) for episode in positions}
     require(modules == set(catalog), f"Catalog/episode mismatch: {sorted(modules ^ set(catalog))}")
-    require(len(positions) == 516, f"Expected 516 main-route episodes, found {len(positions)}")
+    require(len(positions) == 536, f"Expected 536 lessons, found {len(positions)}")
+    ordered = list(positions)
+    require(ordered[:5] == [f"M00-E{i:02}" for i in range(1, 6)], "Preparation order differs")
+    require(ordered[5:25] == [f"CF-E{i:02}" for i in range(1, 21)], "C# fundamentals order differs")
+    require(list(dict.fromkeys(map(module_id, ordered))) == list(catalog), "Topic order differs from roadmap")
+    for topic in catalog:
+        actual = [ep for ep in ordered if module_id(ep) == topic]
+        require(actual == [f"{topic}-E{i:02}" for i in range(1, len(actual)+1)], f"Lesson numbering differs for {topic}")
+    require(all(module_id(ep) in {"X01", "X02", "X03", "X04"} for ep in ordered[-19:]), "Integration project order differs")
     return positions
 
 
@@ -143,7 +151,7 @@ def register(path, catalog, positions):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("episode_list", type=Path, nargs="?", help="Optional ordered main-route episode IDs, one per line")
+    parser.add_argument("episode_list", type=Path, nargs="?", help="Ordered course lesson IDs, one per line")
     parser.add_argument("--episode", help="Show the preparation for one episode")
     parser.add_argument("--json", action="store_true", help="Print records keyed by episode ID")
     parser.add_argument("--roadmap", type=Path, default=ROOT / "Documentation/MasterRoadmap.md")
@@ -168,7 +176,7 @@ def main():
         for rule in result[args.episode]:
             print(f'{rule["kind"]:5} {", ".join(rule["inputs"]) or "—"}  {rule["reason"]}')
     else:
-        print(f"{len(positions)} episodes, {len(catalog) - 5} core modules, all unconditional references checked.")
+        print(f"{len(positions)} episodes, {len(catalog) - 6} technical topics, all unconditional references checked.")
         for target, source in sorted(set(forward_preparation)):
             print(f"Prepare {source} before {target}; the prerequisite is later in the supplied learning order.")
         print(f"{len(set(forward_preparation))} unconditional later-checkpoint references.")
