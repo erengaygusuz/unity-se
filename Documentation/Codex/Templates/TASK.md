@@ -1,8 +1,8 @@
 # Episode task — <ModuleID>-E<nn> <Title>
 
 ## Scope
-- Episode brief and video-note paths; primary teaching objective:
-- Base commit / branch / dirty-tree status:
+- Episode brief and technical documentation paths; primary teaching objective:
+- Exact episode branch / starting branch / working-tree status:
 - Module catalog entry and learning level:
 - Required predecessors and their evidence/status:
 - Starting files, scene or verified prerequisite checkpoint:

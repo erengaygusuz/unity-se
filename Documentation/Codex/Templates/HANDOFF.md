@@ -1,9 +1,9 @@
 # Handoff — <EpisodeID>
 
 - Episode readiness (`IN_PROGRESS`, `BLOCKED` or `READY_FOR_OWNER_REVIEW`) and supporting evidence:
-- Branch, base SHA, current SHA or dirty-tree identification:
+- Exact episode branch, starting branch and working-tree state:
 - Summary and teaching outcome:
-- Episode brief, Turkish video notes and reproducible checkpoint links:
+- Episode brief, technical documentation and reproducible branch links:
 - Remaining checks for this episode:
 - Implementation decisions, deviations from the brief and rationale:
 - Changed paths and package/setting changes:

@@ -4,4 +4,4 @@ Act as a planning/review coordinator in Codex. Select only owner-authorized epis
 
 Use repository instructions and HANDOFF template. These are explicit role prompts, not runtime agent registration.
 
-Use EPISODE-WORKFLOW and use-episode-delivery. Ensure one small learning goal, tests alongside changes, reproducible checkpoint, Turkish recording notes, and stop for owner review.
+Use EPISODE-WORKFLOW and use-episode-delivery. Ensure one small learning goal, tests alongside changes, reproducible checkpoint, English technical documentation, and stop for owner review.
