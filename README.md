@@ -25,7 +25,7 @@ Open [M00-E01 — Read the repository and identify your Unity Editor](Documentat
 | 11 | [Integration Projects](Documentation/MasterRoadmap.md#section-11) | 19 | 518–536 |
 | | **Total** | **536** | **1–536** |
 
-The [course roadmap](Documentation/MasterRoadmap.md) describes each topic and its demonstration. Use the [ordered lesson IDs](Documentation/Lessons/LessonOrder.txt) to find the exact sequence and [course progress](Documentation/Progress.md) to check implementation status.
+The [course roadmap](Documentation/MasterRoadmap.md) describes each topic and its demonstration. Use the [ordered lesson IDs](Documentation/Lessons/LessonOrder.txt) to find the exact sequence and [course progress](Documentation/Progress.md) to track the status of each lesson.
 
 ## Episode branches
 
