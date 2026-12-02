@@ -2,7 +2,7 @@
 
 A practical C# and Unity course covering programming, computer science, software engineering and game development. Learn through focused examples, automated tests and playable projects.
 
-**11 sections · 536 planned lessons · one learning sequence**
+**11 sections · 536 lessons · one learning sequence**
 
 ## Start here
 

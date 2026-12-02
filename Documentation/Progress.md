@@ -2,17 +2,17 @@
 
 Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.md). Each row identifies one lesson by its sequence number, branch ID, topic and current status. Multi-lesson topics use part numbers when the roadmap does not specify individual lesson titles.
 
-**Completed: 0 / 536 (0%)**
+**Completed: 1 / 536 (0.19%)**
 
 **Course status:** In progress.
 
-**Next lesson:** 001 — M00-E01 — Repository, roadmap and installed tools (in progress).
+**Next lesson:** 002 — M00-E02 — Live Unity Editor connection and platform configuration.
 
 ## Section overview
 
 | Section | Topic | Lessons | Completed | Remaining |
 |---:|---|---:|---:|---:|
-| 01 | [Preparation](#section-01) | 5 | 0 | 5 |
+| 01 | [Preparation](#section-01) | 5 | 1 | 4 |
 | 02 | [C# Programming Fundamentals](#section-02) | 20 | 0 | 20 |
 | 03 | [C# and Unity Essentials](#section-03) | 49 | 0 | 49 |
 | 04 | [Basic Data Structures and Algorithms](#section-04) | 37 | 0 | 37 |
@@ -23,7 +23,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 | 09 | [Advanced Data Structures and Algorithms](#section-09) | 104 | 0 | 104 |
 | 10 | [Data-Oriented Unity and Advanced Technologies](#section-10) | 31 | 0 | 31 |
 | 11 | [Integration Projects](#section-11) | 19 | 0 | 19 |
-| | **Total** | **536** | **0** | **536** |
+| | **Total** | **536** | **1** | **535** |
 
 ## Status guide
 
@@ -42,11 +42,11 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 
 <a id="section-01"></a>
 
-### 01 — Preparation (0/5 completed)
+### 01 — Preparation (1/5 completed)
 
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
-| 001 | `M00-E01` | Repository, roadmap and installed tools | IN_PROGRESS | [Lesson guide](Lessons/01-Preparation/M00-E01.md); local observations and review pending. |
+| 001 | `M00-E01` | Repository, roadmap and installed tools | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E01.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E01) |
 | 002 | `M00-E02` | Live Unity Editor connection and platform configuration | PLANNED | — |
 | 003 | `M00-E03` | Project structure, assets, assemblies and packages | PLANNED | — |
 | 004 | `M00-E04` | Compilation, Unity Test Runner and NUnit | PLANNED | — |
