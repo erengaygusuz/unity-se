@@ -33,7 +33,7 @@ Read each row from left to right to find the technical topic, the example you wi
 | Lesson | Topic |
 |---|---|
 | M00-E01 | [Repository, roadmap and installed tools](Lessons/01-Preparation/M00-E01.md) |
-| M00-E02 | Live Unity Editor connection and platform configuration |
+| M00-E02 | [Live Unity Editor connection and platform configuration](Lessons/01-Preparation/M00-E02.md) |
 | M00-E03 | Project structure, assets, assemblies and packages |
 | M00-E04 | Compilation, Unity Test Runner and NUnit |
 | M00-E05 | Baseline review and preparation for C# |

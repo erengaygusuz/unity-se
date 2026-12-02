@@ -6,7 +6,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 
 **Course status:** In progress.
 
-**Next lesson:** 002 — M00-E02 — Live Unity Editor connection and platform configuration.
+**Next lesson:** 002 — M00-E02 — Live Unity Editor connection and platform configuration (in progress).
 
 ## Section overview
 
@@ -47,7 +47,7 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
 | 001 | `M00-E01` | Repository, roadmap and installed tools | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E01.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E01) |
-| 002 | `M00-E02` | Live Unity Editor connection and platform configuration | PLANNED | — |
+| 002 | `M00-E02` | Live Unity Editor connection and platform configuration | IN_PROGRESS | [Lesson guide](Lessons/01-Preparation/M00-E02.md) · Awaiting separate lesson review and acceptance. |
 | 003 | `M00-E03` | Project structure, assets, assemblies and packages | PLANNED | — |
 | 004 | `M00-E04` | Compilation, Unity Test Runner and NUnit | PLANNED | — |
 | 005 | `M00-E05` | Baseline review and preparation for C# | PLANNED | — |
