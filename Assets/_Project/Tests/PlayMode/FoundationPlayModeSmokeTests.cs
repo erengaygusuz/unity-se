@@ -12,12 +12,17 @@ namespace Fotbiler.UnitySoftwareEngineering.Tests.PlayMode
         {
             var gameObject = new GameObject("FoundationSmokeTest");
 
-            yield return null;
+            try
+            {
+                yield return null;
 
-            Assert.That(gameObject, Is.Not.Null);
-            Assert.That(gameObject.activeSelf, Is.True);
-
-            Object.Destroy(gameObject);
+                Assert.That(gameObject, Is.Not.Null);
+                Assert.That(gameObject.activeSelf, Is.True);
+            }
+            finally
+            {
+                Object.Destroy(gameObject);
+            }
         }
     }
 }
