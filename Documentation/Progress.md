@@ -2,17 +2,17 @@
 
 Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.md). Each row identifies one lesson by its sequence number, branch ID, topic and current status. Multi-lesson topics use part numbers when the roadmap does not specify individual lesson titles.
 
-**Completed: 2 / 536 (0.37%)**
+**Completed: 3 / 536 (0.56%)**
 
 **Course status:** In progress.
 
-**Next lesson:** 003 — M00-E03 — Project structure, assets, assemblies and packages (in progress).
+**Next lesson:** 004 — M00-E04 — Compilation, Unity Test Runner and NUnit.
 
 ## Section overview
 
 | Section | Topic | Lessons | Completed | Remaining |
 |---:|---|---:|---:|---:|
-| 01 | [Preparation](#section-01) | 5 | 2 | 3 |
+| 01 | [Preparation](#section-01) | 5 | 3 | 2 |
 | 02 | [C# Programming Fundamentals](#section-02) | 20 | 0 | 20 |
 | 03 | [C# and Unity Essentials](#section-03) | 49 | 0 | 49 |
 | 04 | [Basic Data Structures and Algorithms](#section-04) | 37 | 0 | 37 |
@@ -23,7 +23,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 | 09 | [Advanced Data Structures and Algorithms](#section-09) | 104 | 0 | 104 |
 | 10 | [Data-Oriented Unity and Advanced Technologies](#section-10) | 31 | 0 | 31 |
 | 11 | [Integration Projects](#section-11) | 19 | 0 | 19 |
-| | **Total** | **536** | **2** | **534** |
+| | **Total** | **536** | **3** | **533** |
 
 ## Status guide
 
@@ -42,13 +42,13 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 
 <a id="section-01"></a>
 
-### 01 — Preparation (2/5 completed)
+### 01 — Preparation (3/5 completed)
 
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
 | 001 | `M00-E01` | Repository, roadmap and installed tools | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E01.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E01) |
 | 002 | `M00-E02` | Live Unity Editor connection and platform configuration | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E02.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E02) |
-| 003 | `M00-E03` | Project structure, assets, assemblies and packages | IN_PROGRESS | [Lesson guide](Lessons/01-Preparation/M00-E03.md) |
+| 003 | `M00-E03` | Project structure, assets, assemblies and packages | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E03.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E03) |
 | 004 | `M00-E04` | Compilation, Unity Test Runner and NUnit | PLANNED | — |
 | 005 | `M00-E05` | Baseline review and preparation for C# | PLANNED | — |
 
