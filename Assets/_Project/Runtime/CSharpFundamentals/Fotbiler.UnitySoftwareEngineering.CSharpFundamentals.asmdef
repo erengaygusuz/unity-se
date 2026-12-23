@@ -1,0 +1,14 @@
+{
+  "name": "Fotbiler.UnitySoftwareEngineering.CSharpFundamentals",
+  "rootNamespace": "Fotbiler.UnitySoftwareEngineering.CSharpFundamentals",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

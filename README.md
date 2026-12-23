@@ -6,7 +6,7 @@ A practical C# and Unity course covering programming, computer science, software
 
 ## Start here
 
-Begin with [M00-E01 — Repository, roadmap and installed tools](Documentation/Lessons/01-Preparation/M00-E01.md) in [Section 01 — Preparation](Documentation/MasterRoadmap.md#section-01). Follow the sections below in order. After the five preparation lessons, continue with CF-E01, the first C# programming lesson.
+Begin with [M00-E01 — Repository, roadmap and installed tools](Documentation/Lessons/01-Preparation/M00-E01.md) in [Section 01 — Preparation](Documentation/MasterRoadmap.md#section-01). Follow the sections below in order. After the five preparation lessons, continue with [CF-E01 — First C# Example and Console](Documentation/Lessons/02-CSharpProgrammingFundamentals/CF-E01.md).
 
 ## Course outline
 

@@ -6,7 +6,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 
 **Course status:** In progress.
 
-**Next lesson:** 006 — CF-E01 — First C# Example and Console.
+**Next lesson:** 006 — CF-E01 — First C# Example and Console (in progress).
 
 ## Section overview
 
@@ -58,7 +58,7 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
-| 006 | `CF-E01` | First C# Example and Console | PLANNED | — |
+| 006 | `CF-E01` | First C# Example and Console | IN_PROGRESS | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E01.md) |
 | 007 | `CF-E02` | Variables and Assignment | PLANNED | — |
 | 008 | `CF-E03` | Basic Data Types | PLANNED | — |
 | 009 | `CF-E04` | Arithmetic Operators | PLANNED | — |

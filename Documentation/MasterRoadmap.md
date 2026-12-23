@@ -48,7 +48,7 @@ Complete these 20 C# lessons in the listed order before section 03. The examples
 
 | ID | Topic | Demo | Genre | Dimension | Primary target | Specific acceptance evidence |
 |---|---|---|---|---|---|---|
-| CF-E01 | First C# Example and Console | Run a prepared scene that logs a startup message | Educational | — | E | Clear the Console before each of two Play Mode runs and observe one new startup message per run |
+| CF-E01 | [First C# Example and Console](Lessons/02-CSharpProgrammingFundamentals/CF-E01.md) | Run a prepared scene that logs `Hello, Unity!` | Educational | — | E | Clear the Console before each of two Play Mode runs and observe exactly one new `Hello, Unity!` entry per run |
 | CF-E02 | Variables and Assignment | Assign a new value to an integer score | Educational | — | E | Log `score` as 5, assign 8 to the same variable and observe 5 then 8 |
 | CF-E03 | Basic Data Types | Choose types for lives, movement speed, a character name and key possession | Educational | — | E | Use `int`, `float`, `string` and `bool`; change speed from 2.5 to 2.75 and verify the other three values stay the same |
 | CF-E04 | Arithmetic Operators | Compare two damage formulas using attack 8, multiplier 2 and armor 3 | Educational | — | E | Predict and verify that `attack * multiplier - armor` gives 13 and `(attack - armor) * multiplier` gives 10 |

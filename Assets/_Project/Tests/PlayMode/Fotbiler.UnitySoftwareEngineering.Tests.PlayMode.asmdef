@@ -1,7 +1,9 @@
 {
   "name": "Fotbiler.UnitySoftwareEngineering.Tests.PlayMode",
   "rootNamespace": "Fotbiler.UnitySoftwareEngineering.Tests.PlayMode",
-  "references": [],
+  "references": [
+    "Fotbiler.UnitySoftwareEngineering.CSharpFundamentals"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
