@@ -2,17 +2,17 @@
 
 Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.md). Each row identifies one lesson by its sequence number, branch ID, topic and current status. Multi-lesson topics use part numbers when the roadmap does not specify individual lesson titles.
 
-**Completed: 4 / 536 (0.75%)**
+**Completed: 5 / 536 (0.93%)**
 
 **Course status:** In progress.
 
-**Next lesson:** 005 — M00-E05 — Baseline review and preparation for C# (in progress).
+**Next lesson:** 006 — CF-E01 — First C# Example and Console.
 
 ## Section overview
 
 | Section | Topic | Lessons | Completed | Remaining |
 |---:|---|---:|---:|---:|
-| 01 | [Preparation](#section-01) | 5 | 4 | 1 |
+| 01 | [Preparation](#section-01) | 5 | 5 | 0 |
 | 02 | [C# Programming Fundamentals](#section-02) | 20 | 0 | 20 |
 | 03 | [C# and Unity Essentials](#section-03) | 49 | 0 | 49 |
 | 04 | [Basic Data Structures and Algorithms](#section-04) | 37 | 0 | 37 |
@@ -23,7 +23,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 | 09 | [Advanced Data Structures and Algorithms](#section-09) | 104 | 0 | 104 |
 | 10 | [Data-Oriented Unity and Advanced Technologies](#section-10) | 31 | 0 | 31 |
 | 11 | [Integration Projects](#section-11) | 19 | 0 | 19 |
-| | **Total** | **536** | **4** | **532** |
+| | **Total** | **536** | **5** | **531** |
 
 ## Status guide
 
@@ -42,7 +42,7 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 
 <a id="section-01"></a>
 
-### 01 — Preparation (4/5 completed)
+### 01 — Preparation (5/5 completed)
 
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
@@ -50,7 +50,7 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 | 002 | `M00-E02` | Live Unity Editor connection and platform configuration | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E02.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E02) |
 | 003 | `M00-E03` | Project structure, assets, assemblies and packages | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E03.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E03) |
 | 004 | `M00-E04` | Compilation, Unity Test Runner and NUnit | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E04.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E04) |
-| 005 | `M00-E05` | Baseline review and preparation for C# | IN_PROGRESS | [Lesson guide](Lessons/01-Preparation/M00-E05.md) |
+| 005 | `M00-E05` | Baseline review and preparation for C# | ACCEPTED | [Lesson guide](Lessons/01-Preparation/M00-E05.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/M00-E05) |
 
 <a id="section-02"></a>
 
