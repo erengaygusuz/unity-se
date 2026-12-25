@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
 
 namespace Fotbiler.UnitySoftwareEngineering.Tests.EditMode
 {
@@ -11,6 +12,8 @@ namespace Fotbiler.UnitySoftwareEngineering.Tests.EditMode
             var scene = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/SampleScene.unity");
 
             Assert.That(scene, Is.Not.Null);
+
+            Debug.Log($"Scene '{scene.name}' is available in the AssetDatabase.");
         }
     }
 }

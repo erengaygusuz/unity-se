@@ -2,18 +2,18 @@
 
 Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.md). Each row identifies one lesson by its sequence number, branch ID, topic and current status. Multi-lesson topics use part numbers when the roadmap does not specify individual lesson titles.
 
-**Completed: 5 / 536 (0.93%)**
+**Completed: 6 / 536 (1.12%)**
 
 **Course status:** In progress.
 
-**Next lesson:** 006 — CF-E01 — First C# Example and Console (in progress).
+**Next lesson:** 007 — CF-E02 — Variables and Assignment.
 
 ## Section overview
 
 | Section | Topic | Lessons | Completed | Remaining |
 |---:|---|---:|---:|---:|
 | 01 | [Preparation](#section-01) | 5 | 5 | 0 |
-| 02 | [C# Programming Fundamentals](#section-02) | 20 | 0 | 20 |
+| 02 | [C# Programming Fundamentals](#section-02) | 20 | 1 | 19 |
 | 03 | [C# and Unity Essentials](#section-03) | 49 | 0 | 49 |
 | 04 | [Basic Data Structures and Algorithms](#section-04) | 37 | 0 | 37 |
 | 05 | [Software Engineering Principles and Foundational Patterns](#section-05) | 51 | 0 | 51 |
@@ -23,7 +23,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 | 09 | [Advanced Data Structures and Algorithms](#section-09) | 104 | 0 | 104 |
 | 10 | [Data-Oriented Unity and Advanced Technologies](#section-10) | 31 | 0 | 31 |
 | 11 | [Integration Projects](#section-11) | 19 | 0 | 19 |
-| | **Total** | **536** | **5** | **531** |
+| | **Total** | **536** | **6** | **530** |
 
 ## Status guide
 
@@ -54,11 +54,11 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 
 <a id="section-02"></a>
 
-### 02 — C# Programming Fundamentals (0/20 completed)
+### 02 — C# Programming Fundamentals (1/20 completed)
 
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
-| 006 | `CF-E01` | First C# Example and Console | IN_PROGRESS | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E01.md) |
+| 006 | `CF-E01` | First C# Example and Console | ACCEPTED | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E01.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/CF-E01) |
 | 007 | `CF-E02` | Variables and Assignment | PLANNED | — |
 | 008 | `CF-E03` | Basic Data Types | PLANNED | — |
 | 009 | `CF-E04` | Arithmetic Operators | PLANNED | — |

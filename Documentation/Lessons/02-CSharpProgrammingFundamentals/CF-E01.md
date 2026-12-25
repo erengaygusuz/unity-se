@@ -54,6 +54,8 @@ namespace Fotbiler.UnitySoftwareEngineering.CSharpFundamentals.FirstExample
         private void Start()
         {
             Debug.Log("Hello, Unity!");
+            // Debug.LogError("This is an error message.");
+            // Debug.LogWarning("This is a warning message.");
         }
     }
 }
@@ -62,6 +64,7 @@ namespace Fotbiler.UnitySoftwareEngineering.CSharpFundamentals.FirstExample
 Start with the line inside `Start`. Read it as “send this message to the Unity Console.”
 
 - `Debug.Log("Hello, Unity!");` writes the text between the quotation marks. The quotes mark the text in the source. The semicolon ends the instruction.
+- The two lines beginning with `//` are comments. Leave them commented so `Debug.LogError` and `Debug.LogWarning` produce no extra Console entries.
 - `Start` is a name Unity recognizes. Unity calls it once for this enabled component before its first update. Leaving Play Mode and starting the saved scene again gives you a fresh instance in this project.
 - `HelloUnity : MonoBehaviour` makes the script usable as a component on a GameObject. The name `HelloUnity` matches the file name.
 - `using UnityEngine;` lets the script use Unity names such as `Debug` and `MonoBehaviour`. The namespace groups this example with the course code. Leave the surrounding lines in place.
@@ -88,6 +91,8 @@ Hello, Unity!
 
 **Checkpoint.** You should be able to point from a Console entry to the line of C# that produced it. The second clear gives the second run its own starting point. Waiting longer during either run should leave the count at one.
 
+**If you ran the tests first**, the [EditMode smoke test](../../../Assets/_Project/Tests/EditMode/FoundationSmokeTests.cs) prints `Scene 'SampleScene' is available in the AssetDatabase.` after its assertion passes. Clear that test output before playing the demo. The greeting comes from `HelloUnity.Start` in `FirstExampleDemo`.
+
 ## Small exercise
 
 With Play Mode stopped, replace only `Hello, Unity!` inside the quotes with `Hello, Console!`. Save the script, return to Unity and wait for compilation. Clear the Console and run the scene. Which message appears now?
@@ -106,9 +111,9 @@ Stop Play Mode. Restore `Hello, Unity!` exactly, save, wait for compilation and 
 
 ## Verified result
 
-On 23 December 2026, Unity 6000.3.31f1 loaded the saved demo with one enabled `HelloUnity` component. Two independent Play Mode runs each started with an empty Console and produced one `Hello, Unity!` entry. Both ended with zero Console errors or warnings.
+On 25 December 2026, Unity 6000.3.31f1 loaded the saved demo with one enabled `HelloUnity` component. Two independent Play Mode runs each started with an empty Console and produced one `Hello, Unity!` entry. Both ended with zero Console errors or warnings.
 
-The original EditMode and PlayMode smoke tests passed. The [greeting test](../../../Assets/_Project/Tests/PlayMode/HelloUnityTests.cs) also passed. It checks the component across frames. The separate two-run check above covers the actual saved scene.
+All three tests passed in the Editor and in batch mode (1 EditMode, 2 PlayMode). The [greeting test](../../../Assets/_Project/Tests/PlayMode/HelloUnityTests.cs) checks the component across frames. The separate two-run check above covers the actual saved scene.
 
 ## Self-check
 
