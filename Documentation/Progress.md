@@ -6,7 +6,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 
 **Course status:** In progress.
 
-**Next lesson:** 007 — CF-E02 — Variables and Assignment.
+**Next lesson:** 007 — CF-E02 — Variables and Assignment (in progress).
 
 ## Section overview
 
@@ -59,7 +59,7 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
 | 006 | `CF-E01` | First C# Example and Console | ACCEPTED | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E01.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/CF-E01) |
-| 007 | `CF-E02` | Variables and Assignment | PLANNED | — |
+| 007 | `CF-E02` | Variables and Assignment | IN_PROGRESS | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E02.md) |
 | 008 | `CF-E03` | Basic Data Types | PLANNED | — |
 | 009 | `CF-E04` | Arithmetic Operators | PLANNED | — |
 | 010 | `CF-E05` | If / Else | PLANNED | — |

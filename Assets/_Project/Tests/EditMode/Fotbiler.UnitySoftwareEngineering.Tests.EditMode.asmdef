@@ -1,7 +1,11 @@
 {
   "name": "Fotbiler.UnitySoftwareEngineering.Tests.EditMode",
   "rootNamespace": "Fotbiler.UnitySoftwareEngineering.Tests.EditMode",
-  "references": [],
+  "references": [
+    "Fotbiler.UnitySoftwareEngineering.CSharpFundamentals",
+    "UnityEngine.UI",
+    "Unity.InputSystem"
+  ],
   "includePlatforms": [
     "Editor"
   ],

@@ -1,7 +1,9 @@
 {
   "name": "Fotbiler.UnitySoftwareEngineering.CSharpFundamentals",
   "rootNamespace": "Fotbiler.UnitySoftwareEngineering.CSharpFundamentals",
-  "references": [],
+  "references": [
+    "UnityEngine.UI"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
