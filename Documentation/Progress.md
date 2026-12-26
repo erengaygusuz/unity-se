@@ -2,18 +2,18 @@
 
 Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.md). Each row identifies one lesson by its sequence number, branch ID, topic and current status. Multi-lesson topics use part numbers when the roadmap does not specify individual lesson titles.
 
-**Completed: 7 / 536 (1.31%)**
+**Completed: 8 / 536 (1.49%)**
 
 **Course status:** In progress.
 
-**Next lesson:** 008 — CF-E03 — Basic Data Types (in progress).
+**Next lesson:** 009 — CF-E04 — Arithmetic Operators.
 
 ## Section overview
 
 | Section | Topic | Lessons | Completed | Remaining |
 |---:|---|---:|---:|---:|
 | 01 | [Preparation](#section-01) | 5 | 5 | 0 |
-| 02 | [C# Programming Fundamentals](#section-02) | 20 | 2 | 18 |
+| 02 | [C# Programming Fundamentals](#section-02) | 20 | 3 | 17 |
 | 03 | [C# and Unity Essentials](#section-03) | 49 | 0 | 49 |
 | 04 | [Basic Data Structures and Algorithms](#section-04) | 37 | 0 | 37 |
 | 05 | [Software Engineering Principles and Foundational Patterns](#section-05) | 51 | 0 | 51 |
@@ -23,7 +23,7 @@ Follow all 536 lessons in the same order as the [course roadmap](MasterRoadmap.m
 | 09 | [Advanced Data Structures and Algorithms](#section-09) | 104 | 0 | 104 |
 | 10 | [Data-Oriented Unity and Advanced Technologies](#section-10) | 31 | 0 | 31 |
 | 11 | [Integration Projects](#section-11) | 19 | 0 | 19 |
-| | **Total** | **536** | **7** | **529** |
+| | **Total** | **536** | **8** | **528** |
 
 ## Status guide
 
@@ -54,13 +54,13 @@ Only ACCEPTED lessons count as completed. A guide alone is not proof of completi
 
 <a id="section-02"></a>
 
-### 02 — C# Programming Fundamentals (2/20 completed)
+### 02 — C# Programming Fundamentals (3/20 completed)
 
 | No. | Lesson ID | Topic / lesson | Status | Notes |
 |---:|---|---|---|---|
 | 006 | `CF-E01` | First C# Example and Console | ACCEPTED | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E01.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/CF-E01) |
 | 007 | `CF-E02` | Variables and Assignment | ACCEPTED | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E02.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/CF-E02) |
-| 008 | `CF-E03` | Basic Data Types | IN_PROGRESS | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E03.md) |
+| 008 | `CF-E03` | Basic Data Types | ACCEPTED | [Lesson guide](Lessons/02-CSharpProgrammingFundamentals/CF-E03.md) · [Lesson branch](https://github.com/erengaygusuz/unity-se/tree/CF-E03) |
 | 009 | `CF-E04` | Arithmetic Operators | PLANNED | — |
 | 010 | `CF-E05` | If / Else | PLANNED | — |
 | 011 | `CF-E06` | Switch | PLANNED | — |
