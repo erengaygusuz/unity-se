@@ -4,13 +4,14 @@ namespace Fotbiler.UnitySoftwareEngineering.CSharpFundamentals.ArithmeticOperato
 {
     public sealed class DamageExample : MonoBehaviour
     {
-        [SerializeField] private DamagePresenter presenter;
+        [SerializeField] private Rigidbody targetA;
+        [SerializeField] private Rigidbody targetB;
 
         private void Awake()
         {
-            if (!presenter)
+            if (!targetA || !targetB || targetA == targetB)
             {
-                Debug.LogError("Assign the damage presenter.", this);
+                Debug.LogError("Assign two different target Rigidbodies.", this);
                 enabled = false;
             }
         }
@@ -27,7 +28,8 @@ namespace Fotbiler.UnitySoftwareEngineering.CSharpFundamentals.ArithmeticOperato
             Debug.Log(damageA);
             Debug.Log(damageB);
 
-            presenter.Prepare(attack, multiplier, armor, damageA, damageB);
+            targetA.AddForce(Vector3.right * damageA, ForceMode.Impulse);
+            targetB.AddForce(Vector3.right * damageB, ForceMode.Impulse);
         }
     }
 }

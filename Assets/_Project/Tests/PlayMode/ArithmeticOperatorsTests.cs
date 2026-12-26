@@ -2,13 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Fotbiler.UnitySoftwareEngineering.CSharpFundamentals.ArithmeticOperators;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UI;
 
 namespace Fotbiler.UnitySoftwareEngineering.Tests.PlayMode
 {
@@ -17,191 +15,98 @@ namespace Fotbiler.UnitySoftwareEngineering.Tests.PlayMode
         private const string Path =
             "Assets/_Project/Demos/Scenes/CSharpFundamentals/CF-E04_ArithmeticOperators/ArithmeticOperatorsDemo.unity";
 
-        private Scene demo;
-        private Transform panel;
-        private Button compare;
-        private Button replay;
-        private DamagePresenter presenter;
-        private AudioSource impact;
         private readonly List<string> messages = new List<string>();
+        private Scene scene;
+        private PhysicsScene physics;
+        private Rigidbody a;
+        private Rigidbody b;
 
         private void Record(string message, string stack, LogType type)
         {
             messages.Add(message);
         }
 
-        private IEnumerator LoadDemo()
+        [UnitySetUp]
+        public IEnumerator LoadRink()
         {
             messages.Clear();
             Application.logMessageReceived += Record;
-            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
-                Path, new LoadSceneParameters(LoadSceneMode.Additive));
-            demo = SceneManager.GetSceneByPath(Path);
+            // An isolated 3D physics scene lets each test step the real solver at a fixed interval.
+            var options = new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics3D);
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(Path, options);
+            scene = SceneManager.GetSceneByPath(Path);
+            physics = scene.GetPhysicsScene();
+            var roots = scene.GetRootGameObjects();
+            a = roots.Single(root => root.name == "Target A").GetComponent<Rigidbody>();
+            b = roots.Single(root => root.name == "Target B").GetComponent<Rigidbody>();
             yield return null;
-
-            var roots = demo.GetRootGameObjects();
-            panel = roots.Single(root => root.name == "DamageCanvas").transform;
-            compare = panel.Find("Compare").GetComponent<Button>();
-            replay = panel.Find("Replay").GetComponent<Button>();
-            presenter = roots.Single(root => root.name == "DamageLesson").GetComponent<DamagePresenter>();
-            impact = presenter.GetComponent<AudioSource>();
-            Assert.That(impact.clip, Is.Not.Null);
-            Assert.That(impact.clip.name, Is.EqualTo("WoodHit"));
-            var samples = new float[impact.clip.samples];
-            Assert.That(impact.clip.GetData(samples, 0), Is.True);
-            Assert.That(samples.Any(sample => Mathf.Abs(sample) > 0.1f), Is.True);
             CollectionAssert.AreEqual(new[] { "13", "10" }, messages);
         }
 
         [UnityTest]
-        public IEnumerator SavedDemo_RevealsIndependentDamage_AndReplaysWithoutNewLogs()
+        public IEnumerator FirstStep_WithoutSurfaceFriction_AppliesEachImpulseExactlyOnce()
         {
-            yield return LoadDemo();
+            // Isolate the impulse from the contact response for this measurement only.
+            scene.GetRootGameObjects().Single(root => root.name == "Rink").GetComponent<Collider>().enabled = false;
             for (int i = 0; i < 2; i++)
             {
-                CheckInputs("8", "2", "3");
-                CheckTarget("TargetA", "?", 20);
-                CheckTarget("TargetB", "?", 20);
-                CheckButtons(true, false);
-                Assert.That(impact.isPlaying, Is.False);
-
-                compare.onClick.Invoke();
+                physics.Simulate(Time.fixedDeltaTime);
+                Assert.That(a.linearVelocity.x, Is.EqualTo(6.5f).Within(0.001f));
+                Assert.That(b.linearVelocity.x, Is.EqualTo(5f).Within(0.001f));
                 yield return null;
-                CheckInputs("8", "2", "3");
-                CheckTarget("TargetA", "13", 7);
-                CheckTarget("TargetB", "10", 10);
-                CheckButtons(false, true);
-
-                replay.onClick.Invoke();
-                yield return null;
-                CheckTarget("TargetA", "?", 20);
-                CheckTarget("TargetB", "?", 20);
-                Assert.That(impact.isPlaying, Is.False);
             }
         }
 
         [UnityTest]
-        public IEnumerator AlternateInputs_UseProvidedResultsForBothTargets()
+        public IEnumerator OnIce_BothAdvanceInTheirOwnLanes_AndATravelsFarther()
         {
-            yield return LoadDemo();
-            presenter.Prepare(6, 3, 2, 16, 12);
-            CheckInputs("6", "3", "2");
-            compare.onClick.Invoke();
-            yield return null;
-            CheckTarget("TargetA", "16", 4);
-            CheckTarget("TargetB", "12", 8);
-            replay.onClick.Invoke();
-            CheckInputs("6", "3", "2");
-            CheckTarget("TargetA", "?", 20);
-            CheckTarget("TargetB", "?", 20);
-        }
+            var startA = a.position;
+            var startB = b.position;
+            Assert.That(startA.x, Is.EqualTo(startB.x));
 
-        [UnityTest]
-        public IEnumerator ZeroAndExcessDamage_RespectHealthLimits_RejectNegativeDamage()
-        {
-            yield return LoadDemo();
-            presenter.Prepare(7, 4, 7, 21, 0);
-            compare.onClick.Invoke();
-            yield return null;
-            CheckTarget("TargetA", "21", 0);
-            CheckTarget("TargetB", "0", 20);
-            Assert.Throws<System.ArgumentOutOfRangeException>(() => presenter.Prepare(1, 1, 2, -1, 0));
-            Assert.Throws<System.ArgumentOutOfRangeException>(() => presenter.Prepare(1, 2, 2, 0, -2));
-            CheckTarget("TargetA", "21", 0);
-            CheckTarget("TargetB", "0", 20);
-        }
-
-        [UnityTest]
-        public IEnumerator DisabledPresenter_IgnoresBothActions_AndRestoresTheCurrentView()
-        {
-            yield return LoadDemo();
-            presenter.enabled = false;
-            CheckButtons(false, false);
-            compare.onClick.Invoke();
-            yield return null;
-            CheckTarget("TargetA", "?", 20);
-            Assert.That(impact.isPlaying, Is.False);
-
-            presenter.enabled = true;
-            CheckButtons(true, false);
-            compare.onClick.Invoke();
-            presenter.enabled = false;
-            replay.onClick.Invoke();
-            yield return null;
-            CheckTarget("TargetA", "13", 7);
-            CheckTarget("TargetB", "10", 10);
-            Assert.That(impact.isPlaying, Is.False);
-            presenter.enabled = true;
-            CheckButtons(false, true);
-            replay.onClick.Invoke();
-            CheckTarget("TargetA", "?", 20);
-            CheckButtons(true, false);
-        }
-
-        [UnityTest]
-        public IEnumerator PresenterDisabledBeforeStart_RetainsBothResultsUntilEnabled()
-        {
-            void DisableBeforeStart(Scene scene, LoadSceneMode mode)
+            for (int i = 0; i < 50; i++)
             {
-                if (scene.path == Path)
-                {
-                    scene.GetRootGameObjects().Single(root => root.name == "DamageLesson")
-                        .GetComponent<DamagePresenter>().enabled = false;
-                }
+                physics.Simulate(Time.fixedDeltaTime);
             }
 
-            SceneManager.sceneLoaded += DisableBeforeStart;
-            try
-            {
-                yield return LoadDemo();
-            }
-            finally
-            {
-                SceneManager.sceneLoaded -= DisableBeforeStart;
-            }
-
-            Assert.That(presenter.enabled, Is.False);
-            CheckButtons(false, false);
-            presenter.enabled = true;
-            CheckButtons(true, false);
-            CheckInputs("8", "2", "3");
-            compare.onClick.Invoke();
+            Assert.That(a.position.x - startA.x, Is.GreaterThan(b.position.x - startB.x));
+            Assert.That(b.position.x - startB.x, Is.GreaterThan(1f));
+            Assert.That(a.linearVelocity.x, Is.GreaterThan(b.linearVelocity.x));
+            Assert.That(a.position.z, Is.EqualTo(startA.z).Within(0.001f));
+            Assert.That(b.position.z, Is.EqualTo(startB.z).Within(0.001f));
+            Assert.That(a.position.y, Is.EqualTo(startA.y).Within(0.03f));
+            Assert.That(b.position.y, Is.EqualTo(startB.y).Within(0.03f));
             yield return null;
-            CheckTarget("TargetA", "13", 7);
-            CheckTarget("TargetB", "10", 10);
         }
 
-        private void CheckInputs(string attack, string multiplier, string armor)
+        [UnityTest]
+        public IEnumerator AfterSliding_BothRestOnTheRink_InTheExpectedOrder()
         {
-            Assert.That(panel.Find("Inputs/Attack/Value").GetComponent<Text>().text, Is.EqualTo(attack));
-            Assert.That(panel.Find("Inputs/Multiplier/Value").GetComponent<Text>().text, Is.EqualTo(multiplier));
-            Assert.That(panel.Find("Inputs/Armor/Value").GetComponent<Text>().text, Is.EqualTo(armor));
-        }
+            for (int i = 0; i < 350; i++)
+            {
+                physics.Simulate(Time.fixedDeltaTime);
+            }
 
-        private void CheckTarget(string name, string damage, int health)
-        {
-            var card = panel.Find(name);
-            Assert.That(card.Find("Damage").GetComponent<Text>().text, Is.EqualTo(damage));
-            Assert.That(card.Find("Health").GetComponent<Text>().text, Is.EqualTo($"{health} / 20"));
-            var track = card.Find("Bar").GetComponent<RectTransform>();
-            var fill = track.Find("Fill").GetComponent<RectTransform>();
-            Assert.That(fill.rect.width / track.rect.width,
-                Is.EqualTo(health / 20f).Within(0.0001f));
-        }
+            var rink = scene.GetRootGameObjects().Single(root => root.name == "Rink").GetComponent<Collider>();
+            Assert.That(a.position.x, Is.GreaterThan(b.position.x + 1f));
+            foreach (var body in new[] { a, b })
+            {
+                Assert.That(body.linearVelocity.magnitude, Is.LessThan(0.05f));
+                var bounds = body.GetComponent<Collider>().bounds;
+                Assert.That(bounds.min.y, Is.EqualTo(rink.bounds.max.y).Within(0.03f));
+                Assert.That(bounds.max.x, Is.LessThan(rink.bounds.max.x));
+            }
 
-        private void CheckButtons(bool canCompare, bool canReplay)
-        {
-            Assert.That(compare.interactable, Is.EqualTo(canCompare));
-            Assert.That(replay.interactable, Is.EqualTo(canReplay));
+            yield return null;
         }
 
         [UnityTearDown]
-        public IEnumerator UnloadDemo()
+        public IEnumerator UnloadRink()
         {
             Application.logMessageReceived -= Record;
-            if (demo.isLoaded)
+            if (scene.isLoaded)
             {
-                yield return SceneManager.UnloadSceneAsync(demo);
+                yield return SceneManager.UnloadSceneAsync(scene);
             }
 
             CollectionAssert.AreEqual(new[] { "13", "10" }, messages);
